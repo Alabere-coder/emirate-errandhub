@@ -227,7 +227,7 @@ export default async function AdminDisputesPage({
           value={openCount}
           description="Awaiting investigation"
           icon={AlertTriangle}
-          iconClass="bg-amber-500/10 text-amber-700 dark:text-amber-400"
+          iconClass="bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
         />
 
         <SummaryCard
@@ -235,7 +235,7 @@ export default async function AdminDisputesPage({
           value={reviewingCount}
           description="Currently being investigated"
           icon={Clock3}
-          iconClass="bg-blue-500/10 text-blue-700 dark:text-blue-400"
+          iconClass="bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
         />
 
         <SummaryCard
@@ -251,7 +251,7 @@ export default async function AdminDisputesPage({
           value={rejectedCount}
           description="Disputes not upheld"
           icon={ShieldX}
-          iconClass="bg-red-500/10 text-red-700 dark:text-red-400"
+          iconClass="bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
         />
       </section>
 

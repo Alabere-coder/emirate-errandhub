@@ -75,14 +75,14 @@ function MetricCard({
   title,
   value,
   description,
-  icon: Icon,
+
   href,
   accent = "default",
 }: {
   title: string;
   value: number;
   description: string;
-  icon: typeof Users;
+
   href: string;
   accent?: "default" | "warning" | "success";
 }) {
@@ -103,12 +103,6 @@ function MetricCard({
           <p className="mt-3 text-3xl font-bold tracking-tight tabular-nums">
             {value.toLocaleString("en-NG")}
           </p>
-        </div>
-
-        <div
-          className={`flex size-11 shrink-0 items-center justify-center rounded-xl ${iconStyle}`}
-        >
-          <Icon className="size-5" />
         </div>
       </div>
 
@@ -294,7 +288,7 @@ export default async function AdminDashboardPage() {
       title: "Customers",
       value: customersResult.count ?? 0,
       description: "Registered customer accounts",
-      icon: Users,
+
       href: "/dashboard/admin/users",
       accent: "default" as const,
     },
@@ -302,7 +296,7 @@ export default async function AdminDashboardPage() {
       title: "Service providers",
       value: workersResult.count ?? 0,
       description: "Worker profiles created",
-      icon: BriefcaseBusiness,
+
       href: "/dashboard/admin/users",
       accent: "default" as const,
     },
@@ -310,7 +304,7 @@ export default async function AdminDashboardPage() {
       title: "Pending documents",
       value: pendingDocumentsResult.count ?? 0,
       description: "Documents awaiting review",
-      icon: FileCheck2,
+
       href: "/dashboard/admin/worker-verification",
       accent: "warning" as const,
     },
@@ -318,7 +312,7 @@ export default async function AdminDashboardPage() {
       title: "Pending requests",
       value: pendingRequestsResult.count ?? 0,
       description: "Requests awaiting a response",
-      icon: Clock3,
+
       href: "/dashboard/admin/jobs",
       accent: "warning" as const,
     },
@@ -326,7 +320,7 @@ export default async function AdminDashboardPage() {
       title: "Active jobs",
       value: activeJobsResult.count ?? 0,
       description: "Assigned or in progress",
-      icon: Activity,
+
       href: "/dashboard/admin/jobs",
       accent: "default" as const,
     },
@@ -334,7 +328,7 @@ export default async function AdminDashboardPage() {
       title: "Completed jobs",
       value: completedJobsResult.count ?? 0,
       description: "Jobs marked as completed",
-      icon: CheckCircle2,
+
       href: "/dashboard/admin/jobs",
       accent: "success" as const,
     },
@@ -342,10 +336,10 @@ export default async function AdminDashboardPage() {
 
   return (
     <main className="min-h-full bg-muted/30">
-      <div className="mx-auto max-w-7xl space-y-8 sm:p-4 lg:p-8">
+      <div className="mx-auto max-w-7xl space-y-8 sm:p-2 lg:p-8">
         {/* Welcome header */}
 
-        <section className="relative overflow-hidden rounded-2xl bg-emerald-950 to-teal-800 px-6 py-7 text-white shadow-lg sm:px-8 sm:py-9">
+        <section className="relative overflow-hidden rounded-2xl bg-emerald-950 px-4 py-7 text-white shadow-lg sm:px-8 sm:py-9">
           <div className="relative flex flex-col justify-between gap-7 sm:flex-row sm:items-center">
             <div className="max-w-2xl">
               <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1.5 text-xs font-medium text-emerald-300">
@@ -383,10 +377,24 @@ export default async function AdminDashboardPage() {
             </p>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          {/* <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-3">
             {metrics.map((metric) => (
               <MetricCard key={metric.title} {...metric} />
             ))}
+          </div> */}
+
+          <div className="space-y-4">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              {metrics.slice(0, 2).map((metric) => (
+                <MetricCard key={metric.title} {...metric} />
+              ))}
+            </div>
+
+            <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
+              {metrics.slice(2).map((metric) => (
+                <MetricCard key={metric.title} {...metric} />
+              ))}
+            </div>
           </div>
         </section>
 

@@ -204,7 +204,6 @@ export default async function CustomerDashboardPage() {
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <DashboardCard
               href="/services"
-              icon={<Search className="h-5 w-5" />}
               title="Find a service"
               description="Discover services and professionals."
               accent="bg-teal-50 text-teal-700 dark:bg-teal-950/40 dark:text-teal-300"
@@ -212,7 +211,6 @@ export default async function CustomerDashboardPage() {
 
             <DashboardCard
               href="/dashboard/customer/requests"
-              icon={<ClipboardList className="h-5 w-5" />}
               title="My requests"
               description="Track requests and review quotations."
               accent="bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300"
@@ -220,7 +218,6 @@ export default async function CustomerDashboardPage() {
 
             <DashboardCard
               href="/dashboard/customer/favorites"
-              icon={<Heart className="h-5 w-5" />}
               title="Favorites"
               description="Return to your saved providers."
               accent="bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300"
@@ -228,7 +225,6 @@ export default async function CustomerDashboardPage() {
 
             <DashboardCard
               href="/dashboard/customer/profile"
-              icon={<UserRound className="h-5 w-5" />}
               title="My profile"
               description="Manage your account details."
               accent="bg-violet-50 text-violet-700 dark:bg-violet-950/40 dark:text-violet-300"
@@ -488,13 +484,13 @@ export default async function CustomerDashboardPage() {
 
 function DashboardCard({
   href,
-  icon,
+
   title,
   description,
   accent,
 }: {
   href: string;
-  icon: ReactNode;
+
   title: string;
   description: string;
   accent: string;
@@ -505,11 +501,11 @@ function DashboardCard({
       className="group rounded-2xl border border-border/80 bg-card p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md dark:hover:border-emerald-800 sm:p-6"
     >
       <div className="flex items-start justify-between gap-3">
-        <div
+        {/* <div
           className={`flex h-11 w-11 items-center justify-center rounded-xl ${accent}`}
         >
           {icon}
-        </div>
+        </div> */}
 
         <ArrowRight className="h-4 w-4 text-muted-foreground/50 transition group-hover:translate-x-1 group-hover:text-emerald-700 dark:group-hover:text-emerald-400" />
       </div>
@@ -541,11 +537,11 @@ function OverviewCard({
       <div className="flex items-center justify-between gap-3">
         <p className="text-sm font-medium text-muted-foreground">{label}</p>
 
-        <div
+        {/* <div
           className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${accent}`}
         >
           {icon}
-        </div>
+        </div> */}
       </div>
 
       <p className="mt-4 text-3xl font-bold tracking-tight text-foreground">

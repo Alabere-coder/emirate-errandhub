@@ -275,12 +275,6 @@ export default async function WorkerDashboardPage() {
                   className="group rounded-2xl border border-border bg-card p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-200 hover:shadow-md dark:hover:border-emerald-800"
                 >
                   <div className="flex items-start justify-between gap-3">
-                    <div
-                      className={`flex h-11 w-11 items-center justify-center rounded-xl ${stat.iconClass}`}
-                    >
-                      <Icon className="h-5 w-5" />
-                    </div>
-
                     <ArrowRight className="h-4 w-4 text-muted-foreground/50 transition group-hover:translate-x-1 group-hover:text-emerald-700 dark:group-hover:text-emerald-400" />
                   </div>
 

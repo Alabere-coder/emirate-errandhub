@@ -208,7 +208,7 @@ export default async function AdminReviewReportsPage() {
           value={totalCount}
           description="All submitted reports"
           icon={FileWarning}
-          iconClass="bg-primary/10 text-primary"
+          iconClass="bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
         />
 
         <SummaryCard
@@ -216,7 +216,7 @@ export default async function AdminReviewReportsPage() {
           value={pendingCount}
           description="Waiting for investigation"
           icon={Clock3}
-          iconClass="bg-amber-500/10 text-amber-700 dark:text-amber-400"
+          iconClass="bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
         />
 
         <SummaryCard
@@ -224,7 +224,7 @@ export default async function AdminReviewReportsPage() {
           value={underReviewCount}
           description="Currently being investigated"
           icon={AlertCircle}
-          iconClass="bg-blue-500/10 text-blue-700 dark:text-blue-400"
+          iconClass="bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
         />
 
         <SummaryCard

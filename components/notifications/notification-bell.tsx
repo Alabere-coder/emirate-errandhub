@@ -215,7 +215,7 @@ export function NotificationBell() {
         onClick={() => setIsOpen((previous) => !previous)}
         aria-label={`Notifications${unreadCount > 0 ? `, ${unreadCount} unread` : ""}`}
         aria-expanded={isOpen}
-        className="relative flex size-10 items-center justify-center rounded-xl border border-border/80 bg-card text-muted-foreground transition-colors hover:border-emerald-500/40 hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+        className="relative flex size-9 items-center justify-center rounded-xl border border-border/80 bg-card text-muted-foreground transition-colors hover:border-emerald-500/40 hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
       >
         <Bell className="size-4.5" />
 
@@ -235,7 +235,7 @@ export function NotificationBell() {
             onClick={() => setIsOpen(false)}
           />
 
-          <div className="absolute right-0 z-50 mt-3 w-[min(360px,calc(100vw-4.5rem))] overflow-hidden rounded-2xl border border-border bg-card text-card-foreground shadow-xl">
+          <div className="absolute -right-6 z-50 mt-1.5 w-[min(360px,calc(100vw-4.5rem))] overflow-hidden rounded-2xl border border-border bg-card text-card-foreground shadow-xl">
             <div className="flex items-center justify-between border-b border-border px-4 py-3">
               <div>
                 <h3 className="text-sm font-bold text-foreground">
@@ -264,7 +264,7 @@ export function NotificationBell() {
               )}
             </div>
 
-            <div className="max-h-95 overflow-y-auto">
+            <div className="max-h-85 overflow-y-auto">
               {isLoading ? (
                 <div className="flex items-center justify-center gap-2 p-8 text-sm text-muted-foreground">
                   <Loader2 className="size-4 animate-spin" />

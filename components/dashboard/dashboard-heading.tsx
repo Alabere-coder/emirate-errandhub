@@ -46,10 +46,9 @@ export function DashboardHeading() {
           {date || "Loading date..."}
         </p>
 
-        <div className=" flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-          <Clock3 className="size-4 text-emerald-600 dark:text-emerald-400" />
+        <div className=" flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
           <span className="font-semibold tabular-nums text-foreground">
-            {time}
+            {time.toUpperCase() || "Loading time..."}
           </span>
         </div>
       </div>

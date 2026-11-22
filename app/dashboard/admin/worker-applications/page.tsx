@@ -146,7 +146,7 @@ export default async function AdminWorkerApplicationsPage() {
               All Applications
             </p>
 
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-muted text-muted-foreground">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
               <Users className="h-5 w-5" />
             </div>
           </div>
@@ -164,7 +164,7 @@ export default async function AdminWorkerApplicationsPage() {
           <div className="flex items-center justify-between">
             <p className="text-sm font-medium text-muted-foreground">Pending</p>
 
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
               <Clock3 className="h-5 w-5" />
             </div>
           </div>
@@ -204,7 +204,7 @@ export default async function AdminWorkerApplicationsPage() {
               Rejected
             </p>
 
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-red-500/10 text-red-600 dark:text-red-400">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
               <ShieldX className="h-5 w-5" />
             </div>
           </div>

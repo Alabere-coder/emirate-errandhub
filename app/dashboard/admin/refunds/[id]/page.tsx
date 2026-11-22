@@ -281,7 +281,7 @@ export default async function AdminRefundDetailsPage({
           Back to refunds
         </Link>
 
-        <div className="relative overflow-hidden rounded-3xl border border-emerald-900/10 bg-emerald-950 to-emerald-800 px-6 py-7 text-white shadow-lg sm:px-8">
+        <div className="relative overflow-hidden rounded-3xl border border-emerald-900/10 bg-emerald-950 to-emerald-800 px-4 py-7 text-white shadow-lg sm:px-8">
           <div className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full bg-emerald-400/10 blur-3xl" />
 
           <div className="pointer-events-none absolute -bottom-28 right-1/3 h-64 w-64 rounded-full bg-teal-300/10 blur-3xl" />

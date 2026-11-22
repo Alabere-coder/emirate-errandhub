@@ -92,7 +92,7 @@ export default async function WorkerVerificationPage() {
   return (
     <div className="space-y-7 pb-8">
       {/* PAGE HEADER */}
-      <div className="relative overflow-hidden rounded-2xl bg-emerald-950 to-teal-800 px-6 py-7 text-white shadow-lg sm:px-8 sm:py-9">
+      <div className="relative overflow-hidden rounded-2xl bg-emerald-950 to-teal-800 px-4 py-7 text-white shadow-lg sm:px-8 sm:py-9">
         <div className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full border border-white/50" />
         <div className="pointer-events-none absolute -right-5 -top-12 h-52 w-52 rounded-full border border-white/50" />
         <div className="pointer-events-none absolute -bottom-24 right-1/3 h-56 w-56 rounded-full " />
@@ -161,7 +161,7 @@ export default async function WorkerVerificationPage() {
                 </div>
 
                 <div
-                  className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${stat.iconStyle}`}
+                  className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${"bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"}`}
                 >
                   <Icon className="h-5 w-5" />
                 </div>
