@@ -209,7 +209,7 @@ export default async function AdminReviewsPage() {
 
   return (
     <main className="min-h-full bg-muted/30">
-      <div className="mx-auto max-w-7xl space-y-8 px-4 py-6 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl space-y-8 py-6 sm:px-6 lg:px-8">
         {/* Page heading */}
         <div className="space-y-3">
           <Link

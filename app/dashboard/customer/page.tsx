@@ -147,9 +147,9 @@ export default async function CustomerDashboardPage() {
 
   return (
     <main className="min-h-screen bg-background">
-      <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-9 lg:px-8">
+      <div className="mx-auto max-w-7xl py-6 sm:px-6 sm:py-9 lg:px-8">
         {/* Welcome banner */}
-        <section className="relative isolate overflow-hidden rounded-3xl bg-emerald-950 px-6 py-8 text-white shadow-sm sm:px-9 sm:py-10 dark:bg-emerald-950">
+        <section className="relative isolate overflow-hidden rounded-3xl bg-emerald-950 px-3 py-8 text-white shadow-sm sm:px-9 sm:py-10 dark:bg-emerald-950">
           <div className="relative flex flex-col gap-7 sm:flex-row sm:items-center sm:justify-between">
             <div className="max-w-2xl">
               <DashboardHeading />
