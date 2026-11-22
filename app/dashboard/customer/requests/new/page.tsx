@@ -202,7 +202,7 @@ export default async function NewRequestPage({
   return (
     <div className="mx-auto w-full max-w-5xl space-y-8 py-6 sm:px-6 lg:px-8">
       {/* Header */}
-      <section className="relative overflow-hidden rounded-3xl bg-linear-to-br from-emerald-950 via-emerald-900 to-teal-800 px-6 py-8 text-white shadow-lg shadow-emerald-950/10 sm:px-8 sm:py-10">
+      <section className="relative overflow-hidden rounded-3xl bg-emerald-950 to-teal-800 px-6 py-8 text-white shadow-lg shadow-emerald-950/10 sm:px-8 sm:py-10">
         <div className="pointer-events-none absolute -right-12 -top-20 h-60 w-60 rounded-full bg-emerald-400/10 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-24 left-1/3 h-48 w-48 rounded-full bg-teal-300/10 blur-3xl" />
 

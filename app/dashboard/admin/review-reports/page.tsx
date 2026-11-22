@@ -170,10 +170,7 @@ export default async function AdminReviewReportsPage() {
   return (
     <div className="space-y-7 p-4 md:p-6">
       {/* Page heading */}
-      <section className="relative overflow-hidden rounded-3xl bg-linear-to-br from-emerald-950 via-emerald-900 to-teal-800 p-6 text-white shadow-lg md:p-8">
-        <div className="pointer-events-none absolute -right-16 -top-24 size-72 rounded-full bg-emerald-400/10 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-24 right-1/3 size-56 rounded-full bg-teal-300/10 blur-3xl" />
-
+      <section className="relative overflow-hidden rounded-3xl bg-emerald-950 to-teal-800 p-6 text-white shadow-lg md:p-8">
         <div className="relative flex flex-col justify-between gap-6 md:flex-row md:items-center">
           <div className="max-w-2xl">
             <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-medium text-emerald-100">

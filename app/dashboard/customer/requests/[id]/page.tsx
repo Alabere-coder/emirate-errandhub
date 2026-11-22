@@ -498,11 +498,8 @@ export default async function CustomerRequestDetailsPage({
   return (
     <div className="mx-auto w-full max-w-6xl space-y-6 pb-10">
       {/* Request header */}
-      <Card className="overflow-hidden rounded-2xl border-0 bg-linear-to-br from-emerald-950 via-emerald-900 to-teal-800 text-white shadow-lg shadow-emerald-950/10">
+      <Card className="overflow-hidden rounded-2xl border-0 bg-emerald-950 to-teal-800 text-white shadow-lg shadow-emerald-950/10">
         <CardContent className="relative p-6 sm:p-8">
-          <div className="pointer-events-none absolute -right-12 -top-20 h-64 w-64 rounded-full bg-emerald-400/10 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-24 -left-12 h-48 w-48 rounded-full bg-teal-300/10 blur-3xl" />
-
           <div className="relative flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
             <div className="min-w-0">
               <div className="mb-4 flex flex-wrap items-center gap-2">
@@ -987,7 +984,7 @@ export default async function CustomerRequestDetailsPage({
           </Card>
 
           <Card className="overflow-hidden rounded-2xl border-border shadow-sm">
-            <CardHeader className="border-b border-emerald-800 bg-linear-to-br from-emerald-950 via-emerald-900 to-teal-800 px-5 py-4 text-white">
+            <CardHeader className="border-b border-emerald-800 bg-emerald-950 to-teal-800 px-5 py-4 text-white">
               <CardTitle className="flex items-center gap-2 text-base font-bold">
                 <Wallet className="h-4 w-4 text-emerald-200" />
                 Budget

@@ -52,7 +52,7 @@ export default function ServiceAreaForm({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-      <div className="w-full max-w-lg rounded-2xl bg-card p-6 shadow-2xl dark:bg-slate-900">
+      <div className="w-full max-w-lg rounded-2xl bg-card p-6 shadow-2xl dark:bg-emerald-950">
         <div className="mb-6 flex items-start justify-between gap-4">
           <div>
             <h2 className="text-xl font-semibold text-foreground dark:text-white">
@@ -116,7 +116,7 @@ export default function ServiceAreaForm({
                     ? "e.g. Ilorin West"
                     : "e.g. Adewole"
               }
-              className="w-full rounded-xl border   border-border bg-card px-4 py-3 text-sm text-foreground outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+              className="w-full rounded-xl border   border-border bg-card px-4 py-3 text-sm text-foreground outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 dark:border-slate-700 dark:bg-emerald-950 dark:text-white"
             />
           </div>
 

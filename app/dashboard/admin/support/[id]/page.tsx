@@ -170,7 +170,7 @@ export default async function AdminSupportTicketPage({
   return (
     <div className="mx-auto max-w-7xl space-y-6 pb-10">
       {/* Ticket header */}
-      <section className="relative overflow-hidden rounded-2xl border border-emerald-900/20 bg-linear-to-br from-emerald-950 via-emerald-900 to-emerald-800 p-6 text-white shadow-lg sm:p-8">
+      <section className="relative overflow-hidden rounded-2xl border border-emerald-900/20 bg-emerald-950 to-emerald-800 p-6 text-white shadow-lg sm:p-8">
         <div className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full bg-emerald-400/10 blur-3xl" />
 
         <div className="pointer-events-none absolute -bottom-28 right-1/3 h-64 w-64 rounded-full bg-teal-300/10 blur-3xl" />

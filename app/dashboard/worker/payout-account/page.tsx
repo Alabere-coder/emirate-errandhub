@@ -72,10 +72,7 @@ export default async function WorkerPayoutAccountPage({
   return (
     <div className="mx-auto max-w-4xl space-y-6">
       {/* Page heading */}
-      <section className="relative isolate overflow-hidden rounded-3xl bg-linear-to-br from-emerald-950 via-emerald-900 to-teal-800 p-6 text-white shadow-sm sm:p-8">
-        <div className="pointer-events-none absolute -right-16 -top-20 size-64 rounded-full bg-emerald-400/15 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-24 left-1/3 size-64 rounded-full bg-teal-300/10 blur-3xl" />
-
+      <section className="relative isolate overflow-hidden rounded-3xl bg-emerald-950 to-teal-800 p-6 text-white shadow-sm sm:p-8">
         <div className="relative">
           <div className="mb-4 flex items-center gap-2 text-sm font-medium text-emerald-200">
             <Wallet className="size-4" />

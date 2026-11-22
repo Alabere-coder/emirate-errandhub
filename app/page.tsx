@@ -102,7 +102,7 @@ export default async function HomePage() {
                 return (
                   <div
                     key={campaign.id}
-                    className="relative isolate flex min-h-64 flex-col justify-center overflow-hidden rounded-3xl border border-emerald-900/10 bg-linear-to-br from-emerald-950 via-emerald-900 to-slate-950 px-7 py-10 text-white shadow-lg shadow-emerald-950/10 sm:px-12 lg:min-h-72"
+                    className="relative isolate flex min-h-64 flex-col justify-center overflow-hidden rounded-3xl border border-emerald-900/10 bg-emerald-950 to-slate-950 px-7 py-10 text-white shadow-lg shadow-emerald-950/10 sm:px-12 lg:min-h-72"
                   >
                     {campaign.image_url && (
                       <>
@@ -112,7 +112,7 @@ export default async function HomePage() {
                           alt={campaign.title}
                           className="absolute inset-0 -z-20 h-full w-full object-cover"
                         />
-                        <div className="absolute inset-0 -z-10 bg-slate-950/65" />
+                        <div className="absolute inset-0 -z-10 bg-emerald-950/65" />
                       </>
                     )}
 
@@ -453,7 +453,7 @@ export default async function HomePage() {
         </section>
 
         {/* How it works */}
-        <section className="bg-slate-950 text-white dark:bg-[#071b16]">
+        <section className="bg-emerald-950 text-white dark:bg-[#071b16]">
           <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-24">
             <div className="max-w-2xl">
               <p className="text-sm font-bold uppercase tracking-[0.18em] text-emerald-400">

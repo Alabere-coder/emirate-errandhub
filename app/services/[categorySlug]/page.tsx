@@ -39,7 +39,7 @@ export default async function ServiceCategoryPage({
       <PublicNavbar />
 
       {/* Category hero */}
-      <section className="relative isolate overflow-hidden border-b border-border bg-slate-950">
+      <section className="relative isolate overflow-hidden border-b border-border bg-emerald-950">
         <div
           aria-hidden="true"
           className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,rgba(20,184,166,0.2),transparent_50%)]"

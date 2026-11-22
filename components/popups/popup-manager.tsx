@@ -99,7 +99,7 @@ export function PopupManager({ campaigns }: { campaigns: PopupCampaign[] }) {
 
   return (
     <div
-      className="fixed inset-0 z-100 flex items-center justify-center bg-slate-950/65 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-100 flex items-center justify-center bg-emerald-950/65 p-4 backdrop-blur-sm"
       role="presentation"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) {
@@ -118,7 +118,7 @@ export function PopupManager({ campaigns }: { campaigns: PopupCampaign[] }) {
           type="button"
           onClick={() => setVisibleCampaign(null)}
           aria-label="Close popup"
-          className="absolute right-3 top-3 z-10 flex size-10 items-center justify-center rounded-full bg-slate-950/70 text-white transition hover:bg-slate-950"
+          className="absolute right-3 top-3 z-10 flex size-10 items-center justify-center rounded-full bg-emerald-950/70 text-white transition hover:bg-emerald-950"
         >
           <X className="size-5" />
         </button>

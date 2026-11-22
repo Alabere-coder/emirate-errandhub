@@ -18,7 +18,7 @@ export default async function NewMarketingCampaignPage() {
   return (
     <div className="mx-auto max-w-4xl space-y-8">
       {/* Page header */}
-      <section className="relative overflow-hidden rounded-3xl border border-emerald-900/10 bg-linear-to-br from-emerald-950 via-emerald-900 to-emerald-800 px-6 py-8 text-white shadow-lg sm:px-8">
+      <section className="relative overflow-hidden rounded-3xl border border-emerald-900/10 bg-emerald-950 to-emerald-800 px-6 py-8 text-white shadow-lg sm:px-8">
         <div className="absolute -right-16 -top-24 h-72 w-72 rounded-full bg-emerald-400/10 blur-3xl" />
         <div className="absolute -bottom-28 right-1/3 h-64 w-64 rounded-full bg-teal-300/10 blur-3xl" />
 

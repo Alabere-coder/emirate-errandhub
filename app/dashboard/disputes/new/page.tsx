@@ -76,10 +76,7 @@ export default async function NewDisputePage({ searchParams }: PageProps) {
       </Link>
 
       {/* Page heading */}
-      <div className="relative overflow-hidden rounded-3xl border border-emerald-900/20 bg-linear-to-br from-emerald-950 via-emerald-900 to-teal-800 p-6 shadow-sm sm:p-8">
-        <div className="pointer-events-none absolute -right-12 -top-16 h-48 w-48 rounded-full bg-emerald-400/15 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-16 left-1/3 h-40 w-40 rounded-full bg-teal-300/15 blur-3xl" />
-
+      <div className="relative overflow-hidden rounded-3xl border border-emerald-900/20 bg-emerald-950 to-teal-800 p-6 shadow-sm sm:p-8">
         <div className="relative flex items-start gap-4">
           <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-white/15 bg-white/10 text-amber-200 shadow-sm">
             <ShieldAlert className="h-6 w-6" />

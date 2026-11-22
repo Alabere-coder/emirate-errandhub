@@ -96,7 +96,7 @@ export default function FAQPage() {
         </section>
 
         {/* Support CTA */}
-        <section className="bg-slate-950 px-5 py-16 text-white sm:px-8 dark:bg-emerald-950">
+        <section className="bg-emerald-950 px-5 py-16 text-white sm:px-8 dark:bg-emerald-950">
           <div className="mx-auto flex max-w-5xl flex-col justify-between gap-8 md:flex-row md:items-center">
             <div className="max-w-2xl">
               <div className="flex items-center gap-2 text-emerald-400">

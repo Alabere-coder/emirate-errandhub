@@ -13,6 +13,7 @@ import {
 
 import { requireRole } from "@/lib/auth/require-role";
 import { CampaignBanners } from "@/components/marketing/campaign-banners";
+import { DashboardHeading } from "@/components/dashboard/dashboard-heading";
 
 const jobStatusLabels: Record<string, string> = {
   assigned: "Assigned",
@@ -210,12 +211,8 @@ export default async function WorkerDashboardPage() {
         {/* Welcome header */}
         <section className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="text-sm font-semibold text-emerald-700 dark:text-emerald-400">
-              Worker workspace
-            </p>
-
             <h1 className="mt-1 text-3xl font-bold tracking-tight text-foreground">
-              Welcome back, {firstName}!
+              <DashboardHeading />
             </h1>
 
             <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground sm:text-base">
@@ -223,21 +220,10 @@ export default async function WorkerDashboardPage() {
               your jobs in one place.
             </p>
           </div>
-
-          <Link
-            href="/dashboard/worker/profile"
-            className="inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-xl border border-border bg-card px-4 text-sm font-medium text-foreground shadow-sm transition hover:border-emerald-200 hover:bg-muted dark:hover:border-emerald-800"
-          >
-            <UserRound className="h-4 w-4" />
-            My profile
-          </Link>
         </section>
 
         {/* Primary action banner */}
-        <section className="relative overflow-hidden rounded-2xl border border-emerald-900/20 bg-linear-to-br from-emerald-950 via-emerald-900 to-teal-800 p-6 shadow-sm sm:p-8">
-          <div className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full bg-emerald-400/15 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-20 left-1/3 h-44 w-44 rounded-full bg-teal-300/15 blur-3xl" />
-
+        <section className="relative overflow-hidden rounded-2xl border border-emerald-900/20 bg-emerald-950 to-teal-800 p-6 shadow-sm sm:p-8">
           <div className="relative flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
             <div className="max-w-2xl">
               <p className="text-sm font-semibold text-emerald-100">

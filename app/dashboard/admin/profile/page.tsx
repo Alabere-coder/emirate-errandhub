@@ -50,10 +50,7 @@ export default async function AdminProfilePage() {
 
   return (
     <div className="space-y-8">
-      <div className="relative overflow-hidden rounded-3xl border border-emerald-500/20 bg-linear-to-br from-emerald-950 via-emerald-900 to-teal-800 p-6 text-white shadow-xl shadow-emerald-950/10 sm:p-8">
-        <div className="pointer-events-none absolute -right-16 -top-24 size-72 rounded-full bg-emerald-400/15 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-32 left-1/3 size-72 rounded-full bg-teal-300/10 blur-3xl" />
-
+      <div className="relative overflow-hidden rounded-3xl border border-emerald-500/20 bg-emerald-950 to-teal-800 p-6 text-white shadow-xl shadow-emerald-950/10 sm:p-8">
         <div className="relative flex items-center gap-4">
           <div className="flex size-14 shrink-0 items-center justify-center rounded-2xl border border-white/15 bg-card/10">
             <ShieldCheck className="size-7 text-emerald-100" />
@@ -80,7 +77,7 @@ export default async function AdminProfilePage() {
       <div className="grid gap-6 lg:grid-cols-[460px_1fr]">
         <div className="space-y-6">
           <Card className="overflow-hidden border-0 shadow-sm">
-            <div className="h-28 bg-linear-to-r from-emerald-700 via-emerald-600 to-teal-500" />
+            <div className="h-28 bg-emerald-600" />
 
             <CardContent className="relative px-6 pb-6">
               <AvatarUpload

@@ -42,14 +42,6 @@ export default async function EditDiscountCodePage({ params }: PageProps) {
   return (
     <div className="mx-auto max-w-4xl space-y-6">
       <div>
-        <Link
-          href="/dashboard/admin/discount-codes"
-          className="mb-4 inline-flex items-center gap-2 text-sm text-muted-foreground transition hover:text-foreground"
-        >
-          <ArrowLeft className="size-4" />
-          Back to discount codes
-        </Link>
-
         <div className="flex items-center gap-3">
           <div className="flex size-12 items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-600">
             <TicketPercent className="size-6" />

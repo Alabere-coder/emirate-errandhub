@@ -228,10 +228,7 @@ export default async function WorkerEarningsPage({
   return (
     <div className="mx-auto max-w-7xl space-y-7">
       {/* Page header */}
-      <section className="relative isolate overflow-hidden rounded-3xl bg-linear-to-br from-emerald-950 via-emerald-900 to-teal-800 p-6 text-white shadow-sm sm:p-8">
-        <div className="pointer-events-none absolute -right-16 -top-20 size-64 rounded-full bg-emerald-400/15 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-24 left-1/3 size-64 rounded-full bg-teal-300/10 blur-3xl" />
-
+      <section className="relative isolate overflow-hidden rounded-3xl bg-emerald-950 to-teal-800 p-6 text-white shadow-sm sm:p-8">
         <div className="relative flex items-start gap-4">
           <div className="flex size-14 shrink-0 items-center justify-center rounded-2xl border border-white/15 bg-white/10 text-emerald-100 shadow-inner">
             <Wallet className="size-7" />

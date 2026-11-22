@@ -278,10 +278,7 @@ export default async function AdminDisputeDetailPage({ params }: PageProps) {
   return (
     <div className="mx-auto max-w-6xl space-y-7 p-4 md:p-6">
       {/* Page header */}
-      <section className="relative overflow-hidden rounded-3xl bg-linear-to-br from-emerald-950 via-emerald-900 to-teal-800 p-6 text-white shadow-lg md:p-8">
-        <div className="pointer-events-none absolute -right-16 -top-24 size-72 rounded-full bg-emerald-400/10 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-24 right-1/3 size-56 rounded-full bg-teal-300/10 blur-3xl" />
-
+      <section className="relative overflow-hidden rounded-3xl bg-emerald-950 to-teal-800 p-6 text-white shadow-lg md:p-8">
         <div className="relative space-y-5">
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-medium text-emerald-100">

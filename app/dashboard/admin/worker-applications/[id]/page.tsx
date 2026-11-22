@@ -125,10 +125,7 @@ export default async function WorkerApplicationReviewPage({
   return (
     <div className="mx-auto max-w-5xl space-y-7">
       {/* Hero */}
-      <div className="relative overflow-hidden rounded-3xl bg-linear-to-br from-emerald-950 via-emerald-900 to-teal-800 p-6 text-white shadow-lg shadow-emerald-950/10 sm:p-8">
-        <div className="pointer-events-none absolute -right-20 -top-28 h-80 w-80 rounded-full bg-white/5 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-32 right-1/3 h-64 w-64 rounded-full bg-emerald-400/10 blur-3xl" />
-
+      <div className="relative overflow-hidden rounded-3xl bg-emerald-950 to-teal-800 p-6 text-white shadow-lg shadow-emerald-950/10 sm:p-8">
         <div className="relative flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-start gap-4">
             <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-white/15 bg-white/10">

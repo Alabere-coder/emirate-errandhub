@@ -102,10 +102,7 @@ export default async function AdminWorkerApplicationsPage() {
   return (
     <div className="mx-auto max-w-7xl space-y-7">
       {/* Page header */}
-      <div className="relative overflow-hidden rounded-3xl bg-linear-to-br from-emerald-950 via-emerald-900 to-teal-800 p-6 text-white shadow-lg shadow-emerald-950/10 sm:p-8">
-        <div className="pointer-events-none absolute -right-20 -top-28 h-80 w-80 rounded-full bg-white/5 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-32 right-1/3 h-64 w-64 rounded-full bg-emerald-400/10 blur-3xl" />
-
+      <div className="relative overflow-hidden rounded-3xl bg-emerald-950 to-teal-800 p-6 text-white shadow-lg shadow-emerald-950/10 sm:p-8">
         <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-emerald-200">

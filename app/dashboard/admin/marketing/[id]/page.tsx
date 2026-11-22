@@ -132,7 +132,7 @@ function CampaignPreview({
         </div>
       )}
 
-      <div className="relative overflow-hidden bg-linear-to-br from-emerald-950 via-emerald-900 to-emerald-700">
+      <div className="relative overflow-hidden bg-emerald-950 to-emerald-700">
         {campaign.image_url ? (
           <div className="relative aspect-video w-full">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -244,7 +244,7 @@ export default async function MarketingCampaignDetailsPage({
   return (
     <div className="space-y-8">
       {/* Header */}
-      <section className="relative overflow-hidden rounded-3xl border border-emerald-900/10 bg-linear-to-br from-emerald-950 via-emerald-900 to-emerald-800 px-6 py-8 text-white shadow-lg sm:px-8">
+      <section className="relative overflow-hidden rounded-3xl border border-emerald-900/10 bg-emerald-950 to-emerald-800 px-6 py-8 text-white shadow-lg sm:px-8">
         <div className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full bg-emerald-400/10 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-24 right-1/3 h-56 w-56 rounded-full bg-teal-300/10 blur-3xl" />
 

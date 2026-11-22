@@ -61,7 +61,7 @@ export async function CampaignBanners({
         return (
           <article
             key={campaign.id}
-            className="relative isolate flex min-h-56 flex-col justify-center overflow-hidden rounded-3xl border border-emerald-800/50 bg-linear-to-br from-emerald-950 via-emerald-900 to-slate-950 px-6 py-8 text-white shadow-sm sm:px-9 sm:py-9 dark:border-emerald-800/60"
+            className="relative isolate flex min-h-56 flex-col justify-center overflow-hidden rounded-3xl border border-emerald-800/50 bg-emerald-950 to-slate-950 px-6 py-8 text-white shadow-sm sm:px-9 sm:py-9 dark:border-emerald-800/60"
           >
             {campaign.image_url ? (
               <>

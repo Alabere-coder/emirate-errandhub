@@ -92,10 +92,10 @@ export default async function WorkerVerificationPage() {
   return (
     <div className="space-y-7 pb-8">
       {/* PAGE HEADER */}
-      <div className="relative overflow-hidden rounded-2xl bg-linear-to-br from-emerald-950 via-emerald-900 to-teal-800 px-6 py-7 text-white shadow-lg sm:px-8 sm:py-9">
-        <div className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full border border-white/10" />
-        <div className="pointer-events-none absolute -right-5 -top-12 h-52 w-52 rounded-full border border-white/10" />
-        <div className="pointer-events-none absolute -bottom-24 right-1/3 h-56 w-56 rounded-full bg-emerald-400/10 blur-3xl" />
+      <div className="relative overflow-hidden rounded-2xl bg-emerald-950 to-teal-800 px-6 py-7 text-white shadow-lg sm:px-8 sm:py-9">
+        <div className="pointer-events-none absolute -right-16 -top-24 h-72 w-72 rounded-full border border-white/50" />
+        <div className="pointer-events-none absolute -right-5 -top-12 h-52 w-52 rounded-full border border-white/50" />
+        <div className="pointer-events-none absolute -bottom-24 right-1/3 h-56 w-56 rounded-full " />
 
         <div className="relative z-10 flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
           <div>

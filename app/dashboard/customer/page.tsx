@@ -18,6 +18,7 @@ import { requireRole } from "@/lib/auth/require-role";
 import { getUserLocalizationPreferences } from "@/lib/localization/get-preferences";
 import { formatDate, formatDateTime } from "@/lib/localization/format";
 import { CampaignBanners } from "@/components/marketing/campaign-banners";
+import { DashboardHeading } from "@/components/dashboard/dashboard-heading";
 
 const requestStatusLabels: Record<string, string> = {
   pending: "Pending",
@@ -148,27 +149,10 @@ export default async function CustomerDashboardPage() {
     <main className="min-h-screen bg-background">
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-9 lg:px-8">
         {/* Welcome banner */}
-        <section className="relative isolate overflow-hidden rounded-3xl bg-slate-950 px-6 py-8 text-white shadow-sm sm:px-9 sm:py-10 dark:bg-slate-900">
-          <div
-            aria-hidden="true"
-            className="absolute -right-16 -top-28 -z-10 h-72 w-72 rounded-full bg-teal-400/20 blur-3xl"
-          />
-
-          <div
-            aria-hidden="true"
-            className="absolute -bottom-36 right-1/3 -z-10 h-64 w-64 rounded-full bg-blue-500/15 blur-3xl"
-          />
-
+        <section className="relative isolate overflow-hidden rounded-3xl bg-emerald-950 px-6 py-8 text-white shadow-sm sm:px-9 sm:py-10 dark:bg-emerald-950">
           <div className="relative flex flex-col gap-7 sm:flex-row sm:items-center sm:justify-between">
             <div className="max-w-2xl">
-              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-200">
-                <span className="h-2 w-2 rounded-full bg-teal-400" />
-                Your personal service hub
-              </div>
-
-              <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
-                Welcome back, {firstName}
-              </h1>
+              <DashboardHeading />
 
               <p className="mt-3 max-w-xl text-sm leading-6 text-slate-300 sm:text-base">
                 What do you need help with today? Find trusted professionals,

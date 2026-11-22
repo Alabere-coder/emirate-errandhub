@@ -201,10 +201,7 @@ export default async function ParticipantDisputeDetailPage({
   return (
     <div className="mx-auto max-w-5xl space-y-8 pb-10">
       {/* Page header */}
-      <div className="relative overflow-hidden rounded-3xl border border-emerald-900/20 bg-linear-to-br from-emerald-950 via-emerald-900 to-teal-800 p-6 shadow-sm sm:p-9">
-        <div className="pointer-events-none absolute -right-16 -top-24 h-64 w-64 rounded-full bg-emerald-400/15 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-20 right-1/4 h-40 w-40 rounded-full bg-teal-300/15 blur-3xl" />
-
+      <div className="relative overflow-hidden rounded-3xl border border-emerald-900/20 bg-emerald-950 to-teal-800 p-6 shadow-sm sm:p-9">
         <div className="relative z-10">
           <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl border border-white/15 bg-white/10 text-emerald-100 shadow-sm">
             <ShieldAlert className="h-6 w-6" />

@@ -173,10 +173,7 @@ export default async function AdminPopupsPage() {
   return (
     <div className="space-y-8">
       {/* Header */}
-      <section className="relative overflow-hidden rounded-3xl border border-emerald-900/10 bg-linear-to-br from-emerald-950 via-emerald-900 to-emerald-800 px-6 py-8 text-white shadow-lg sm:px-8">
-        <div className="absolute -right-16 -top-24 size-72 rounded-full bg-emerald-400/10 blur-3xl" />
-        <div className="absolute -bottom-28 right-1/3 size-64 rounded-full bg-teal-300/10 blur-3xl" />
-
+      <section className="relative overflow-hidden rounded-3xl border border-emerald-900/10 bg-emerald-950 to-emerald-800 px-6 py-8 text-white shadow-lg sm:px-8">
         <div className="relative flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
           <div className="max-w-2xl">
             <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-medium text-emerald-50">

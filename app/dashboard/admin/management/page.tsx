@@ -77,10 +77,7 @@ export default async function AdminManagementPage() {
   return (
     <div className="mx-auto max-w-6xl space-y-8">
       {/* Hero */}
-      <section className="relative overflow-hidden rounded-3xl border border-emerald-500/20 bg-linear-to-br from-emerald-950 via-emerald-900 to-teal-800 p-6 text-white shadow-xl shadow-emerald-950/10 sm:p-8">
-        <div className="pointer-events-none absolute -right-16 -top-24 size-72 rounded-full bg-emerald-400/15 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-32 left-1/3 size-72 rounded-full bg-teal-300/10 blur-3xl" />
-
+      <section className="relative overflow-hidden rounded-3xl border border-emerald-500/20 bg-emerald-950 to-teal-800 p-6 text-white shadow-xl shadow-emerald-950/10 sm:p-8">
         <div className="relative flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="max-w-2xl">
             <div className="mb-4 inline-flex size-12 items-center justify-center rounded-2xl border border-white/15 bg-card/10">

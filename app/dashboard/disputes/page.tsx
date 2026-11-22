@@ -171,10 +171,7 @@ export default async function MyDisputesPage() {
   return (
     <div className="mx-auto max-w-5xl space-y-8 p-2 pb-10">
       {/* Page header */}
-      <div className="relative overflow-hidden rounded-3xl border border-emerald-900/10 bg-linear-to-br from-emerald-950 via-emerald-900 to-teal-800 p-6 shadow-sm sm:p-9">
-        <div className="pointer-events-none absolute -right-16 -top-24 size-64 rounded-full bg-emerald-300/10 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-20 right-1/4 size-40 rounded-full bg-teal-300/10 blur-3xl" />
-
+      <div className="relative overflow-hidden rounded-3xl border border-emerald-900/10 bg-emerald-950 to-teal-800 p-6 shadow-sm sm:p-9">
         <div className="relative z-10 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="max-w-xl">
             <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-emerald-300/20 bg-white/10 px-3 py-1.5 text-xs font-semibold text-emerald-100">
