@@ -361,7 +361,7 @@ export default async function AdminUserDetailsPage({ params }: Props) {
               </div>
             ) : (
               <>
-                <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                   <div className="rounded-xl border border-border bg-card p-4">
                     <p className="text-sm text-muted-foreground">
                       Verification status

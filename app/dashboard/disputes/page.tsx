@@ -201,9 +201,9 @@ export default async function MyDisputesPage() {
 
       {/* Summary cards */}
       {disputeList.length > 0 && (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <div className="grid grid-cols-2 gap-4  sm:grid-cols-3">
           <Card className="group rounded-2xl border-border bg-card shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md">
-            <CardContent className="flex items-center justify-between p-5">
+            <CardContent className="flex items-center justify-between px-5">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                   Total disputes
@@ -225,7 +225,7 @@ export default async function MyDisputesPage() {
           </Card>
 
           <Card className="group rounded-2xl border-amber-200 bg-card shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md dark:border-amber-900/70">
-            <CardContent className="flex items-center justify-between p-5">
+            <CardContent className="flex items-center justify-between px-5">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-400">
                   Awaiting resolution
@@ -247,7 +247,7 @@ export default async function MyDisputesPage() {
           </Card>
 
           <Card className="group rounded-2xl border-emerald-200 bg-card shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md dark:border-emerald-900/70">
-            <CardContent className="flex items-center justify-between p-5">
+            <CardContent className="flex items-center justify-between px-5">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
                   Resolved

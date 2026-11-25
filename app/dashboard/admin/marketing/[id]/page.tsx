@@ -285,7 +285,7 @@ export default async function MarketingCampaignDetailsPage({
       </section>
 
       {/* Campaign summary */}
-      <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <section className="grid grid-cols-2 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <Card className="border-border/60 shadow-sm">
           <CardContent className="flex items-center gap-3 p-5">
             <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">

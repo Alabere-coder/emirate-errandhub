@@ -274,7 +274,7 @@ export function RequestsJobsClient({
       </div>
 
       {/* SUMMARY CARDS */}
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <SummaryCard
           label="Total requests"
           value={requests.length}
@@ -758,7 +758,7 @@ export function RequestsJobsClient({
                               </h3>
                             </div>
 
-                            <div className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                            <div className="mt-4 grid gap-4 grid-cols-2 sm:grid-cols-2 xl:grid-cols-3">
                               <div>
                                 <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                                   Customer confirmation

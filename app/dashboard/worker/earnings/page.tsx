@@ -266,7 +266,7 @@ export default async function WorkerEarningsPage({
       )}
 
       {/* Earnings overview */}
-      <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <section className="grid grid-cols-2 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <Card className="rounded-2xl border-border bg-card shadow-sm">
           <CardContent className="p-5">
             <div className="flex items-center justify-between gap-3">

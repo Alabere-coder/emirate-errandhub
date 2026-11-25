@@ -129,7 +129,7 @@ export default function AvailableJobsList({ jobs }: Props) {
   return (
     <div className="space-y-6">
       {/* Overview cards */}
-      <section className="grid gap-4 sm:grid-cols-3">
+      <section className="grid gap-4 grid-cols-2 sm:grid-cols-3">
         <div className="rounded-2xl border   border-border bg-card p-5 shadow-sm">
           <div className="flex items-center justify-between">
             <p className="text-sm text-muted-foreground">Customer requests</p>

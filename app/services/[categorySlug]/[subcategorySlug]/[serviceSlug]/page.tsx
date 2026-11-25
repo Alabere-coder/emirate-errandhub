@@ -266,7 +266,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
                   How it works
                 </h2>
 
-                <div className="mt-5 grid gap-4 sm:grid-cols-3">
+                <div className="mt-5 grid gap-4 grid-cols-2 sm:grid-cols-3">
                   {steps.map((step) => (
                     <div
                       key={step.number}

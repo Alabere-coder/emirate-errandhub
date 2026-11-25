@@ -456,7 +456,7 @@ export function ServiceCategoryManager({
       </div>
 
       {/* Summary */}
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid gap-4 grid-cols-2 sm:grid-cols-3">
         <SummaryCard
           label="Categories"
           value={totalCategories}

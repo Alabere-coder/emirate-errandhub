@@ -384,7 +384,7 @@ export default async function AdminDashboardPage() {
           </div> */}
 
           <div className="space-y-4">
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-2 gap-4 sm:grid-cols-2">
               {metrics.slice(0, 2).map((metric) => (
                 <MetricCard key={metric.title} {...metric} />
               ))}

@@ -135,7 +135,7 @@ export function UsersPageClient({ users }: Props) {
           </div>
         </div>
 
-        <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <section className="grid gap-4 grid-cols-2 sm:grid-cols-2 lg:grid-cols-5">
           <StatCard
             title="Total users"
             value={stats.total}
