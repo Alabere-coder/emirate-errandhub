@@ -2,7 +2,14 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Loader2, LockKeyhole, Wallet, Tag, X } from "lucide-react";
+import {
+  Loader2,
+  LockKeyhole,
+  Wallet,
+  Tag,
+  X,
+  CheckCircle2,
+} from "lucide-react";
 
 import {
   initializeJobPayment,
@@ -43,6 +50,7 @@ export function PayJobButton({ jobId, paymentSummary }: PayJobButtonProps) {
 
   const amountAlreadyPaid = paymentSummary.amountAlreadyPaid ?? 0;
   const remainingAmount = paymentSummary.remainingAmount ?? 0;
+
   const depositAmount =
     paymentSummary.depositAmount ??
     (paymentSummary.totalAmount ?? paymentSummary.originalAmount ?? 0) * 0.4;
@@ -55,14 +63,6 @@ export function PayJobButton({ jobId, paymentSummary }: PayJobButtonProps) {
   const discountCode = paymentSummary.discountCode;
 
   const hasDiscount = discountAmount > 0;
-
-  console.log("Job payment summary:", paymentSummary);
-  console.log("Payment option conditions:", {
-    hasDiscount,
-    amountAlreadyPaid,
-    paymentPlan: paymentSummary.paymentPlan,
-    depositPaid: paymentSummary.depositPaid,
-  });
 
   const depositDue = Math.max(0, depositAmount - amountAlreadyPaid);
 
@@ -140,10 +140,6 @@ export function PayJobButton({ jobId, paymentSummary }: PayJobButtonProps) {
   const selectedPayment = paymentOptions.find(
     (option) => option.value === selectedOption,
   );
-
-  console.log("Available payment options:", paymentOptions);
-  console.log("Selected option:", selectedOption);
-  console.log("Selected payment:", selectedPayment);
 
   async function handleApplyDiscount() {
     if (applyingDiscount || removingDiscount || !discountInput.trim()) {
@@ -240,8 +236,14 @@ export function PayJobButton({ jobId, paymentSummary }: PayJobButtonProps) {
 
   if (remainingAmount <= 0) {
     return (
-      <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm font-medium text-emerald-700">
-        Payment complete. No outstanding balance remains.
+      <div className="flex items-start gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-800 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-300">
+        <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" />
+        <div>
+          <p className="font-semibold">Payment complete</p>
+          <p className="mt-1 text-emerald-700/80 dark:text-emerald-300/80">
+            No outstanding balance remains.
+          </p>
+        </div>
       </div>
     );
   }
@@ -249,23 +251,35 @@ export function PayJobButton({ jobId, paymentSummary }: PayJobButtonProps) {
   return (
     <div className="space-y-5">
       {/* Discount code */}
-      <div className="rounded-xl border   border-border bg-card p-4">
-        <div className="mb-3 flex items-center gap-2">
-          <Tag className="h-4 w-4 text-teal-600" />
-          <h3 className="font-semibold text-foreground">
-            Promotional discount
-          </h3>
+      <div className="rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-5">
+        <div className="mb-4 flex items-center gap-3">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300">
+            <Tag className="h-4 w-4" />
+          </div>
+
+          <div>
+            <h3 className="font-semibold text-foreground">
+              Promotional discount
+            </h3>
+            <p className="mt-0.5 text-xs text-muted-foreground">
+              Have a discount code? Apply it here.
+            </p>
+          </div>
         </div>
 
         {hasDiscount && (
-          <div className="mb-3 flex items-center justify-between gap-3 rounded-lg border border-emerald-200 bg-emerald-50 p-3">
-            <div className="min-w-0">
-              <p className="text-sm font-semibold text-emerald-800">
-                {discountCode || "Discount applied"}
-              </p>
-              <p className="text-xs text-emerald-700">
-                You saved {formatNaira(discountAmount)}
-              </p>
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-3 dark:border-emerald-900 dark:bg-emerald-950/40">
+            <div className="flex min-w-0 items-start gap-2.5">
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-300" />
+
+              <div className="min-w-0">
+                <p className="truncate text-sm font-semibold text-emerald-800 dark:text-emerald-200">
+                  {discountCode || "Discount applied"}
+                </p>
+                <p className="mt-0.5 text-xs text-emerald-700 dark:text-emerald-300">
+                  You saved {formatNaira(discountAmount)}
+                </p>
+              </div>
             </div>
 
             <Button
@@ -274,7 +288,7 @@ export function PayJobButton({ jobId, paymentSummary }: PayJobButtonProps) {
               size="sm"
               onClick={handleRemoveDiscount}
               disabled={loading || applyingDiscount || removingDiscount}
-              className="shrink-0 border-emerald-300 text-emerald-700 hover:bg-emerald-100"
+              className="h-8 shrink-0 rounded-lg border-emerald-300 bg-background text-emerald-700 hover:bg-emerald-100 hover:text-emerald-800 dark:border-emerald-800 dark:text-emerald-300 dark:hover:bg-emerald-900/50"
             >
               {removingDiscount ? (
                 <Loader2 className="mr-1 h-3.5 w-3.5 animate-spin" />
@@ -304,7 +318,7 @@ export function PayJobButton({ jobId, paymentSummary }: PayJobButtonProps) {
             placeholder="Enter discount code"
             disabled={loading || applyingDiscount || removingDiscount}
             maxLength={40}
-            className="h-11 min-w-0 flex-1 rounded-lg border border-slate-300 bg-card px-3 text-sm uppercase text-foreground outline-none transition focus:border-teal-600 focus:ring-2 focus:ring-teal-100 disabled:cursor-not-allowed disabled:bg-muted"
+            className="h-11 py-2 min-w-0 flex-1 rounded-lg border border-input bg-background px-3.5 text-sm uppercase text-foreground shadow-sm outline-none transition placeholder:text-muted-foreground/60 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/15 disabled:cursor-not-allowed disabled:opacity-60 dark:focus:border-emerald-500"
           />
 
           <Button
@@ -316,7 +330,7 @@ export function PayJobButton({ jobId, paymentSummary }: PayJobButtonProps) {
               removingDiscount ||
               !discountInput.trim()
             }
-            className="h-11 rounded-lg bg-teal-600 text-white hover:bg-teal-700"
+            className="h-11 rounded-xl bg-emerald-700 px-5 text-white hover:bg-emerald-800 disabled:opacity-60 dark:bg-emerald-600 dark:hover:bg-emerald-500"
           >
             {applyingDiscount ? (
               <>
@@ -330,23 +344,27 @@ export function PayJobButton({ jobId, paymentSummary }: PayJobButtonProps) {
         </div>
 
         {discountError && (
-          <p role="alert" className="mt-2 text-sm text-destructive">
+          <p role="alert" className="mt-3 text-sm text-destructive">
             {discountError}
           </p>
         )}
 
         {discountMessage && (
-          <p className="mt-2 text-sm font-medium text-emerald-700">
+          <p
+            role="status"
+            className="mt-3 flex items-center gap-2 text-sm font-medium text-emerald-700 dark:text-emerald-300"
+          >
+            <CheckCircle2 className="h-4 w-4 shrink-0" />
             {discountMessage}
           </p>
         )}
       </div>
 
       {/* Booking price breakdown */}
-      <div className="rounded-xl border   border-border bg-muted p-4">
-        <h3 className="mb-3 font-semibold text-foreground">Payment summary</h3>
+      <div className="rounded-2xl border border-border bg-muted/50 p-4 sm:p-5">
+        <h3 className="mb-4 font-semibold text-foreground">Payment summary</h3>
 
-        <div className="space-y-2 text-sm">
+        <div className="space-y-3 text-sm">
           <div className="flex justify-between gap-3 text-muted-foreground">
             <span>Original booking amount</span>
             <span className="font-medium text-foreground">
@@ -355,7 +373,7 @@ export function PayJobButton({ jobId, paymentSummary }: PayJobButtonProps) {
           </div>
 
           {hasDiscount && (
-            <div className="flex justify-between gap-3 text-emerald-700">
+            <div className="flex justify-between gap-3 text-emerald-700 dark:text-emerald-300">
               <span>Discount{discountCode ? ` (${discountCode})` : ""}</span>
               <span className="font-semibold">
                 -{formatNaira(discountAmount)}
@@ -363,12 +381,12 @@ export function PayJobButton({ jobId, paymentSummary }: PayJobButtonProps) {
             </div>
           )}
 
-          <div className="border-t   border-border pt-3">
-            <div className="flex justify-between gap-3">
+          <div className="border-t border-border pt-3">
+            <div className="flex items-center justify-between gap-3">
               <span className="font-semibold text-foreground">
                 Customer payable amount
               </span>
-              <span className="text-lg font-bold text-teal-700">
+              <span className="text-lg font-bold text-emerald-700 dark:text-emerald-300">
                 {formatNaira(totalAmount)}
               </span>
             </div>
@@ -392,13 +410,17 @@ export function PayJobButton({ jobId, paymentSummary }: PayJobButtonProps) {
 
       {/* Payment options */}
       <div className="space-y-3">
+        <h3 className="text-sm font-semibold text-foreground">
+          Choose a payment option
+        </h3>
+
         {paymentOptions.map((option) => (
           <label
             key={option.value}
             className={`flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition-colors ${
               selectedOption === option.value
-                ? "border-teal-600 bg-teal-50"
-                : "  border-border bg-card hover:border-teal-300"
+                ? "border-emerald-600 bg-emerald-50/70 ring-1 ring-emerald-600/20 dark:border-emerald-500 dark:bg-emerald-950/30 dark:ring-emerald-500/20"
+                : "border-border bg-card hover:border-emerald-300 dark:hover:border-emerald-800"
             }`}
           >
             <input
@@ -408,7 +430,7 @@ export function PayJobButton({ jobId, paymentSummary }: PayJobButtonProps) {
               checked={selectedOption === option.value}
               onChange={() => setSelectedOption(option.value)}
               disabled={loading || applyingDiscount || removingDiscount}
-              className="mt-1 h-4 w-4 accent-teal-600"
+              className="mt-1 h-4 w-4 shrink-0 accent-emerald-600"
             />
 
             <span className="min-w-0 flex-1">
@@ -417,12 +439,12 @@ export function PayJobButton({ jobId, paymentSummary }: PayJobButtonProps) {
                   {option.label}
                 </span>
 
-                <span className="font-bold text-teal-700">
+                <span className="font-bold text-emerald-700 dark:text-emerald-300">
                   {formatNaira(option.amount)}
                 </span>
               </span>
 
-              <span className="mt-1 block text-sm text-muted-foreground">
+              <span className="mt-1 block text-sm leading-5 text-muted-foreground">
                 {option.description}
               </span>
             </span>
@@ -441,7 +463,7 @@ export function PayJobButton({ jobId, paymentSummary }: PayJobButtonProps) {
           !selectedPayment ||
           selectedPayment.amount <= 0
         }
-        className="w-full rounded-xl bg-teal-600 text-white hover:bg-teal-700"
+        className="h-12 w-full rounded-xl bg-emerald-700 text-white shadow-sm transition hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-emerald-600 dark:hover:bg-emerald-500"
       >
         {loading ? (
           <>
@@ -464,13 +486,14 @@ export function PayJobButton({ jobId, paymentSummary }: PayJobButtonProps) {
       {error && (
         <div
           role="alert"
-          className="rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive"
+          className="rounded-xl border border-destructive/30 bg-destructive/5 p-4 text-sm text-destructive"
         >
-          {error}
+          <p>{error}</p>
+
           <button
             type="button"
             onClick={() => router.refresh()}
-            className="ml-2 font-semibold underline"
+            className="mt-2 font-semibold underline underline-offset-4 transition hover:opacity-80"
           >
             Refresh
           </button>

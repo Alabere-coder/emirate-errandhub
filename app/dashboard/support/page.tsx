@@ -1,14 +1,14 @@
 import Link from "next/link";
-import { MessageSquare, PlusCircle, Clock } from "lucide-react";
+
+import { MessageSquare, Clock, Headset, ArrowUpRight } from "lucide-react";
 
 import { requireRole } from "@/lib/auth/require-role";
 import { createClient } from "@/lib/supabase/server";
 
-import { createSupportTicket } from "./actions";
+import { SupportTicketDialog } from "./support-ticket-dialog";
 
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 
 export const dynamic = "force-dynamic";
 
@@ -29,6 +29,21 @@ function formatDate(value: string) {
   return new Date(value).toLocaleDateString();
 }
 
+function getStatusStyles(status: string) {
+  switch (status) {
+    case "open":
+      return "border-blue-200 bg-blue-50 text-blue-700 dark:border-blue-900 dark:bg-blue-950/40 dark:text-blue-300";
+    case "in_progress":
+      return "border-amber-200 bg-amber-50 text-amber-700 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-300";
+    case "resolved":
+      return "border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-300";
+    case "closed":
+      return "border-border bg-muted text-muted-foreground";
+    default:
+      return "border-border bg-muted text-muted-foreground";
+  }
+}
+
 export default async function SupportPage() {
   const { user } = await requireRole(["customer", "worker"]);
   const supabase = await createClient();
@@ -46,116 +61,56 @@ export default async function SupportPage() {
   const supportTickets = (tickets ?? []) as SupportTicket[];
 
   return (
-    <div className="mx-auto max-w-5xl space-y-8 sm:p-6">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <div className="mb-2 flex items-center gap-2 text-sm text-muted-foreground">
-            <MessageSquare className="h-4 w-4" />
-            Help and assistance
+    <div className="mx-auto max-w-5xl space-y-8 px-4 py-6 sm:p-6">
+      {/* Page heading */}
+      <Card className="overflow-hidden border-border bg-card shadow-sm">
+        <CardContent className="flex flex-col gap-5 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+          <div>
+            <div className="mb-3 flex items-center gap-2 text-sm font-medium text-primary">
+              <Headset className="h-4 w-4" />
+              Help and assistance
+            </div>
+
+            <h1 className="text-3xl font-bold tracking-tight text-foreground">
+              Support Center
+            </h1>
+
+            <p className="mt-2 max-w-xl text-sm leading-6 text-muted-foreground">
+              Contact our support team, get help with your account or services,
+              and keep track of your support requests.
+            </p>
           </div>
 
-          <h1 className="text-3xl font-bold tracking-tight">Support Center</h1>
-
-          <p className="mt-2 text-sm text-muted-foreground">
-            Contact our support team and track your support requests.
-          </p>
-        </div>
-
-        <a href="#new-ticket">
-          <Button type="button">
-            <PlusCircle className="mr-2 h-4 w-4" />
-            Create support ticket
-          </Button>
-        </a>
-      </div>
-
-      <Card id="new-ticket">
-        <CardHeader>
-          <CardTitle>How can we help?</CardTitle>
-        </CardHeader>
-
-        <CardContent>
-          <form action={createSupportTicket} className="space-y-5">
-            <div className="space-y-2">
-              <label htmlFor="category" className="text-sm font-medium">
-                Support category
-              </label>
-
-              <select
-                id="category"
-                name="category"
-                required
-                defaultValue="technical"
-                className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
-              >
-                <option value="account">Account</option>
-                <option value="payments">Payments</option>
-                <option value="jobs">Jobs</option>
-                <option value="worker">Worker support</option>
-                <option value="customer">Customer support</option>
-                <option value="technical">Technical issue</option>
-                <option value="other">Other</option>
-              </select>
-            </div>
-
-            <div className="space-y-2">
-              <label htmlFor="subject" className="text-sm font-medium">
-                Subject
-              </label>
-
-              <input
-                id="subject"
-                name="subject"
-                required
-                minLength={5}
-                maxLength={150}
-                placeholder="Briefly describe your issue"
-                className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
-              />
-            </div>
-
-            <div className="space-y-2">
-              <label htmlFor="description" className="text-sm font-medium">
-                Describe your issue
-              </label>
-
-              <textarea
-                id="description"
-                name="description"
-                required
-                minLength={20}
-                maxLength={5000}
-                rows={5}
-                placeholder="Explain what happened and how we can help..."
-                className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
-              />
-              <p className="text-xs text-muted-foreground">
-                Please provide at least 20 characters.
-              </p>
-            </div>
-
-            <Button type="submit" className="w-full sm:w-auto">
-              Submit support request
-            </Button>
-          </form>
+          <SupportTicketDialog />
         </CardContent>
       </Card>
 
+      {/* Support ticket history */}
       <section className="space-y-4">
         <div>
-          <h2 className="text-xl font-semibold">Your support requests</h2>
+          <h2 className="text-xl font-semibold tracking-tight text-foreground">
+            Your support requests
+          </h2>
+
           <p className="mt-1 text-sm text-muted-foreground">
             View your requests and continue conversations with our team.
           </p>
         </div>
 
         {supportTickets.length === 0 ? (
-          <Card>
-            <CardContent className="flex flex-col items-center py-12 text-center">
-              <MessageSquare className="mb-3 h-10 w-10 text-muted-foreground" />
-              <h3 className="font-semibold">No support tickets yet</h3>
-              <p className="mt-2 text-sm text-muted-foreground">
-                Submit the form above if you need help.
+          <Card className="border-border bg-card shadow-sm">
+            <CardContent className="flex flex-col items-center px-5 py-14 text-center">
+              <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-muted text-muted-foreground">
+                <MessageSquare className="h-7 w-7" />
+              </div>
+
+              <h3 className="font-semibold text-foreground">
+                No support tickets yet
+              </h3>
+
+              <p className="mt-2 max-w-sm text-sm leading-6 text-muted-foreground">
+                You haven&apos;t submitted any support requests. If you need
+                assistance, create a support ticket to contact our team.
               </p>
             </CardContent>
           </Card>
@@ -165,23 +120,34 @@ export default async function SupportPage() {
               <Link
                 key={ticket.id}
                 href={`/dashboard/support/${ticket.id}`}
-                className="block rounded-lg border p-4 transition-colors hover:bg-muted/50"
+                className="group block rounded-xl border border-border bg-card p-4 shadow-sm transition-all hover:border-primary/40 hover:bg-muted/30 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:p-5"
               >
-                <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                  <div className="space-y-2">
-                    <h3 className="font-semibold">{ticket.subject}</h3>
+                <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="min-w-0 space-y-2">
+                    <div className="flex items-start gap-2">
+                      <h3 className="font-semibold text-foreground transition-colors group-hover:text-primary">
+                        {ticket.subject}
+                      </h3>
 
-                    <p className="text-sm capitalize text-muted-foreground">
-                      {ticket.category.replaceAll("_", " ")}
-                    </p>
+                      <ArrowUpRight className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground opacity-0 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary group-hover:opacity-100" />
+                    </div>
 
-                    <p className="flex items-center gap-2 text-xs text-muted-foreground">
-                      <Clock className="h-3.5 w-3.5" />
-                      Created {formatDate(ticket.created_at)}
-                    </p>
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                      <p className="text-sm capitalize text-muted-foreground">
+                        {ticket.category.replaceAll("_", " ")}
+                      </p>
+
+                      <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
+                        <Clock className="h-3.5 w-3.5" />
+                        Created {formatDate(ticket.created_at)}
+                      </p>
+                    </div>
                   </div>
 
-                  <Badge variant="secondary" className="w-fit capitalize">
+                  <Badge
+                    variant="outline"
+                    className={`w-fit shrink-0 capitalize ${getStatusStyles(ticket.status)}`}
+                  >
                     {formatStatus(ticket.status)}
                   </Badge>
                 </div>

@@ -6,7 +6,7 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "https://lscerugpsxgwoqjbdktb.supabase.co",
+        hostname: "lscerugpsxgwoqjbdktb.supabase.co",
         pathname: "/storage/v1/object/public/**",
       },
     ],
