@@ -199,7 +199,7 @@ export default async function AvailableJobsPage() {
 
   return (
     <div className="mx-auto max-w-7xl space-y-8 py-8 sm:px-6 lg:px-8">
-      <section>
+      <section className="rounded-xl border border-border bg-card p-5 shadow-sm">
         <p className="text-sm font-semibold text-emerald-700">
           WORKER WORKSPACE
         </p>

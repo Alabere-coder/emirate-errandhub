@@ -115,7 +115,7 @@ export default async function WorkerReviewsPage() {
 
   return (
     <div className="space-y-6 md:p-6">
-      <div>
+      <div className="space-y-1 rounded-xl border border-border bg-card p-5 shadow-sm">
         <h1 className="text-2xl font-bold tracking-tight">My Reviews</h1>
         <p className="mt-1 text-sm text-muted-foreground">
           See your customer feedback and service ratings.

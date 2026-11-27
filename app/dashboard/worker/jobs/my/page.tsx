@@ -200,7 +200,7 @@ export default async function WorkerMyJobsPage() {
 
   return (
     <div className="mx-auto max-w-7xl space-y-8 py-8 sm:px-6 lg:px-8">
-      <section className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <section className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between rounded-xl border border-border bg-card p-5 shadow-sm">
         <div>
           <p className="text-sm font-semibold text-emerald-700">
             WORKER WORKSPACE

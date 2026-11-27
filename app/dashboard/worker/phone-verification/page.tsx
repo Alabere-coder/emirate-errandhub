@@ -59,7 +59,7 @@ export default async function WorkerPhoneVerificationPage({
 
   return (
     <div className="mx-auto max-w-2xl space-y-6">
-      <div>
+      <div className="space-y-2 rounded-xl border border-border bg-card p-5 shadow-sm">
         <h1 className="text-2xl font-semibold tracking-tight">
           Verify your phone number
         </h1>
