@@ -209,7 +209,7 @@ export default async function WorkerDashboardPage() {
     <main className="min-h-screen bg-background">
       <div className="mx-auto max-w-7xl space-y-8 py-8 sm:px-6 lg:px-8">
         {/* Welcome header */}
-        <section className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <section className="flex flex-col gap-4 rounded-xl border border-emerald-900/20 bg-emerald-950 p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h1 className="mt-1 text-3xl font-bold tracking-tight text-foreground">
               <DashboardHeading />
@@ -223,7 +223,7 @@ export default async function WorkerDashboardPage() {
         </section>
 
         {/* Primary action banner */}
-        <section className="relative overflow-hidden rounded-2xl border border-emerald-900/20 bg-emerald-950 to-teal-800 p-6 shadow-sm sm:p-8">
+        <section className="relative overflow-hidden rounded-2xl border border-border bg-card to-teal-800 p-6 shadow-sm sm:p-8">
           <div className="relative flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
             <div className="max-w-2xl">
               <p className="text-sm font-semibold text-emerald-100">
