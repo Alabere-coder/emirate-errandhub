@@ -220,7 +220,7 @@ export default async function AdminReviewsPage() {
             Back to dashboard
           </Link>
 
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div className="flex flex-col gap-3 rounded-xl border border-border bg-card p-5 shadow-sm sm:flex-row sm:items-end sm:justify-between">
             <div>
               <div className="mb-2 flex items-center gap-2 text-sm font-medium text-primary">
                 <MessageSquareText className="size-4" />

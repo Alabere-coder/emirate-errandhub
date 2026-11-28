@@ -42,7 +42,7 @@ export default async function CustomerSettingsPage() {
 
   return (
     <div className="mx-auto w-full max-w-5xl space-y-6 sm:p-6 lg:p-8">
-      <div>
+      <div className="rounded-xl border border-border bg-card p-5 shadow-sm">
         <div className="flex items-center gap-2">
           <Settings className="h-6 w-6 text-emerald-600" />
           <h1 className="text-2xl font-bold tracking-tight text-foreground">

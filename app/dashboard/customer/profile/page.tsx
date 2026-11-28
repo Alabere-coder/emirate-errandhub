@@ -65,7 +65,7 @@ export default async function CustomerProfilePage() {
 
   return (
     <div className="mx-auto w-full max-w-6xl space-y-8 pb-10">
-      <div>
+      <section className="rounded-xl border border-border bg-card p-5 shadow-sm">
         <p className="text-sm font-medium text-primary">Account settings</p>
         <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
           My Profile
@@ -74,8 +74,7 @@ export default async function CustomerProfilePage() {
           Manage your personal information and keep your account details up to
           date.
         </p>
-      </div>
-
+      </section>
       <div className="grid gap-6 lg:grid-cols-[0.85fr_1.5fr]">
         <div className="space-y-6">
           <Card className="overflow-hidden rounded-2xl border-border/70 shadow-sm">

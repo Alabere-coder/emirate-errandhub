@@ -167,7 +167,7 @@ export default async function AdminDisputesPage({
   ).length;
 
   return (
-    <div className="mx-auto max-w-7xl space-y-7 p-4 md:p-6">
+    <div className="mx-auto max-w-7xl space-y-7 md:p-6">
       {/* Page header */}
       <section className="relative overflow-hidden rounded-3xl bg-emerald-950 to-teal-800 p-6 text-white shadow-lg md:p-8">
         <div className="relative flex flex-col justify-between gap-6 md:flex-row md:items-center">

@@ -37,7 +37,7 @@ export default async function CustomerAddressesPage() {
 
   return (
     <main className="mx-auto w-full max-w-6xl space-y-8 pb-10">
-      <header>
+      <section className="flex flex-col gap-4 rounded-xl border border-border bg-card p-5 shadow-sm">
         <p className="text-sm font-medium text-primary">Account settings</p>
         <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
           Saved addresses
@@ -46,7 +46,7 @@ export default async function CustomerAddressesPage() {
           Manage the locations where you need services. Choose a default address
           to make future requests easier.
         </p>
-      </header>
+      </section>
 
       <div className="grid gap-4 grid-cols-2">
         <Card className="rounded-2xl border-border/70 shadow-sm">

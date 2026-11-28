@@ -341,7 +341,7 @@ export default async function AdminDashboardPage() {
 
         <section className="relative overflow-hidden rounded-2xl bg-emerald-950 px-4 py-7 text-white shadow-lg sm:px-8 sm:py-9">
           <div className="relative flex flex-col justify-between gap-7 sm:flex-row sm:items-center">
-            <div className="max-w-2xl">
+            <div className="max-w-2xl s">
               <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1.5 text-xs font-medium text-emerald-300">
                 <LayoutDashboard className="size-3.5" />
                 Admin control centre
@@ -376,12 +376,6 @@ export default async function AdminDashboardPage() {
               Current totals from your database.
             </p>
           </div>
-
-          {/* <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-3">
-            {metrics.map((metric) => (
-              <MetricCard key={metric.title} {...metric} />
-            ))}
-          </div> */}
 
           <div className="space-y-4">
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-2">

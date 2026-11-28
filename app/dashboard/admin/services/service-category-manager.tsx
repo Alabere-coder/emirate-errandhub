@@ -420,7 +420,7 @@ export function ServiceCategoryManager({
     <div className="mx-auto max-w-7xl space-y-8">
       {/* Header */}
       <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-        <div>
+        <div className="flex flex-col gap-1 rounded-xl border border-border bg-card p-5 shadow-sm">
           <p className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
             Admin
           </p>

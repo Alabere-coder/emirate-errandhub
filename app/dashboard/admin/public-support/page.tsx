@@ -76,7 +76,7 @@ export default async function PublicSupportPage() {
     <div className="space-y-8">
       {/* Page heading */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
+        <div className="flex flex-col gap-2 rounded-xl border border-border bg-card p-5 shadow-sm">
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
             <Inbox className="h-4 w-4" />
             Admin / Public Support

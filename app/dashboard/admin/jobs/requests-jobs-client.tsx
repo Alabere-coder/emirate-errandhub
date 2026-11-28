@@ -256,7 +256,7 @@ export function RequestsJobsClient({
     <div className="space-y-7">
       {/* PAGE HEADER */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div>
+        <div className="flex flex-col gap-1 rounded-xl border border-border bg-card p-5 shadow-sm">
           <div className="mb-2 flex items-center gap-2 text-sm font-medium text-primary">
             <ClipboardList className="size-4" />
             Operations

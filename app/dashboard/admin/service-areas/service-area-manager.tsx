@@ -289,7 +289,7 @@ export default function ServiceAreaManager({ serviceAreas }: Props) {
       {/* PAGE HEADER */}
 
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-        <div>
+        <div className="flex flex-col gap-1 rounded-xl border border-border bg-card p-5 shadow-sm">
           <div className="flex items-center gap-2">
             <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
               <MapPin className="h-5 w-5" />
@@ -491,7 +491,7 @@ export default function ServiceAreaManager({ serviceAreas }: Props) {
                     </div>
                   )}
 
-                  <div className="flex flex-col gap-3 border-b border-border px-5 py-4 transition hover:bg-muted/70 last:border-b-0 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="flex flex-row gap-3 border-b border-border px-3 py-4 transition hover:bg-muted/70 last:border-b-0 sm:flex-row sm:items-center justify-between">
                     <div className="flex min-w-0 items-center gap-3">
                       <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-muted text-muted-foreground">
                         {level === 1 ? (

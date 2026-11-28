@@ -158,7 +158,7 @@ export default async function CustomerPaymentHistoryPage() {
 
   return (
     <div className="space-y-6">
-      <div>
+      <div className="flex flex-col gap-1 rounded-xl border border-border bg-card p-5 shadow-sm">
         <h1 className="text-2xl font-bold tracking-tight">Payment History</h1>
         <p className="text-muted-foreground">
           View your payments, transaction details, and payment status.
