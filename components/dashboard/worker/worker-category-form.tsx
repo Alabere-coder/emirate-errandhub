@@ -127,15 +127,14 @@ export function WorkerCategoryForm({
               </p>
             </div>
           ) : (
-            <div className="grid gap-3 grid-cols-2 sm:grid-cols-3 xl:grid-cols-4">
+            <div className="grid gap-3 grid-cols-2 items-center sm:grid-cols-3 xl:grid-cols-4">
               {categories.map((category) => {
                 const checked = selectedIds.includes(category.id);
 
                 return (
                   <label
                     key={category.id}
-                    // className={`group relative flex min-h-28 cursor-pointer items-start gap-3 rounded-xl border p-4 transition duration-200 hover:border-primary/50 hover:bg-muted/30 ${
-                    className={`group relative flex cursor-pointer items-start gap-2 rounded-xl border p-4 transition duration-200 hover:border-primary/50 hover:bg-muted/30 ${
+                    className={`group relative flex items-center cursor-pointer gap-2 rounded-xl border p-4 transition duration-200 hover:border-primary/50 hover:bg-muted/30 ${
                       checked
                         ? "border-primary/60 bg-primary/4 ring-1 ring-primary/10"
                         : "border-border bg-background"

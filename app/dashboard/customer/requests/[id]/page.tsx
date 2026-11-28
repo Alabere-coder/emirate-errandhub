@@ -17,19 +17,22 @@ import { createClient } from "@/lib/supabase/server";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+
 import { QuoteActions } from "@/components/dashboard/customer/quotes/quote-actions";
 import { JobStatusCard } from "@/components/dashboard/customer/requests/job-status-card";
 import { AssignedWorkerCard } from "@/components/dashboard/customer/requests/assigned-worker-card";
 import { JobStatusTimeline } from "@/components/dashboard/customer/requests/job-status-timeline";
+import { CustomerRequestTabs } from "@/components/dashboard/customer/requests/customer-request-tabs";
+
 import { ChatBox } from "@/components/dashboard/shared/chat-box";
+
 import {
   RequestMediaGallery,
   type RequestMediaItem,
 } from "@/components/dashboard/shared/request-media-gallery";
-import {
-  JobMediaGallery,
-  type JobMediaGalleryItem,
-} from "@/components/dashboard/jobs/job-media-gallery";
+
+import { JobMediaGallery } from "@/components/dashboard/jobs/job-media-gallery";
+
 import { DeleteServiceRequestButton } from "@/components/dashboard/customer/requests/delete-service-request-button";
 import { ConfirmJobCompletionButton } from "@/components/dashboard/customer/requests/confirm-job-completion-button";
 import { PayJobButton } from "@/components/dashboard/customer/payments/pay-job-button";
@@ -49,14 +52,6 @@ type JobMedia = {
   uploaded_by: string;
   created_at: string;
   signed_url: string;
-};
-
-const mediaTypeLabels: Record<JobMedia["media_type"], string> = {
-  before: "Before",
-  during: "During",
-  after: "After",
-  proof: "Proof of completion",
-  other: "Other",
 };
 
 type JobStatusHistoryItem = {
@@ -85,7 +80,6 @@ function formatTime(value: string | null) {
   }
 
   const date = new Date();
-
   date.setHours(hours, minutes, 0, 0);
 
   return new Intl.DateTimeFormat("en-NG", {
@@ -158,9 +152,7 @@ export default async function CustomerRequestDetailsPage({
   params,
 }: RequestDetailsPageProps) {
   const { user } = await requireRole(["customer"]);
-
   const { id } = await params;
-
   const supabase = await createClient();
 
   const { data: request, error } = await supabase
@@ -238,6 +230,7 @@ export default async function CustomerRequestDetailsPage({
     notFound();
   }
 
+  // Request media
   const { data: requestMediaRows, error: mediaError } = await supabase
     .from("service_request_media")
     .select("id, file_url, file_type, created_at")
@@ -280,6 +273,7 @@ export default async function CustomerRequestDetailsPage({
     ? request.services[0]
     : request.services;
 
+  // Quotations
   const { data: quotes, error: quotesError } = await supabase
     .from("quotes")
     .select(
@@ -301,6 +295,7 @@ export default async function CustomerRequestDetailsPage({
     console.error("Load customer quotes error:", quotesError);
   }
 
+  // Job
   const { data: job, error: jobError } = await supabase
     .from("jobs")
     .select(
@@ -348,6 +343,7 @@ export default async function CustomerRequestDetailsPage({
     console.error("Customer payment summary error:", paymentSummary.error);
   }
 
+  // Job media
   let jobMedia: JobMedia[] = [];
 
   if (job?.id) {
@@ -394,6 +390,7 @@ export default async function CustomerRequestDetailsPage({
     }
   }
 
+  // Assigned worker
   let assignedWorkerProfile = null;
   let assignedWorker = null;
 
@@ -426,7 +423,9 @@ export default async function CustomerRequestDetailsPage({
     }
   }
 
+  // Conversation and messages
   let conversation = null;
+
   let conversationMessages: Array<{
     id: string;
     message: string | null;
@@ -471,6 +470,7 @@ export default async function CustomerRequestDetailsPage({
     }
   }
 
+  // Job status history
   let jobStatusHistory: JobStatusHistoryItem[] = [];
 
   if (job?.id) {
@@ -496,87 +496,167 @@ export default async function CustomerRequestDetailsPage({
   }
 
   return (
-    <div className="mx-auto w-full max-w-6xl space-y-6 pb-10">
-      {/* Request header */}
-      <Card className="overflow-hidden rounded-2xl border-0 bg-emerald-950 to-teal-800 text-white shadow-lg shadow-emerald-950/10">
-        <CardContent className="relative p-6 sm:p-8">
-          <div className="relative flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
-            <div className="min-w-0">
-              <div className="mb-4 flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-semibold text-emerald-50">
-                  Request details
-                </span>
+    <CustomerRequestTabs
+      overview={
+        <div className="space-y-6">
+          {/* Request header */}
+          <Card className="overflow-hidden rounded-2xl border-0 bg-linear-to-br from-emerald-950 to-teal-800 text-white shadow-lg shadow-emerald-950/10">
+            <CardContent className="relative p-6 sm:p-8">
+              <div className="relative flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
+                <div className="min-w-0">
+                  <div className="mb-4 flex flex-wrap items-center gap-2">
+                    <span className="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-semibold text-emerald-50">
+                      Request details
+                    </span>
 
-                {request.is_urgent && (
-                  <Badge
-                    variant="destructive"
-                    className="gap-1 rounded-full border border-red-300/20"
-                  >
-                    <AlertCircle className="h-3 w-3" />
-                    Urgent
-                  </Badge>
-                )}
-              </div>
+                    {request.is_urgent && (
+                      <Badge
+                        variant="destructive"
+                        className="gap-1 rounded-full border border-red-300/20"
+                      >
+                        <AlertCircle className="h-3 w-3" />
+                        Urgent
+                      </Badge>
+                    )}
+                  </div>
 
-              <h1 className="wrap-break-word text-2xl font-bold tracking-tight sm:text-3xl">
-                {request.title}
-              </h1>
+                  <h1 className="wrap-break-word text-2xl font-bold tracking-tight sm:text-3xl">
+                    {request.title}
+                  </h1>
 
-              <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-emerald-100/90">
-                <span>{category?.name ?? "Service category"}</span>
+                  <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-emerald-100/90">
+                    <span>{category?.name ?? "Service category"}</span>
 
-                {service?.name && (
-                  <>
-                    <span className="text-emerald-100/50">/</span>
-                    <span>{service.name}</span>
-                  </>
-                )}
-              </div>
+                    {service?.name && (
+                      <>
+                        <span className="text-emerald-100/50">/</span>
+                        <span>{service.name}</span>
+                      </>
+                    )}
+                  </div>
 
-              <p className="mt-4 text-sm text-emerald-100/70">
-                Request reference:{" "}
-                <span className="font-mono text-emerald-50">{request.id}</span>
-              </p>
-            </div>
-
-            <div className="flex shrink-0 flex-col items-start gap-3 sm:items-end">
-              {request.status === "pending" && (
-                <div className="flex flex-wrap gap-2">
-                  <Link
-                    href={`/dashboard/customer/requests/${request.id}/edit`}
-                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
-                  >
-                    <Pencil className="h-4 w-4" />
-                    Edit Request
-                  </Link>
-
-                  <DeleteServiceRequestButton requestId={request.id} />
+                  <p className="mt-4 text-sm text-emerald-100/70">
+                    Request reference:{" "}
+                    <span className="font-mono text-emerald-50">
+                      {request.id}
+                    </span>
+                  </p>
                 </div>
-              )}
 
-              <Badge
-                className={`${getStatusClassName(request.status)} rounded-full border px-3 py-1.5`}
-              >
-                {getStatusLabel(request.status)}
-              </Badge>
+                <div className="flex shrink-0 flex-col items-start gap-3 sm:items-end">
+                  {request.status === "pending" && (
+                    <div className="flex flex-wrap gap-2">
+                      <Link
+                        href={`/dashboard/customer/requests/${request.id}/edit`}
+                        className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+                      >
+                        <Pencil className="h-4 w-4" />
+                        Edit Request
+                      </Link>
 
-              <div className="rounded-xl border border-white/15 bg-white/10 px-4 py-3 backdrop-blur-sm sm:min-w-48">
-                <p className="text-xs font-medium text-emerald-100/80">
-                  Your budget
-                </p>
-                <p className="mt-1 text-xl font-bold text-white">
-                  {formatCurrency(request.budget, request.currency)}
-                </p>
+                      <DeleteServiceRequestButton requestId={request.id} />
+                    </div>
+                  )}
+
+                  <Badge
+                    className={`${getStatusClassName(request.status)} rounded-full border px-3 py-1.5`}
+                  >
+                    {getStatusLabel(request.status)}
+                  </Badge>
+
+                  <div className="rounded-xl border border-white/15 bg-white/10 px-4 py-3 backdrop-blur-sm sm:min-w-48">
+                    <p className="text-xs font-medium text-emerald-100/80">
+                      Your budget
+                    </p>
+
+                    <p className="mt-1 text-xl font-bold text-white">
+                      {formatCurrency(request.budget, request.currency)}
+                    </p>
+                  </div>
+                </div>
               </div>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
+            </CardContent>
+          </Card>
 
-      <div className="grid items-start gap-6 lg:grid-cols-3">
-        {/* Main content */}
-        <div className="min-w-0 space-y-6 lg:col-span-2">
-          {/* Quotations */}
+          {/* Job tracking */}
+          {job && (
+            <>
+              <Card className="overflow-hidden rounded-2xl border-border shadow-sm">
+                <CardHeader className="border-b border-border px-5 py-5 sm:px-6">
+                  <CardTitle className="text-lg font-bold text-foreground">
+                    Job Tracking
+                  </CardTitle>
+                </CardHeader>
+
+                <CardContent className="p-5 sm:p-6">
+                  <JobStatusCard
+                    status={job.status}
+                    agreedAmount={job.agreed_amount}
+                    currency={job.currency}
+                    scheduledAt={job.scheduled_at}
+                    startedAt={job.started_at}
+                    completedAt={job.completed_at}
+                  />
+
+                  {(job.status === "assigned" ||
+                    job.status === "completed") && (
+                    <div className="mt-5 border-t border-border pt-5">
+                      <h3 className="font-semibold text-foreground">
+                        Job Payment
+                      </h3>
+
+                      <p className="mb-4 mt-1 text-sm leading-6 text-muted-foreground">
+                        {job.status === "completed"
+                          ? "This job is complete, but payment has not been recorded. Complete payment to finalize the job's payment record."
+                          : "Complete the required upfront payment before your service provider starts the job."}
+                      </p>
+
+                      {paymentSummary && !paymentSummary.error && (
+                        <PayJobButton
+                          jobId={job.id}
+                          paymentSummary={paymentSummary}
+                        />
+                      )}
+                    </div>
+                  )}
+
+                  {job.status === "completed" && (
+                    <div className="mt-5 border-t border-border pt-5">
+                      {job.customer_confirmed_at ? (
+                        <div className="rounded-xl border border-green-200 bg-green-50 p-4 dark:border-green-500/25 dark:bg-green-500/10">
+                          <div className="flex items-center gap-2 text-sm font-semibold text-green-800 dark:text-green-300">
+                            <CheckCircle2 className="h-5 w-5" />
+                            Completion confirmed
+                          </div>
+
+                          <p className="mt-1 text-sm leading-6 text-green-700 dark:text-green-200/80">
+                            You have confirmed this job. Earnings release
+                            remains subject to payment verification and
+                            administrator approval.
+                          </p>
+                        </div>
+                      ) : (
+                        <ConfirmJobCompletionButton jobId={job.id} />
+                      )}
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
+
+              <JobStatusTimeline history={jobStatusHistory} />
+
+              <div className="overflow-hidden rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-6">
+                <AssignedWorkerCard
+                  worker={assignedWorker}
+                  workerProfile={assignedWorkerProfile}
+                />
+              </div>
+            </>
+          )}
+        </div>
+      }
+      quotations={
+        <div className="space-y-6">
           <Card className="overflow-hidden rounded-2xl border-border shadow-sm">
             <CardHeader className="border-b border-border bg-card px-5 py-5 sm:px-6">
               <div className="flex items-center justify-between gap-3">
@@ -584,6 +664,7 @@ export default async function CustomerRequestDetailsPage({
                   <CardTitle className="text-lg font-bold text-foreground">
                     Quotations
                   </CardTitle>
+
                   <p className="mt-1 text-sm text-muted-foreground">
                     Review the offers submitted for your request.
                   </p>
@@ -609,9 +690,11 @@ export default async function CustomerRequestDetailsPage({
                   <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-card text-muted-foreground shadow-sm ring-1 ring-border">
                     <Wallet className="h-5 w-5" />
                   </div>
+
                   <h3 className="mt-4 font-semibold text-foreground">
                     No quotations yet
                   </h3>
+
                   <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-muted-foreground">
                     Service providers have not submitted any quotations for this
                     request yet.
@@ -727,8 +810,33 @@ export default async function CustomerRequestDetailsPage({
               )}
             </CardContent>
           </Card>
+        </div>
+      }
+      media={
+        <div className="space-y-6">
+          <div className="overflow-hidden rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-6">
+            <RequestMediaGallery media={requestMedia} />
+          </div>
 
-          {/* Request details */}
+          {job && (
+            <div className="overflow-hidden rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-6">
+              <JobMediaGallery media={jobMedia} />
+            </div>
+          )}
+        </div>
+      }
+      messages={
+        conversation ? (
+          <ChatBox
+            conversationId={conversation.id}
+            currentUserId={user.id}
+            initialMessages={conversationMessages}
+          />
+        ) : null
+      }
+      details={
+        <div className="space-y-6">
+          {/* Request description */}
           <Card className="overflow-hidden rounded-2xl border-border shadow-sm">
             <CardHeader className="border-b border-border px-5 py-5 sm:px-6">
               <CardTitle className="text-lg font-bold text-foreground">
@@ -742,11 +850,6 @@ export default async function CustomerRequestDetailsPage({
               </p>
             </CardContent>
           </Card>
-
-          {/* Request media */}
-          <div className="overflow-hidden rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-6">
-            <RequestMediaGallery media={requestMedia} />
-          </div>
 
           {/* Service information */}
           <Card className="overflow-hidden rounded-2xl border-border shadow-sm">
@@ -799,97 +902,6 @@ export default async function CustomerRequestDetailsPage({
             </CardContent>
           </Card>
 
-          {/* Job tracking */}
-          {job && (
-            <>
-              <Card className="overflow-hidden rounded-2xl border-border shadow-sm">
-                <CardHeader className="border-b border-border px-5 py-5 sm:px-6">
-                  <CardTitle className="text-lg font-bold text-foreground">
-                    Job Tracking
-                  </CardTitle>
-                </CardHeader>
-
-                <CardContent className="p-5 sm:p-6">
-                  <JobStatusCard
-                    status={job.status}
-                    agreedAmount={job.agreed_amount}
-                    currency={job.currency}
-                    scheduledAt={job.scheduled_at}
-                    startedAt={job.started_at}
-                    completedAt={job.completed_at}
-                  />
-
-                  {(job.status === "assigned" ||
-                    job.status === "completed") && (
-                    <div className="mt-5 border-t border-border pt-5">
-                      <h3 className="font-semibold text-foreground">
-                        Job Payment
-                      </h3>
-
-                      <p className="mt-1 mb-4 text-sm leading-6 text-muted-foreground">
-                        {job.status === "completed"
-                          ? "This job is complete, but payment has not been recorded. Complete payment to finalize the job's payment record."
-                          : "Complete the required upfront payment before your service provider starts the job."}
-                      </p>
-
-                      {paymentSummary && !paymentSummary.error && (
-                        <PayJobButton
-                          jobId={job.id}
-                          paymentSummary={paymentSummary}
-                        />
-                      )}
-                    </div>
-                  )}
-
-                  {job.status === "completed" && (
-                    <div className="mt-5 border-t border-border pt-5">
-                      {job.customer_confirmed_at ? (
-                        <div className="rounded-xl border border-green-200 bg-green-50 p-4 dark:border-green-500/25 dark:bg-green-500/10">
-                          <div className="flex items-center gap-2 text-sm font-semibold text-green-800 dark:text-green-300">
-                            <CheckCircle2 className="h-5 w-5" />
-                            Completion confirmed
-                          </div>
-
-                          <p className="mt-1 text-sm leading-6 text-green-700 dark:text-green-200/80">
-                            You have confirmed this job. Earnings release
-                            remains subject to payment verification and
-                            administrator approval.
-                          </p>
-                        </div>
-                      ) : (
-                        <ConfirmJobCompletionButton jobId={job.id} />
-                      )}
-                    </div>
-                  )}
-                </CardContent>
-              </Card>
-
-              <JobStatusTimeline history={jobStatusHistory} />
-
-              <div className="overflow-hidden rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-6">
-                <AssignedWorkerCard
-                  worker={assignedWorker}
-                  workerProfile={assignedWorkerProfile}
-                />
-              </div>
-
-              <div className="overflow-hidden rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-6">
-                <JobMediaGallery media={jobMedia} />
-              </div>
-            </>
-          )}
-
-          {/* Conversation */}
-          {conversation && (
-            <div className="overflow-hidden rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-6">
-              <ChatBox
-                conversationId={conversation.id}
-                currentUserId={user.id}
-                initialMessages={conversationMessages}
-              />
-            </div>
-          )}
-
           {/* Service location */}
           <Card className="overflow-hidden rounded-2xl border-border shadow-sm">
             <CardHeader className="border-b border-border px-5 py-5 sm:px-6">
@@ -934,15 +946,14 @@ export default async function CustomerRequestDetailsPage({
               )}
             </CardContent>
           </Card>
-        </div>
 
-        {/* Sidebar */}
-        <aside className="space-y-5 lg:sticky lg:top-6">
+          {/* Preferred schedule */}
           <Card className="overflow-hidden rounded-2xl border-border shadow-sm">
             <CardHeader className="border-b border-border px-5 py-5">
               <CardTitle className="text-base font-bold text-foreground">
                 Schedule
               </CardTitle>
+
               <p className="text-sm text-muted-foreground">
                 Your preferred service timing.
               </p>
@@ -983,25 +994,7 @@ export default async function CustomerRequestDetailsPage({
             </CardContent>
           </Card>
 
-          <Card className="overflow-hidden rounded-2xl border-border shadow-sm">
-            <CardHeader className="border-b border-emerald-800 bg-emerald-950 to-teal-800 px-5 py-4 text-white">
-              <CardTitle className="flex items-center gap-2 text-base font-bold">
-                <Wallet className="h-4 w-4 text-emerald-200" />
-                Budget
-              </CardTitle>
-            </CardHeader>
-
-            <CardContent className="p-5">
-              <p className="text-xs font-medium text-muted-foreground">
-                Estimated budget
-              </p>
-
-              <p className="mt-2 wrap-break-word text-2xl font-bold tracking-tight text-foreground">
-                {formatCurrency(request.budget, request.currency)}
-              </p>
-            </CardContent>
-          </Card>
-
+          {/* Request information */}
           <Card className="overflow-hidden rounded-2xl border-border shadow-sm">
             <CardHeader className="border-b border-border px-5 py-5">
               <CardTitle className="text-base font-bold text-foreground">
@@ -1046,6 +1039,7 @@ export default async function CustomerRequestDetailsPage({
             </CardContent>
           </Card>
 
+          {/* Helpful information */}
           <div className="rounded-2xl border border-emerald-200 bg-linear-to-br from-emerald-50 to-background p-5 dark:border-emerald-900/60 dark:from-emerald-950/40 dark:to-card">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-card text-emerald-700 shadow-sm ring-1 ring-emerald-200 dark:text-emerald-300 dark:ring-emerald-800">
               <Wrench className="h-5 w-5" />
@@ -1068,8 +1062,8 @@ export default async function CustomerRequestDetailsPage({
               All my requests
             </Link>
           </div>
-        </aside>
-      </div>
-    </div>
+        </div>
+      }
+    />
   );
 }
