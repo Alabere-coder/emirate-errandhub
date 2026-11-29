@@ -475,7 +475,7 @@ export default async function WorkerJobDetailPage({
         </CardContent>
       </Card>
 
-      <RequestMediaGallery media={requestMedia} />
+      {/* <RequestMediaGallery media={requestMedia} /> */}
 
       <Card>
         <CardHeader>
@@ -517,6 +517,7 @@ export default async function WorkerJobDetailPage({
 
   const mediaContent = (
     <div className="space-y-6">
+      <RequestMediaGallery media={requestMedia} />
       <Card>
         <CardHeader>
           <CardTitle>Job Media</CardTitle>
