@@ -470,6 +470,39 @@ export default async function CustomerRequestDetailsPage({
     }
   }
 
+  let unreadMessageCount = 0;
+
+  if (conversation?.id) {
+    const { data: participant, error: participantError } = await supabase
+      .from("conversation_participants")
+      .select("last_read_at")
+      .eq("conversation_id", conversation.id)
+      .eq("user_id", user.id)
+      .maybeSingle();
+
+    if (participantError) {
+      console.error("Load conversation read status error:", participantError);
+    } else {
+      let unreadQuery = supabase
+        .from("messages")
+        .select("id", { count: "exact", head: true })
+        .eq("conversation_id", conversation.id)
+        .neq("sender_id", user.id);
+
+      if (participant?.last_read_at) {
+        unreadQuery = unreadQuery.gt("created_at", participant.last_read_at);
+      }
+
+      const { count, error: unreadError } = await unreadQuery;
+
+      if (unreadError) {
+        console.error("Load unread message count error:", unreadError);
+      } else {
+        unreadMessageCount = count ?? 0;
+      }
+    }
+  }
+
   // Job status history
   let jobStatusHistory: JobStatusHistoryItem[] = [];
 
@@ -497,10 +530,13 @@ export default async function CustomerRequestDetailsPage({
 
   return (
     <CustomerRequestTabs
+      conversationId={conversation?.id ?? null}
+      customerId={user.id}
+      unreadMessageCount={unreadMessageCount}
       overview={
         <div className="space-y-6">
           {/* Request header */}
-          <Card className="overflow-hidden rounded-2xl border-0 bg-linear-to-br from-emerald-950 to-teal-800 text-white shadow-lg shadow-emerald-950/10">
+          <Card className="overflow-hidden rounded-2xl border-0 bg-emerald-950 text-white shadow-lg shadow-emerald-950/10">
             <CardContent className="relative p-6 sm:p-8">
               <div className="relative flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
                 <div className="min-w-0">

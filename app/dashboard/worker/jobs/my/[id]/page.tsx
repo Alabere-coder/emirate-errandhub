@@ -303,6 +303,39 @@ export default async function WorkerJobDetailPage({
     }
   }
 
+  let unreadMessageCount = 0;
+
+  if (conversation?.id) {
+    const { data: participant, error: participantError } = await supabase
+      .from("conversation_participants")
+      .select("last_read_at")
+      .eq("conversation_id", conversation.id)
+      .eq("user_id", user.id)
+      .maybeSingle();
+
+    if (participantError) {
+      console.error("Load conversation read status error:", participantError);
+    } else {
+      let unreadQuery = supabase
+        .from("messages")
+        .select("id", { count: "exact", head: true })
+        .eq("conversation_id", conversation.id)
+        .neq("sender_id", user.id);
+
+      if (participant?.last_read_at) {
+        unreadQuery = unreadQuery.gt("created_at", participant.last_read_at);
+      }
+
+      const { count, error: unreadError } = await unreadQuery;
+
+      if (unreadError) {
+        console.error("Load unread message count error:", unreadError);
+      } else {
+        unreadMessageCount = count ?? 0;
+      }
+    }
+  }
+
   const location = [request?.address, request?.city, request?.state]
     .filter(Boolean)
     .join(", ");
@@ -715,6 +748,9 @@ export default async function WorkerJobDetailPage({
       <div className="grid gap-4 lg:grid-cols-[1fr_300px]">
         <div className="min-w-0">
           <WorkerJobTabs
+            conversationId={conversation?.id ?? null}
+            workerId={user.id}
+            unreadMessageCount={unreadMessageCount}
             overview={overviewContent}
             media={mediaContent}
             messages={messagesContent}
