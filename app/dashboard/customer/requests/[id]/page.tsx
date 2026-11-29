@@ -850,15 +850,9 @@ export default async function CustomerRequestDetailsPage({
       }
       media={
         <div className="space-y-6">
-          <div className="overflow-hidden rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-6">
-            <RequestMediaGallery media={requestMedia} />
-          </div>
+          <RequestMediaGallery media={requestMedia} />
 
-          {job && (
-            <div className="overflow-hidden rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-6">
-              <JobMediaGallery media={jobMedia} />
-            </div>
-          )}
+          {job && <JobMediaGallery media={jobMedia} />}
         </div>
       }
       messages={

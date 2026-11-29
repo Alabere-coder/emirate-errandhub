@@ -518,12 +518,10 @@ export default async function WorkerJobDetailPage({
   const mediaContent = (
     <div className="space-y-6">
       <RequestMediaGallery media={requestMedia} />
-      <Card>
-        <CardHeader>
-          <CardTitle>Job Media</CardTitle>
-        </CardHeader>
+      <div>
+        <h2>Job Media</h2>
 
-        <CardContent className="space-y-6">
+        <div className="space-y-6">
           <JobMediaUploader jobId={job.id} />
 
           {jobMedia.length === 0 ? (
@@ -588,8 +586,8 @@ export default async function WorkerJobDetailPage({
               })}
             </div>
           )}
-        </CardContent>
-      </Card>
+        </div>
+      </div>
     </div>
   );
 
