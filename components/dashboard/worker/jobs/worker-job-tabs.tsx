@@ -151,7 +151,16 @@ export function WorkerJobTabs({
 
   return (
     <div className="min-w-0 pb-28">
-      <main className="mx-auto w-full max-w-6xl">{content[activeTab]}</main>
+      {/* <main className="mx-auto w-full max-w-6xl">{content[activeTab]}</main> */}
+      <main
+        className={`mx-auto w-full max-w-6xl ${
+          activeTab === "messages"
+            ? "flex h-[calc(100dvh-4rem)] min-h-0 flex-col"
+            : ""
+        }`}
+      >
+        {content[activeTab]}
+      </main>
 
       <nav
         aria-label="Job details navigation"

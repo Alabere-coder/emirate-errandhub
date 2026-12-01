@@ -47,27 +47,18 @@ export function ChatBox({
     setMessages(initialMessages);
   }, [initialMessages]);
 
-  /*
-   * Reset the submission guard when the server action finishes.
-   */
   useEffect(() => {
     if (!isPending) {
       isSubmittingRef.current = false;
     }
   }, [isPending]);
 
-  /*
-   * Clear the input after a successful message submission.
-   */
   useEffect(() => {
     if (state.success && messageInputRef.current) {
       messageInputRef.current.value = "";
     }
   }, [state.success]);
 
-  /*
-   * Subscribe to new messages for this conversation.
-   */
   useEffect(() => {
     const supabase = createBrowserClient(
       process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -88,9 +79,6 @@ export function ChatBox({
           const newMessage = payload.new as ChatMessage;
 
           setMessages((currentMessages) => {
-            /*
-             * Prevent the same message from being added twice.
-             */
             if (
               currentMessages.some((message) => message.id === newMessage.id)
             ) {
@@ -104,34 +92,36 @@ export function ChatBox({
       .subscribe();
 
     return () => {
-      supabase.removeChannel(channel);
+      void supabase.removeChannel(channel);
     };
   }, [conversationId]);
 
-  /*
-   * Scroll to the newest message.
-   */
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({
       behavior: "smooth",
+      block: "end",
     });
   }, [messages.length]);
 
   return (
-    <div className="flex h-[500px] flex-col overflow-hidden rounded-xl border bg-background">
-      <div className="border-b px-4 py-3">
-        <h2 className="font-semibold">Messages</h2>
+    <div className="flex h-[calc(100dvh-12rem)] w-full flex-col overflow-hidden scrollbar-none border border-border bg-card rounded-lg">
+      {/* Chat header */}
+      <div className="flex shrink-0 items-center border-b border-border bg-emerald-950 px-4 py-3">
+        <div className="min-w-0">
+          <h2 className="font-semibold text-foreground">Messages</h2>
 
-        <p className="text-sm text-muted-foreground">
-          Chat with the other participant
-        </p>
+          <p className="text-sm text-muted-foreground">
+            Chat with the other participant
+          </p>
+        </div>
       </div>
 
-      <div className="flex-1 space-y-3 overflow-y-auto p-4">
+      {/* Messages */}
+      <div className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain p-4">
         {messages.length === 0 ? (
-          <div className="flex h-full items-center justify-center text-center">
+          <div className="flex min-h-full items-center justify-center text-center">
             <div>
-              <p className="font-medium">No messages yet</p>
+              <p className="font-medium text-foreground">No messages yet</p>
 
               <p className="text-sm text-muted-foreground">
                 Start the conversation.
@@ -148,13 +138,13 @@ export function ChatBox({
                 className={`flex ${isMine ? "justify-end" : "justify-start"}`}
               >
                 <div
-                  className={`max-w-[80%] rounded-2xl px-4 py-2 ${
+                  className={`max-w-[85%] rounded-2xl px-4 py-2 sm:max-w-[75%] ${
                     isMine
                       ? "rounded-br-sm bg-primary text-primary-foreground"
-                      : "rounded-bl-sm bg-muted"
+                      : "rounded-bl-sm bg-muted text-foreground"
                   }`}
                 >
-                  <p className="whitespace-pre-wrap break-words text-sm">
+                  <p className="whitespace-pre-wrap wrap-break-word text-sm">
                     {item.message}
                   </p>
 
@@ -176,12 +166,14 @@ export function ChatBox({
         <div ref={messagesEndRef} />
       </div>
 
+      {/* Error */}
       {state.error && (
-        <div className="border-t px-4 py-2 text-sm text-destructive">
+        <div className="shrink-0 border-t border-border bg-destructive/5 px-4 py-2 text-sm text-destructive">
           {state.error}
         </div>
       )}
 
+      {/* Message input */}
       <form
         action={formAction}
         onSubmit={(event) => {
@@ -192,7 +184,7 @@ export function ChatBox({
 
           isSubmittingRef.current = true;
         }}
-        className="flex gap-2 border-t p-3"
+        className="flex shrink-0 items-center gap-2 border-t border-border bg-emerald-950 p-3"
       >
         <input type="hidden" name="conversationId" value={conversationId} />
 
@@ -204,17 +196,16 @@ export function ChatBox({
           maxLength={5000}
           disabled={isPending}
           autoComplete="off"
-          className="min-w-0 flex-1 rounded-lg border bg-background px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-ring"
+          className="h-11 min-w-0 flex-1 rounded-lg border border-input bg-card px-3 text-sm text-foreground outline-none transition-shadow placeholder:text-muted-foreground focus:ring-2 focus:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
         />
 
         <button
           type="submit"
           disabled={isPending}
-          className="inline-flex items-center justify-center rounded-lg bg-primary px-4 py-2 text-primary-foreground disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+          aria-label="Send message"
         >
           <Send className="size-4" />
-
-          <span className="sr-only">Send message</span>
         </button>
       </form>
     </div>
