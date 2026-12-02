@@ -534,7 +534,7 @@ export default async function CustomerRequestDetailsPage({
       customerId={user.id}
       unreadMessageCount={unreadMessageCount}
       overview={
-        <div className="space-y-6">
+        <div className="space-y-6 pb-6">
           {/* Request header */}
           <Card className="overflow-hidden rounded-2xl border-0 bg-emerald-950 text-white shadow-lg shadow-emerald-950/10">
             <CardContent className="relative p-6 sm:p-8">
@@ -692,7 +692,7 @@ export default async function CustomerRequestDetailsPage({
         </div>
       }
       quotations={
-        <div className="space-y-6">
+        <div className="space-y-6 pb-6">
           <Card className="overflow-hidden rounded-2xl border-border shadow-sm">
             <CardHeader className="border-b border-border bg-card px-5 py-5 sm:px-6">
               <div className="flex items-center justify-between gap-3">
@@ -849,7 +849,7 @@ export default async function CustomerRequestDetailsPage({
         </div>
       }
       media={
-        <div className="space-y-6">
+        <div className="space-y-6 pb-6">
           <RequestMediaGallery media={requestMedia} />
 
           {job && <JobMediaGallery media={jobMedia} />}
@@ -865,7 +865,7 @@ export default async function CustomerRequestDetailsPage({
         ) : null
       }
       details={
-        <div className="space-y-6">
+        <div className="space-y-6 pb-6">
           {/* Request description */}
           <Card className="overflow-hidden rounded-2xl border-border shadow-sm">
             <CardHeader className="border-b border-border px-5 py-5 sm:px-6">
