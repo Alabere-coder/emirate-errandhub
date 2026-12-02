@@ -104,7 +104,8 @@ export function ChatBox({
   }, [messages.length]);
 
   return (
-    <div className="flex h-[calc(100svh-8.5rem)] sm:h-[calc(100dvh-10rem)] -ml-4 -mt-6 -mr-4 w-auto flex-col overflow-hidden scrollbar-none border border-border bg-card sm:rounded-lg">
+    // <div className="flex h-[calc(100svh-8.5rem)] sm:h-[calc(100svh-10rem)] -ml-4 -mt-6 -mr-4 w-auto flex-col overflow-hidden scrollbar-none border border-border bg-card sm:rounded-lg">
+    <div className="relative -ml-4 -mr-4 -mt-6 flex h-[calc(100svh-8.5rem)] min-h-0 w-auto flex-col overflow-hidden border border-border bg-card sm:h-[calc(100svh-10rem)] sm:rounded-lg">
       {/* Chat header */}
       <div className="flex shrink-0 items-center border-b border-border bg-emerald-950 px-4 py-3">
         <div className="min-w-0">
