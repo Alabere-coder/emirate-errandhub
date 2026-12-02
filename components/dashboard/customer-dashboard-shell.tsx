@@ -421,7 +421,7 @@ export function CustomerDashboardShell({
           <div className="mx-auto w-full max-w-360">{children}</div>
         </main>
 
-        <SupportButton />
+        {/* <SupportButton /> */}
       </div>
     </div>
   );

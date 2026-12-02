@@ -156,7 +156,7 @@ export function CustomerRequestTabs({
   }, [conversationId, customerId]);
 
   return (
-    <div className="min-w-0 pb-8">
+    <div className="min-w-0">
       <main className="mx-auto w-auto max-w-6xl ">{content[activeTab]}</main>
 
       <nav
