@@ -147,22 +147,30 @@ export default async function CustomerDashboardPage() {
 
   return (
     <main className="min-h-screen bg-background">
-      <div className="mx-auto max-w-7xl py-6 sm:px-6 sm:py-9 lg:px-8">
+      <div className="mx-auto max-w-7xl space-y-7 px-0 py-4 sm:space-y-9 sm:px-6 sm:py-9 lg:px-8">
         {/* Welcome banner */}
-        <section className="relative isolate overflow-hidden rounded-3xl bg-emerald-950 px-3 py-8 text-white shadow-sm sm:px-9 sm:py-10 dark:bg-emerald-950">
-          <div className="relative flex flex-col gap-7 sm:flex-row sm:items-center sm:justify-between">
+        <section className="relative isolate overflow-hidden rounded-2xl bg-emerald-950 px-5 py-7 text-white shadow-sm sm:rounded-3xl sm:px-9 sm:py-10 dark:bg-emerald-950">
+          <div className="pointer-events-none absolute -right-16 -top-24 h-64 w-64 rounded-full bg-emerald-500/10 blur-3xl" />
+          <div className="pointer-events-none absolute -bottom-28 right-1/3 h-56 w-56 rounded-full bg-teal-400/10 blur-3xl" />
+
+          <div className="relative flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
             <div className="max-w-2xl">
+              <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-emerald-100">
+                <span className="h-1.5 w-1.5 rounded-full bg-teal-400" />
+                Your personal dashboard
+              </div>
+
               <DashboardHeading />
 
-              <p className="mt-3 max-w-xl text-sm leading-6 text-slate-300 sm:text-base">
+              <p className="mt-2 max-w-xl text-sm leading-6 text-emerald-100/75 sm:mt-3 sm:text-base">
                 What do you need help with today? Find trusted professionals,
                 manage your requests, and keep your jobs on track.
               </p>
 
-              <div className="mt-6 flex flex-wrap gap-3">
+              <div className="mt-5 flex flex-col gap-3 min-[420px]:flex-row sm:mt-6">
                 <Link
                   href="/dashboard/customer/requests/new"
-                  className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-teal-400 px-5 text-sm font-semibold text-slate-950 transition hover:bg-teal-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-400/30"
+                  className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-teal-400 px-5 text-sm font-semibold text-slate-950 shadow-sm transition hover:bg-teal-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-400/30"
                 >
                   <Plus className="h-4 w-4" />
                   Request a service
@@ -170,7 +178,7 @@ export default async function CustomerDashboardPage() {
 
                 <Link
                   href="/services"
-                  className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-white/20 px-5 text-sm font-medium text-white transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/20"
+                  className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 text-sm font-medium text-white transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/20"
                 >
                   Explore services
                   <ArrowRight className="h-4 w-4" />
@@ -185,71 +193,37 @@ export default async function CustomerDashboardPage() {
         </section>
 
         {/* Customer marketing campaigns */}
-        <div className="mt-8">
+        <div className=" sm:px-0">
           <CampaignBanners placement="customer_dashboard" />
         </div>
 
-        {/* Quick navigation */}
-        <section className="mt-8">
-          <div className="mb-4">
-            <h2 className="text-lg font-semibold tracking-tight text-foreground">
-              Quick access
-            </h2>
-
-            <p className="mt-1 text-sm text-muted-foreground">
-              Everything you need, just a click away.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <DashboardCard
-              href="/services"
-              title="Find a service"
-              description="Discover services and professionals."
-              accent="bg-teal-50 text-teal-700 dark:bg-teal-950/40 dark:text-teal-300"
-            />
-
-            <DashboardCard
-              href="/dashboard/customer/requests"
-              title="My requests"
-              description="Track requests and review quotations."
-              accent="bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300"
-            />
-
-            <DashboardCard
-              href="/dashboard/customer/favorites"
-              title="Favorites"
-              description="Return to your saved providers."
-              accent="bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300"
-            />
-
-            <DashboardCard
-              href="/dashboard/customer/profile"
-              title="My profile"
-              description="Manage your account details."
-              accent="bg-violet-50 text-violet-700 dark:bg-violet-950/40 dark:text-violet-300"
-            />
-          </div>
-        </section>
-
         {/* Overview */}
-        <section className="mt-8">
-          <div className="mb-4">
-            <h2 className="text-lg font-semibold tracking-tight text-foreground">
-              Your overview
-            </h2>
+        <section className=" sm:px-0">
+          <div className="mb-4 flex items-end justify-between gap-3">
+            <div>
+              <h2 className="text-lg font-semibold tracking-tight text-foreground">
+                Your overview
+              </h2>
+              <p className="mt-1 text-sm text-muted-foreground">
+                A snapshot of your latest activity.
+              </p>
+            </div>
 
-            <p className="mt-1 text-sm text-muted-foreground">
-              A snapshot of your latest activity.
-            </p>
+            <Link
+              href="/dashboard/customer/requests"
+              className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-emerald-700 transition hover:text-emerald-800 dark:text-emerald-400 dark:hover:text-emerald-300 sm:text-sm"
+            >
+              View requests
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
           </div>
 
-          <div className="grid gap-4 grid-cols-2 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
             <OverviewCard
               icon={<ClipboardList className="h-5 w-5" />}
-              label="Recent active requests"
+              label="Active requests"
               value={activeRequests}
-              description="From your latest five requests"
+              description="Among your latest 5 requests"
               accent="bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300"
             />
 
@@ -257,23 +231,23 @@ export default async function CustomerDashboardPage() {
               icon={<Clock3 className="h-5 w-5" />}
               label="Quotes to review"
               value={pendingQuotes}
-              description="Requests with quotations received"
+              description="Awaiting your response"
               accent="bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300"
             />
 
             <OverviewCard
               icon={<CheckCircle2 className="h-5 w-5" />}
-              label="Recently completed"
+              label="Completed jobs"
               value={completedRequests}
-              description="Completed among your latest five requests"
+              description="All completed jobs"
               accent="bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300"
             />
           </div>
         </section>
 
         {/* Active jobs */}
-        <section className="mt-10">
-          <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+        <section className=" sm:px-0">
+          <div className="mb-4 flex flex-col gap-2 sm:mb-5 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <h2 className="text-xl font-semibold tracking-tight text-foreground">
                 Active jobs
@@ -285,16 +259,16 @@ export default async function CustomerDashboardPage() {
             </div>
 
             <Link
-              href="/dashboard/customer/requests"
+              href="/dashboard/customer/jobs"
               className="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-foreground transition hover:text-emerald-700 dark:hover:text-emerald-400"
             >
-              View all requests
+              View all jobs
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
 
           {activeJobs.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-border bg-card px-6 py-9 text-center">
+            <div className="rounded-2xl border border-dashed border-border bg-card px-5 py-8 text-center sm:px-6 sm:py-9">
               <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-muted text-muted-foreground">
                 <BriefcaseBusiness className="h-6 w-6" />
               </div>
@@ -310,14 +284,14 @@ export default async function CustomerDashboardPage() {
 
               <Link
                 href="/services"
-                className="mt-5 inline-flex h-10 items-center gap-2 rounded-xl bg-slate-900 px-4 text-sm font-medium text-white transition hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-slate-500/20 dark:bg-slate-200 dark:text-slate-900 dark:hover:bg-white"
+                className="mt-5 inline-flex h-10 items-center gap-2 rounded-xl bg-emerald-700 px-4 text-sm font-medium text-white transition hover:bg-emerald-800 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-600/20"
               >
                 Explore services
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
           ) : (
-            <div className="grid gap-4 lg:grid-cols-2">
+            <div className="grid gap-3 sm:gap-4 lg:grid-cols-2">
               {activeJobs.map((job) => {
                 const request = Array.isArray(job.service_requests)
                   ? job.service_requests[0]
@@ -327,29 +301,29 @@ export default async function CustomerDashboardPage() {
                   <Link
                     key={job.id}
                     href={`/dashboard/customer/requests/${job.request_id}`}
-                    className="group rounded-2xl border border-border bg-card p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md dark:hover:border-emerald-800 sm:p-6"
+                    className="group rounded-2xl border border-border bg-card p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md dark:hover:border-emerald-800 sm:p-6"
                   >
-                    <div className="flex items-start gap-4">
-                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-teal-700 dark:bg-teal-950/40 dark:text-teal-300">
+                    <div className="flex items-start gap-3 sm:gap-4">
+                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-teal-700 dark:bg-teal-950/40 dark:text-teal-300 sm:h-12 sm:w-12">
                         <BriefcaseBusiness className="h-5 w-5" />
                       </div>
 
                       <div className="min-w-0 flex-1">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <h3 className="font-semibold text-foreground transition group-hover:text-emerald-700 dark:group-hover:text-emerald-400">
+                        <div className="flex flex-wrap items-start justify-between gap-2">
+                          <h3 className="min-w-0 flex-1 font-semibold text-foreground transition group-hover:text-emerald-700 dark:group-hover:text-emerald-400">
                             {request?.title || "Service job"}
                           </h3>
 
                           <StatusBadge status={job.status} />
                         </div>
 
-                        <p className="mt-2 text-lg font-semibold text-foreground">
+                        <p className="mt-2 text-lg font-bold tracking-tight text-foreground">
                           {job.currency}{" "}
                           {Number(job.agreed_amount).toLocaleString("en-NG")}
                         </p>
 
                         {job.scheduled_at && (
-                          <p className="mt-3 flex items-center gap-2 text-sm text-muted-foreground">
+                          <p className="mt-2.5 flex items-center gap-2 text-xs text-muted-foreground sm:text-sm">
                             <CalendarDays className="h-4 w-4 shrink-0" />
                             {formatDateTime(job.scheduled_at, preferences)}
                           </p>
@@ -368,9 +342,56 @@ export default async function CustomerDashboardPage() {
           )}
         </section>
 
+        {/* Quick access */}
+        <section className=" sm:px-0">
+          <div className="mb-4">
+            <h2 className="text-lg font-semibold tracking-tight text-foreground">
+              Quick access
+            </h2>
+
+            <p className="mt-1 text-sm text-muted-foreground">
+              Your frequently used shortcuts.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+            <DashboardCard
+              href="/services"
+              icon={<Search className="h-5 w-5" />}
+              title="Find a service"
+              description="Discover services and professionals."
+              accent="bg-teal-50 text-teal-700 dark:bg-teal-950/40 dark:text-teal-300"
+            />
+
+            <DashboardCard
+              href="/dashboard/customer/requests"
+              icon={<ClipboardList className="h-5 w-5" />}
+              title="My requests"
+              description="Track requests and review quotations."
+              accent="bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300"
+            />
+
+            <DashboardCard
+              href="/dashboard/customer/favorites"
+              icon={<Heart className="h-5 w-5" />}
+              title="Favorites"
+              description="Return to your saved providers."
+              accent="bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300"
+            />
+
+            <DashboardCard
+              href="/dashboard/customer/profile"
+              icon={<UserRound className="h-5 w-5" />}
+              title="My profile"
+              description="Manage your account details."
+              accent="bg-violet-50 text-violet-700 dark:bg-violet-950/40 dark:text-violet-300"
+            />
+          </div>
+        </section>
+
         {/* Recent requests */}
-        <section className="mt-10">
-          <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+        <section className=" sm:px-0">
+          <div className="mb-4 flex flex-col gap-2 sm:mb-5 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <h2 className="text-xl font-semibold tracking-tight text-foreground">
                 Recent requests
@@ -391,7 +412,7 @@ export default async function CustomerDashboardPage() {
           </div>
 
           {recentRequests.length === 0 ? (
-            <div className="rounded-2xl border border-border bg-card px-6 py-10 text-center shadow-sm">
+            <div className="rounded-2xl border border-border bg-card px-5 py-9 text-center shadow-sm sm:px-6 sm:py-10">
               <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-teal-50 text-teal-700 dark:bg-teal-950/40 dark:text-teal-300">
                 <ClipboardList className="h-7 w-7" />
               </div>
@@ -407,7 +428,7 @@ export default async function CustomerDashboardPage() {
 
               <Link
                 href="/dashboard/customer/requests/new"
-                className="mt-5 inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-slate-900 px-5 text-sm font-semibold text-white transition hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-slate-500/20 dark:bg-slate-200 dark:text-slate-900 dark:hover:bg-white"
+                className="mt-5 inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-emerald-700 px-5 text-sm font-semibold text-white transition hover:bg-emerald-800 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-600/20"
               >
                 <Plus className="h-4 w-4" />
                 Create your first request
@@ -420,29 +441,33 @@ export default async function CustomerDashboardPage() {
                   <Link
                     key={request.id}
                     href={`/dashboard/customer/requests/${request.id}`}
-                    className="group flex flex-col gap-3 p-4 transition hover:bg-muted/60 sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:py-5"
+                    className="group flex items-center gap-3 p-4 transition hover:bg-muted/60 sm:justify-between sm:px-6 sm:py-5"
                   >
-                    <div className="flex min-w-0 items-start gap-3">
-                      <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-muted text-muted-foreground transition group-hover:bg-teal-50 group-hover:text-teal-700 dark:group-hover:bg-teal-950/50 dark:group-hover:text-teal-300">
+                    <div className="flex min-w-0 flex-1 items-start gap-3">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-muted text-muted-foreground transition group-hover:bg-teal-50 group-hover:text-teal-700 dark:group-hover:bg-teal-950/50 dark:group-hover:text-teal-300">
                         <ClipboardList className="h-5 w-5" />
                       </div>
 
-                      <div className="min-w-0">
-                        <h3 className="truncate font-semibold text-foreground">
+                      <div className="min-w-0 flex-1">
+                        <h3 className="truncate text-sm font-semibold text-foreground sm:text-base">
                           {request.title}
                         </h3>
 
                         <p className="mt-1 text-xs text-muted-foreground">
                           Created {formatDate(request.created_at, preferences)}
                         </p>
+
+                        <div className="mt-2 sm:hidden">
+                          <StatusBadge status={request.status} />
+                        </div>
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-between gap-4 pl-13 sm:pl-0">
+                    <div className="hidden items-center gap-4 sm:flex">
                       <StatusBadge status={request.status} />
-
-                      <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground/70 transition group-hover:translate-x-1 group-hover:text-emerald-700 dark:group-hover:text-emerald-400" />
                     </div>
+
+                    <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground/70 transition group-hover:translate-x-1 group-hover:text-emerald-700 dark:group-hover:text-emerald-400" />
                   </Link>
                 ))}
               </div>
@@ -450,8 +475,8 @@ export default async function CustomerDashboardPage() {
           )}
         </section>
 
-        {/* Bottom call to action */}
-        <section className="mt-10 overflow-hidden rounded-2xl border border-emerald-200 bg-emerald-50/70 p-6 dark:border-emerald-900/60 dark:bg-emerald-950/30 sm:p-8">
+        {/* Bottom call to action - desktop */}
+        <section className="mx-4 mb-4 hidden overflow-hidden rounded-2xl border border-emerald-200 bg-emerald-50/70 p-6 dark:border-emerald-900/60 dark:bg-emerald-950/30 sm:mx-0 sm:mb-0 sm:block sm:p-8">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
             <div className="max-w-2xl">
               <p className="text-sm font-semibold text-emerald-800 dark:text-emerald-300">
@@ -484,13 +509,13 @@ export default async function CustomerDashboardPage() {
 
 function DashboardCard({
   href,
-
+  icon,
   title,
   description,
   accent,
 }: {
   href: string;
-
+  icon: ReactNode;
   title: string;
   description: string;
   accent: string;
@@ -498,21 +523,23 @@ function DashboardCard({
   return (
     <Link
       href={href}
-      className="group rounded-2xl border border-border/80 bg-card p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md dark:hover:border-emerald-800 sm:p-6"
+      className="group flex min-h-36 flex-col rounded-2xl border border-border/80 bg-card p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md sm:min-h-40 sm:p-5 dark:hover:border-emerald-800"
     >
-      <div className="flex items-start justify-between gap-3">
-        {/* <div
-          className={`flex h-11 w-11 items-center justify-center rounded-xl ${accent}`}
+      <div className="flex items-start justify-between gap-2">
+        <div
+          className={`flex h-10 w-10 items-center justify-center rounded-xl ${accent}`}
         >
           {icon}
-        </div> */}
+        </div>
 
-        <ArrowRight className="h-4 w-4 text-muted-foreground/50 transition group-hover:translate-x-1 group-hover:text-emerald-700 dark:group-hover:text-emerald-400" />
+        <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-muted-foreground/50 transition group-hover:translate-x-1 group-hover:text-emerald-700 dark:group-hover:text-emerald-400" />
       </div>
 
-      <h3 className="mt-5 font-semibold text-foreground">{title}</h3>
+      <h3 className="mt-4 text-sm font-semibold text-foreground sm:text-base">
+        {title}
+      </h3>
 
-      <p className="mt-2 text-sm leading-6 text-muted-foreground">
+      <p className="mt-1 text-xs leading-5 text-muted-foreground sm:text-sm sm:leading-6">
         {description}
       </p>
     </Link>
@@ -533,22 +560,24 @@ function OverviewCard({
   accent: string;
 }) {
   return (
-    <div className="rounded-2xl border border-border/80 bg-card p-5 shadow-sm sm:p-6">
-      <div className="flex items-center justify-between gap-3">
-        <p className="text-sm font-medium text-muted-foreground">{label}</p>
+    <div className="rounded-2xl border border-border/80 bg-card p-4 shadow-sm sm:p-6">
+      <div className="flex items-center justify-between gap-2">
+        <p className="text-xs font-medium leading-5 text-muted-foreground sm:text-sm">
+          {label}
+        </p>
 
-        {/* <div
-          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${accent}`}
+        <div
+          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${accent}`}
         >
           {icon}
-        </div> */}
+        </div>
       </div>
 
-      <p className="mt-4 text-3xl font-bold tracking-tight text-foreground">
+      <p className="mt-3 text-2xl font-bold tracking-tight text-foreground tabular-nums sm:mt-4 sm:text-3xl">
         {value}
       </p>
 
-      <p className="mt-1 text-xs leading-5 text-muted-foreground">
+      <p className="mt-1 text-[11px] leading-4 text-muted-foreground sm:text-xs sm:leading-5">
         {description}
       </p>
     </div>
@@ -563,7 +592,7 @@ function StatusBadge({ status }: { status: string }) {
 
   return (
     <span
-      className={`inline-flex w-fit shrink-0 items-center rounded-full px-3 py-1 text-xs font-semibold capitalize ring-1 ring-inset ${getStatusStyle(status)}`}
+      className={`inline-flex w-fit shrink-0 items-center rounded-full px-2.5 py-1 text-[11px] font-semibold capitalize ring-1 ring-inset sm:px-3 sm:text-xs ${getStatusStyle(status)}`}
     >
       {label}
     </span>

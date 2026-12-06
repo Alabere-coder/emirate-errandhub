@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { ComponentType, ReactNode } from "react";
 
@@ -16,21 +16,23 @@ import {
   Heart,
   Home,
   MapPin,
+  PlusCircleIcon,
   Search,
   Settings,
   UserRound,
   Users,
-  X,
 } from "lucide-react";
 
 import { AccountDropdown } from "./profile-menu";
-import { SupportButton } from "./support-button";
 import { DashboardNavbar } from "../navigation/dashboard-navbar";
 
 type NavItem = {
   label: string;
   href: string;
-  icon: ComponentType<{ className?: string }>;
+  icon: ComponentType<{
+    className?: string;
+    strokeWidth?: number;
+  }>;
 };
 
 type NavGroup = {
@@ -127,6 +129,34 @@ const customerNavigation: NavGroup[] = [
   },
 ];
 
+const mobileNavigation: NavItem[] = [
+  {
+    label: "Home",
+    href: "/dashboard/customer",
+    icon: Home,
+  },
+  {
+    label: "Explore",
+    href: "/services",
+    icon: Search,
+  },
+  {
+    label: "create Request",
+    href: "/dashboard/customer/requests/new",
+    icon: PlusCircleIcon,
+  },
+  {
+    label: "Jobs",
+    href: "/dashboard/customer/jobs",
+    icon: BriefcaseBusiness,
+  },
+  {
+    label: "Account",
+    href: "/dashboard/customer/profile",
+    icon: UserRound,
+  },
+];
+
 function isPathActive(pathname: string, item: NavItem) {
   return (
     pathname === item.href ||
@@ -135,21 +165,24 @@ function isPathActive(pathname: string, item: NavItem) {
   );
 }
 
-function SidebarLink({
-  item,
-  active,
-  onNavigate,
-}: {
-  item: NavItem;
-  active: boolean;
-  onNavigate: () => void;
-}) {
+function isMobileTabActive(pathname: string, item: NavItem) {
+  if (item.label === "Account") {
+    return [
+      "/dashboard/customer/profile",
+      "/dashboard/customer/addresses",
+      "/dashboard/customer/settings",
+    ].some((path) => pathname === path || pathname.startsWith(`${path}/`));
+  }
+
+  return isPathActive(pathname, item);
+}
+
+function SidebarLink({ item, active }: { item: NavItem; active: boolean }) {
   const Icon = item.icon;
 
   return (
     <Link
       href={item.href}
-      onClick={onNavigate}
       aria-current={active ? "page" : undefined}
       className={`group relative flex min-h-11 items-center gap-3 rounded-xl px-3.5 py-2.5 text-[13px] font-medium transition-all duration-150 ${
         active
@@ -188,10 +221,6 @@ export function CustomerDashboardShell({
   children,
 }: CustomerDashboardShellProps) {
   const pathname = usePathname();
-  const router = useRouter();
-
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [loggingOut, setLoggingOut] = useState(false);
 
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({
     Services: true,
@@ -230,48 +259,13 @@ export function CustomerDashboardShell({
     }));
   }
 
-  async function handleLogout() {
-    setLoggingOut(true);
-
-    try {
-      const response = await fetch("/api/auth/logout", {
-        method: "POST",
-      });
-
-      if (response.ok) {
-        router.push("/login");
-        router.refresh();
-        return;
-      }
-    } catch {
-      // Keep the existing page in place if logout fails.
-    }
-
-    setLoggingOut(false);
-  }
-
   return (
     <div className="min-h-screen bg-background text-foreground transition-colors duration-200">
-      {mobileOpen && (
-        <button
-          type="button"
-          aria-label="Close navigation"
-          className="fixed inset-0 z-40 bg-emerald-950/45 backdrop-blur-[2px] lg:hidden"
-          onClick={() => setMobileOpen(false)}
-        />
-      )}
-
-      <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-70 flex-col border-r border-border bg-card shadow-xl shadow-black/5 transition-transform duration-200 dark:shadow-black/20 lg:translate-x-0 lg:shadow-none ${
-          mobileOpen ? "translate-x-0" : "-translate-x-full"
-        }`}
-      >
-        <div className="flex h-19 shrink-0 items-center justify-between border-b border-border px-5">
-          <Link
-            href="/"
-            className="group flex min-w-0 items-center gap-3"
-            onClick={() => setMobileOpen(false)}
-          >
+      {/* Desktop sidebar */}
+      <aside className="fixed inset-y-0 left-0 z-50 hidden w-70 flex-col border-r border-border bg-card shadow-xl shadow-black/5 dark:shadow-black/20 lg:flex lg:shadow-none">
+        {/* Branding */}
+        <div className="flex h-19 shrink-0 items-center border-b border-border px-5">
+          <Link href="/" className="group flex min-w-0 items-center gap-3">
             <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-emerald-50 dark:bg-emerald-500/15">
               {platformLogoUrl ? (
                 <Image
@@ -299,17 +293,9 @@ export function CustomerDashboardShell({
               </span>
             </span>
           </Link>
-
-          <button
-            type="button"
-            onClick={() => setMobileOpen(false)}
-            className="rounded-xl p-2 text-muted-foreground transition hover:bg-muted hover:text-foreground lg:hidden"
-            aria-label="Close navigation"
-          >
-            <X className="h-5 w-5" />
-          </button>
         </div>
 
+        {/* Customer profile */}
         <div className="mx-4 mt-5 rounded-2xl border border-border bg-muted/60 p-3.5">
           <div className="flex items-center gap-3">
             <div className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-linear-to-br from-emerald-700 to-emerald-900 text-sm font-bold text-white ring-4 ring-background">
@@ -344,6 +330,7 @@ export function CustomerDashboardShell({
           </div>
         </div>
 
+        {/* Desktop navigation */}
         <nav className="flex-1 overflow-y-auto px-4 pb-5 pt-6">
           <p className="mb-3 px-3 text-[10px] font-bold uppercase tracking-[0.18em] text-muted-foreground">
             Workspace
@@ -353,7 +340,6 @@ export function CustomerDashboardShell({
             <SidebarLink
               item={overviewItem}
               active={pathname === overviewItem.href}
-              onNavigate={() => setMobileOpen(false)}
             />
 
             {customerNavigation.map((group) => {
@@ -391,7 +377,6 @@ export function CustomerDashboardShell({
                           key={item.href}
                           item={item}
                           active={matchingItem?.href === item.href}
-                          onNavigate={() => setMobileOpen(false)}
                         />
                       ))}
                     </div>
@@ -403,11 +388,12 @@ export function CustomerDashboardShell({
         </nav>
       </aside>
 
+      {/* Main dashboard */}
       <div className="lg:pl-70">
         <DashboardNavbar
           role="customer"
           currentPage={currentPage}
-          onMenuClick={() => setMobileOpen(true)}
+          showMenuButton={false}
         >
           <AccountDropdown
             role="customer"
@@ -417,12 +403,55 @@ export function CustomerDashboardShell({
           />
         </DashboardNavbar>
 
-        <main className="min-h-[calc(100vh-72px)] bg-background px-4 py-6 transition-colors duration-200 sm:px-6 sm:py-8 lg:px-8 lg:py-9">
+        <main className="min-h-[calc(100svh-72px)] bg-background px-4 py-6 pb-28 transition-colors duration-200 sm:px-6 sm:py-8 sm:pb-28 lg:px-8 lg:py-9 lg:pb-9">
           <div className="mx-auto w-full max-w-360">{children}</div>
         </main>
-
-        {/* <SupportButton /> */}
       </div>
+
+      {/* Mobile bottom navigation */}
+      <nav
+        aria-label="Customer navigation"
+        className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 px-2 pt-2 pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_20px_rgba(0,0,0,0.04)] backdrop-blur-xl dark:shadow-black/10 lg:hidden"
+      >
+        <div className="mx-auto grid max-w-lg grid-cols-5">
+          {mobileNavigation.map((item) => {
+            const Icon = item.icon;
+            const active = isMobileTabActive(pathname, item);
+
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                className={`relative flex min-h-14 flex-col items-center justify-center gap-2 rounded-xl px-1 py-1.5 transition-colors ${
+                  active
+                    ? "text-emerald-700 dark:text-emerald-400"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                {/* {active && (
+                  <span className="absolute top-0 h-0.5 w-8 rounded-full bg-emerald-600 dark:bg-emerald-400" />
+                )} */}
+
+                <Icon
+                  className={`h-5 w-5 transition-transform ${
+                    active ? "scale-125" : ""
+                  }`}
+                  strokeWidth={active ? 2.4 : 1.9}
+                />
+
+                <span
+                  className={`text-[10px] leading-none ${
+                    active ? "font-semibold" : "font-medium"
+                  }`}
+                >
+                  {item.label}
+                </span>
+              </Link>
+            );
+          })}
+        </div>
+      </nav>
     </div>
   );
 }

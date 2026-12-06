@@ -24,7 +24,6 @@ import {
   UserRound,
   Wallet,
   WalletCards,
-  X,
 } from "lucide-react";
 
 import { AccountDropdown } from "./profile-menu";
@@ -34,7 +33,10 @@ import { SupportButton } from "./support-button";
 type NavItem = {
   label: string;
   href: string;
-  icon: ComponentType<{ className?: string }>;
+  icon: ComponentType<{
+    className?: string;
+    strokeWidth?: number;
+  }>;
   badge?: string;
 };
 
@@ -164,6 +166,34 @@ const workerNavigation: NavGroup[] = [
   },
 ];
 
+const mobileNavigation = [
+  {
+    label: "Home",
+    href: "/dashboard/worker",
+    icon: Home,
+  },
+  {
+    label: "Find Jobs",
+    href: "/dashboard/worker/jobs",
+    icon: Search,
+  },
+  {
+    label: "My Jobs",
+    href: "/dashboard/worker/jobs/my",
+    icon: ClipboardList,
+  },
+  {
+    label: "Earnings",
+    href: "/dashboard/worker/earnings",
+    icon: Wallet,
+  },
+  {
+    label: "Account",
+    href: "/dashboard/worker/profile",
+    icon: UserRound,
+  },
+];
+
 function isPathActive(pathname: string, item: NavItem) {
   return (
     pathname === item.href ||
@@ -171,15 +201,53 @@ function isPathActive(pathname: string, item: NavItem) {
   );
 }
 
-function SidebarLink({
-  item,
-  active,
-  onNavigate,
-}: {
-  item: NavItem;
-  active: boolean;
-  onNavigate: () => void;
-}) {
+function isMobileTabActive(pathname: string, href: string) {
+  if (href === "/dashboard/worker") {
+    return pathname === href;
+  }
+
+  if (href === "/dashboard/worker/jobs") {
+    return (
+      (pathname === href || pathname.startsWith(`${href}/`)) &&
+      !pathname.startsWith(`${href}/my`)
+    );
+  }
+
+  if (href === "/dashboard/worker/jobs/my") {
+    return isPathActive(pathname, {
+      label: "My Jobs",
+      href,
+      icon: ClipboardList,
+    });
+  }
+
+  if (href === "/dashboard/worker/earnings") {
+    return isPathActive(pathname, {
+      label: "Earnings",
+      href,
+      icon: Wallet,
+    });
+  }
+
+  // Account includes profile, settings, business management,
+  // verification, payout account, reviews, and disputes.
+  return [
+    "/dashboard/worker/profile",
+    "/dashboard/worker/settings",
+    "/dashboard/worker/categories",
+    "/dashboard/worker/service-areas",
+    "/dashboard/worker/availability",
+    "/dashboard/worker/portfolio",
+    "/dashboard/worker/reviews",
+    "/dashboard/worker/application",
+    "/dashboard/worker/documents",
+    "/dashboard/worker/phone-verification",
+    "/dashboard/worker/payout-account",
+    "/dashboard/disputes",
+  ].some((path) => pathname === path || pathname.startsWith(`${path}/`));
+}
+
+function SidebarLink({ item, active }: { item: NavItem; active: boolean }) {
   const Icon = item.icon;
 
   const badgeStyles: Record<string, string> = {
@@ -199,7 +267,6 @@ function SidebarLink({
   return (
     <Link
       href={item.href}
-      onClick={onNavigate}
       aria-current={active ? "page" : undefined}
       className={`group relative flex min-h-11 items-center gap-3 rounded-xl px-3.5 py-2.5 text-[13px] font-medium transition-all duration-150 ${
         active
@@ -251,8 +318,6 @@ export function WorkerDashboardShell({
 }: WorkerDashboardShellProps) {
   const pathname = usePathname();
 
-  const [mobileOpen, setMobileOpen] = useState(false);
-
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({
     Work: true,
   });
@@ -292,26 +357,10 @@ export function WorkerDashboardShell({
 
   return (
     <div className="min-h-screen bg-background text-foreground transition-colors duration-200">
-      {mobileOpen && (
-        <button
-          type="button"
-          aria-label="Close navigation"
-          className="fixed inset-0 z-40 bg-emerald-950/45 backdrop-blur-[2px] lg:hidden"
-          onClick={() => setMobileOpen(false)}
-        />
-      )}
-
-      <aside
-        className={`fixed inset-y-0 left-0 z-50 flex w-70 flex-col border-r border-border bg-card shadow-xl shadow-black/5 transition-transform duration-200 dark:shadow-black/20 lg:translate-x-0 lg:shadow-none ${
-          mobileOpen ? "translate-x-0" : "-translate-x-full"
-        }`}
-      >
-        <div className="flex h-19 shrink-0 items-center justify-between border-b border-border px-5">
-          <Link
-            href="/"
-            className="group flex min-w-0 items-center gap-3"
-            onClick={() => setMobileOpen(false)}
-          >
+      {/* Desktop sidebar */}
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-70 flex-col border-r border-border bg-card shadow-sm lg:flex">
+        <div className="flex h-19 shrink-0 items-center border-b border-border px-5">
+          <Link href="/" className="group flex min-w-0 items-center gap-3">
             <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-emerald-50 dark:bg-emerald-500/15">
               {platformLogoUrl ? (
                 <Image
@@ -339,15 +388,6 @@ export function WorkerDashboardShell({
               </span>
             </span>
           </Link>
-
-          <button
-            type="button"
-            onClick={() => setMobileOpen(false)}
-            className="rounded-xl p-2 text-muted-foreground transition hover:bg-muted hover:text-foreground lg:hidden"
-            aria-label="Close navigation"
-          >
-            <X className="h-5 w-5" />
-          </button>
         </div>
 
         <div className="mx-4 mt-5 rounded-2xl border border-border bg-muted/60 p-3.5">
@@ -393,7 +433,6 @@ export function WorkerDashboardShell({
             <SidebarLink
               item={overviewItem}
               active={pathname === overviewItem.href}
-              onNavigate={() => setMobileOpen(false)}
             />
 
             {workerNavigation.map((group) => {
@@ -444,7 +483,6 @@ export function WorkerDashboardShell({
                             key={item.href}
                             item={itemWithBadge}
                             active={active}
-                            onNavigate={() => setMobileOpen(false)}
                           />
                         );
                       })}
@@ -457,11 +495,12 @@ export function WorkerDashboardShell({
         </nav>
       </aside>
 
+      {/* Main dashboard */}
       <div className="lg:pl-70">
         <DashboardNavbar
           role="worker"
           currentPage={currentPage}
-          onMenuClick={() => setMobileOpen(true)}
+          showMenuButton={false}
         >
           <AccountDropdown
             role="worker"
@@ -471,12 +510,57 @@ export function WorkerDashboardShell({
           />
         </DashboardNavbar>
 
-        <main className="min-h-[calc(100vh-72px)] bg-background px-4 py-6 transition-colors duration-200 sm:px-6 sm:py-8 lg:px-8 lg:py-9">
+        <main className="min-h-[calc(100vh-72px)] bg-background px-4 py-5 pb-28 transition-colors duration-200 sm:px-6 sm:py-8 sm:pb-28 lg:px-8 lg:py-9 lg:pb-9">
           <div className="mx-auto w-full max-w-360">{children}</div>
         </main>
 
         <SupportButton />
       </div>
+
+      {/* Mobile bottom navigation */}
+      <nav
+        aria-label="Worker navigation"
+        className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-background/95 px-2 pt-2 pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_20px_rgba(0,0,0,0.05)] backdrop-blur-xl dark:shadow-black/20 lg:hidden"
+      >
+        <div className="mx-auto grid max-w-lg grid-cols-5">
+          {mobileNavigation.map((item) => {
+            const Icon = item.icon;
+            const active = isMobileTabActive(pathname, item.href);
+
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                className={`relative flex min-w-0 flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-center transition-colors ${
+                  active
+                    ? "text-emerald-700 dark:text-emerald-400"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                {active && (
+                  <span className="absolute -top-2 left-1/2 h-0.5 w-8 -translate-x-1/2 rounded-full bg-emerald-600 dark:bg-emerald-400" />
+                )}
+
+                <Icon
+                  className={`h-5 w-5 shrink-0 transition-transform ${
+                    active ? "scale-105" : ""
+                  }`}
+                  strokeWidth={active ? 2.4 : 1.9}
+                />
+
+                <span
+                  className={`max-w-full truncate text-[10px] leading-4 ${
+                    active ? "font-bold" : "font-medium"
+                  }`}
+                >
+                  {item.label}
+                </span>
+              </Link>
+            );
+          })}
+        </div>
+      </nav>
     </div>
   );
 }
