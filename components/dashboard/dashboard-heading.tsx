@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Clock3 } from "lucide-react";
 
 export function DashboardHeading() {
   const [now, setNow] = useState<Date | null>(null);
@@ -37,7 +36,7 @@ export function DashboardHeading() {
     : "--:--:--";
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className="w-auto flex flex-col gap-2">
       <h1 className="mt-1 text-3xl font-bold tracking-tight text-foreground">
         Dashboard Overview
       </h1>

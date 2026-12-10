@@ -168,7 +168,7 @@ const workerNavigation: NavGroup[] = [
 
 const mobileNavigation = [
   {
-    label: "Home",
+    label: "Jobs",
     href: "/dashboard/worker",
     icon: Home,
   },
