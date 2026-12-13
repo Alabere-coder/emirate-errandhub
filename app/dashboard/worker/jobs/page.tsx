@@ -68,10 +68,14 @@ export default async function AvailableJobsPage() {
   }
 
   // Only requests that are still open for quotations can be considered. //
-  const { data: jobs, error: jobsError } = await supabase
-    .from("service_requests")
-    .select(
-      `
+  const [
+    { data: jobs, error: jobsError },
+    { data: savedJobs, error: savedJobsError },
+  ] = await Promise.all([
+    supabase
+      .from("service_requests")
+      .select(
+        `
         id,
         title,
         description,
@@ -98,9 +102,15 @@ export default async function AvailableJobsPage() {
           status
         )
       `,
-    )
-    .in("status", ["pending", "quoted"])
-    .order("created_at", { ascending: false });
+      )
+      .in("status", ["pending", "quoted"])
+      .order("created_at", { ascending: false }),
+
+    supabase
+      .from("worker_saved_jobs")
+      .select("request_id")
+      .eq("worker_id", workerProfile.id),
+  ]);
 
   if (jobsError) {
     console.error("Available jobs error:", jobsError);
@@ -121,6 +131,14 @@ export default async function AvailableJobsPage() {
       </div>
     );
   }
+
+  if (savedJobsError) {
+    console.error("Saved jobs error:", savedJobsError);
+  }
+
+  const savedJobIds = new Set(
+    (savedJobs ?? []).map((savedJob) => savedJob.request_id),
+  );
 
   const candidateJobs = (jobs ?? []).map((job) => {
     const assignments = Array.isArray(job.service_request_workers)
@@ -194,6 +212,7 @@ export default async function AvailableJobsPage() {
             status: job.directAssignment.status,
           }
         : null,
+      isSaved: savedJobIds.has(job.id),
     };
   });
 
