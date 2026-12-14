@@ -172,11 +172,7 @@ const mobileNavigation = [
     href: "/dashboard/worker",
     icon: Home,
   },
-  {
-    label: "Find Jobs",
-    href: "/dashboard/worker/jobs",
-    icon: Search,
-  },
+
   {
     label: "My Jobs",
     href: "/dashboard/worker/jobs/my",
@@ -186,6 +182,11 @@ const mobileNavigation = [
     label: "Earnings",
     href: "/dashboard/worker/earnings",
     icon: Wallet,
+  },
+  {
+    label: "Notifications",
+    href: "/notifications",
+    icon: Search,
   },
   {
     label: "Account",
