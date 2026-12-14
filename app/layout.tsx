@@ -7,6 +7,7 @@ import { Toaster } from "@/components/ui/toast";
 import { PublicBrandingProvider } from "@/components/providers/public-branding-provider";
 import { PopupManager } from "@/components/popups/popup-manager";
 import { PublicPopupManager } from "@/components/popups/public-popup-manager";
+import { NotificationCountProvider } from "@/components/notifications/notification-count-provider";
 import { ThemeProvider } from "@/components/theme/theme-provider";
 
 export const metadata: Metadata = {
@@ -89,7 +90,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col font-sans antialiased">
         <ThemeProvider>
           <PublicBrandingProvider branding={publicBranding}>
-            {children}
+            <NotificationCountProvider>{children}</NotificationCountProvider>
 
             <PopupManager campaigns={eligiblePopups} />
 

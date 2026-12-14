@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 
 import {
@@ -20,7 +20,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 
-import { createClient } from "@/lib/supabase/client";
+import { useNotificationCount } from "@/components/notifications/notification-count-provider";
 
 type Notification = {
   id: string;
@@ -52,15 +52,14 @@ function getMessagePreview(message: string, maxLength = 55) {
 
 export function NotificationBell() {
   const [notifications, setNotifications] = useState<Notification[]>([]);
-  const [unreadCount, setUnreadCount] = useState(0);
+  const { unreadCount, setUnreadCount } = useNotificationCount();
+
   const [isOpen, setIsOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const [updatingId, setUpdatingId] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [selectedNotification, setSelectedNotification] =
     useState<Notification | null>(null);
-
-  const supabase = useMemo(() => createClient(), []);
 
   const loadNotifications = useCallback(async () => {
     try {
@@ -81,32 +80,17 @@ export function NotificationBell() {
     } finally {
       setIsLoading(false);
     }
-  }, []);
+  }, [setUnreadCount]);
 
   useEffect(() => {
     void loadNotifications();
-
-    const channel = supabase
-      .channel("user-notifications")
-      .on(
-        "postgres_changes",
-        {
-          event: "*",
-          schema: "public",
-          table: "notifications",
-        },
-        () => {
-          void loadNotifications();
-        },
-      )
-      .subscribe();
-
-    return () => {
-      void supabase.removeChannel(channel);
-    };
-  }, [loadNotifications, supabase]);
+  }, [loadNotifications]);
 
   async function markAsRead(id: string) {
+    const notification = notifications.find((item) => item.id === id);
+
+    if (!notification || notification.is_read) return;
+
     setUpdatingId(id);
 
     try {
@@ -130,13 +114,15 @@ export function NotificationBell() {
 
       setUnreadCount((current) => Math.max(0, current - 1));
     } catch (error) {
-      console.error(error);
+      console.error("Notification update error:", error);
     } finally {
       setUpdatingId(null);
     }
   }
 
   async function markAllAsRead() {
+    if (unreadCount === 0) return;
+
     setUpdatingId("all");
 
     try {
@@ -158,7 +144,7 @@ export function NotificationBell() {
 
       setUnreadCount(0);
     } catch (error) {
-      console.error(error);
+      console.error("Notification update error:", error);
     } finally {
       setUpdatingId(null);
     }
@@ -210,6 +196,7 @@ export function NotificationBell() {
 
   return (
     <div className="relative">
+      {/* Notification button */}
       <button
         type="button"
         onClick={() => setIsOpen((previous) => !previous)}
@@ -226,6 +213,7 @@ export function NotificationBell() {
         )}
       </button>
 
+      {/* Notification dropdown */}
       {isOpen && (
         <>
           <button
@@ -236,6 +224,7 @@ export function NotificationBell() {
           />
 
           <div className="absolute -right-6 z-50 mt-1.5 w-[min(360px,calc(100vw-4.5rem))] overflow-hidden rounded-2xl border border-border bg-card text-card-foreground shadow-xl">
+            {/* Header */}
             <div className="flex items-center justify-between border-b border-border px-4 py-3">
               <div>
                 <h3 className="text-sm font-bold text-foreground">
@@ -264,6 +253,7 @@ export function NotificationBell() {
               )}
             </div>
 
+            {/* Notification list */}
             <div className="max-h-85 overflow-y-auto">
               {isLoading ? (
                 <div className="flex items-center justify-center gap-2 p-8 text-sm text-muted-foreground">
@@ -336,6 +326,7 @@ export function NotificationBell() {
               )}
             </div>
 
+            {/* Footer */}
             <div className="border-t border-border p-3">
               <Link
                 href="/notifications"
@@ -349,6 +340,7 @@ export function NotificationBell() {
         </>
       )}
 
+      {/* Notification details dialog */}
       <Dialog
         open={selectedNotification !== null}
         onOpenChange={(open) => {
