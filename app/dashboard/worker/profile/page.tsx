@@ -37,7 +37,7 @@ export default async function WorkerProfilePage() {
   if (!workerProfile) {
     return (
       <div className="mx-auto max-w-5xl space-y-6">
-        <section className="overflow-hidden rounded-3xl border bg-card">
+        <section className="overflow-hidden rounded-3xl border bg-card shadow-sm">
           <div className="border-b bg-muted/20 p-6 sm:p-8">
             <div className="flex items-start gap-4">
               <div className="flex size-12 shrink-0 items-center justify-center rounded-2xl border bg-background text-primary">
@@ -88,38 +88,39 @@ export default async function WorkerProfilePage() {
     [profile.first_name, profile.last_name].filter(Boolean).join(" ") ||
     "Service Provider";
 
+  const verificationStatus = (
+    workerProfile.verification_status ?? "Not submitted"
+  ).replaceAll("_", " ");
+
   return (
     <div className="mx-auto max-w-7xl space-y-7">
-      {/* Profile header */}
-      <section className="relative overflow-hidden rounded-3xl border bg-card p-6 sm:p-8">
-        <div className="absolute -right-12 -top-12 size-48 rounded-full bg-primary/5 blur-3xl" />
-        <div className="absolute -bottom-20 right-1/4 size-40 rounded-full bg-primary/5 blur-3xl" />
+      {/* Profile overview */}
+      <section className="space-y-4">
+        {/* Profile introduction card */}
+        <div className="relative overflow-hidden  rounded-3xl  bg-card p-4 shadow-sm sm:p-8">
+          <div className="relative flex flex-col max-sm:gap-0 gap-6 sm:flex-row max-sm:items-center max-sm:justify-center sm:items-center">
+            <div className="flex size-20 shrink-0 items-center justify-center  rounded-3xl border border-border bg-background text-primary shadow-sm">
+              <UserRound className="size-9" />
+            </div>
 
-        <div className="relative flex flex-col gap-6 sm:flex-row sm:items-center">
-          <div className="flex size-20 shrink-0 items-center justify-center rounded-3xl border bg-background text-primary shadow-sm">
-            <UserRound className="size-9" />
-          </div>
+            <div className="min-w-0 flex-1">
+              <h1 className="mt-3 wrap-break-word text-2xl font-bold tracking-tight sm:text-3xl">
+                My Profile
+              </h1>
 
-          <div className="min-w-0 flex-1">
-            <span className="inline-flex items-center gap-2 rounded-full border bg-background/80 px-3 py-1 text-xs font-medium text-muted-foreground">
-              <BriefcaseBusiness className="size-3.5 text-primary" />
-              Worker account
-            </span>
-
-            <h1 className="mt-3 wrap-break-word text-2xl font-bold tracking-tight sm:text-3xl">
-              My Profile
-            </h1>
-
-            <p className="mt-2 text-sm leading-6 text-muted-foreground sm:text-base">
-              Manage your professional information and the details customers see
-              when considering your services.
-            </p>
+              <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground sm:text-base">
+                Manage your professional information and the details customers
+                see when considering your services.
+              </p>
+            </div>
           </div>
         </div>
 
-        <div className="relative mt-7 grid gap-3 sm:grid-cols-2">
-          <div className="flex items-center gap-3 rounded-2xl border bg-background/80 p-4">
-            <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+        {/* Profile information cards */}
+        <div className="grid gap-4 sm:grid-cols-2">
+          {/* Profile name card */}
+          <div className="flex items-center gap-3 rounded-2xl border border-border bg-card p-5 shadow-sm">
+            <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
               <UserRound className="size-5" />
             </div>
 
@@ -131,16 +132,21 @@ export default async function WorkerProfilePage() {
             </div>
           </div>
 
-          <div className="flex items-center gap-3 rounded-2xl border bg-background/80 p-4">
-            <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+          {/* Verification status card */}
+          <div className="flex items-center gap-3 rounded-2xl border border-border bg-card p-5 shadow-sm">
+            <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
               <ShieldCheck className="size-5" />
             </div>
 
             <div className="min-w-0">
               <p className="text-xs font-medium text-muted-foreground">
-                Verification
+                Verification status
               </p>
-              <p className="mt-1 font-semibold">Account verification status</p>
+
+              <p className="mt-1 truncate font-semibold capitalize">
+                {verificationStatus}
+              </p>
+
               <p className="mt-0.5 text-xs text-muted-foreground">
                 Managed by the administrator
               </p>
@@ -148,24 +154,9 @@ export default async function WorkerProfilePage() {
           </div>
         </div>
       </section>
-
-      {/* Profile form section */}
-      <section className="space-y-4">
-        <div className="flex items-start gap-3">
-          <div className="flex size-10 shrink-0 items-center justify-center rounded-xl border bg-card text-primary">
-            <BadgeCheck className="size-5" />
-          </div>
-
-          <div>
-            <h2 className="text-xl font-bold tracking-tight">
-              Professional details
-            </h2>
-            <p className="mt-1 text-sm leading-5 text-muted-foreground">
-              Keep your experience, pricing, and availability up to date.
-            </p>
-          </div>
-        </div>
-
+      <div className="border-t border-border py-4" />
+      {/* Professional details card */}
+      <section className="">
         <WorkerProfileForm profile={workerProfile} />
       </section>
     </div>

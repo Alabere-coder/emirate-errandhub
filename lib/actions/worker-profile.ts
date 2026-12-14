@@ -9,6 +9,8 @@ export type WorkerProfileActionState = {
   success?: string;
 };
 
+type WorkerProfileSection = "professional" | "pricing" | "availability";
+
 function getString(formData: FormData, name: string) {
   const value = formData.get(name);
 
@@ -38,39 +40,11 @@ export async function updateWorkerProfile(
   const { user } = await requireRole(["worker"]);
   const supabase = await createClient();
 
-  const bio = getString(formData, "bio");
-  const yearsOfExperience = getNumber(formData, "years_of_experience");
-  const startingPrice = getNumber(formData, "starting_price");
-  const currency = getString(formData, "currency") || "NGN";
-  const isAvailable = getBoolean(formData, "is_available");
+  const section = getString(formData, "section") as WorkerProfileSection;
 
-  if (bio.length > 2000) {
+  if (!["professional", "pricing", "availability"].includes(section)) {
     return {
-      error: "Your bio cannot exceed 2000 characters.",
-    };
-  }
-
-  if (
-    yearsOfExperience === null ||
-    !Number.isInteger(yearsOfExperience) ||
-    yearsOfExperience < 0
-  ) {
-    return {
-      error: "Please enter a valid number of years of experience.",
-    };
-  }
-
-  if (startingPrice === null || startingPrice < 0) {
-    return {
-      error: "Please enter a valid starting price.",
-    };
-  }
-
-  const allowedCurrencies = ["NGN", "USD", "GBP", "EUR"];
-
-  if (!allowedCurrencies.includes(currency)) {
-    return {
-      error: "Please select a valid currency.",
+      error: "Invalid profile section. Please refresh and try again.",
     };
   }
 
@@ -95,15 +69,85 @@ export async function updateWorkerProfile(
     };
   }
 
-  const { error: updateError } = await supabase
-    .from("worker_profiles")
-    .update({
+  let updateData: {
+    bio?: string | null;
+    years_of_experience?: number;
+    starting_price?: number;
+    currency?: string;
+    is_available?: boolean;
+  };
+
+  let successMessage: string;
+
+  // Professional information
+  if (section === "professional") {
+    const bio = getString(formData, "bio");
+    const yearsOfExperience = getNumber(formData, "years_of_experience");
+
+    if (bio.length > 2000) {
+      return {
+        error: "Your bio cannot exceed 2000 characters.",
+      };
+    }
+
+    if (
+      yearsOfExperience === null ||
+      !Number.isInteger(yearsOfExperience) ||
+      yearsOfExperience < 0
+    ) {
+      return {
+        error: "Please enter a valid number of years of experience.",
+      };
+    }
+
+    updateData = {
       bio: bio || null,
       years_of_experience: yearsOfExperience,
+    };
+
+    successMessage =
+      "Your professional information has been updated successfully.";
+  }
+
+  // Pricing preferences
+  else if (section === "pricing") {
+    const startingPrice = getNumber(formData, "starting_price");
+    const currency = getString(formData, "currency") || "NGN";
+
+    if (startingPrice === null || startingPrice < 0) {
+      return {
+        error: "Please enter a valid starting price.",
+      };
+    }
+
+    const allowedCurrencies = ["NGN", "USD", "GBP", "EUR"];
+
+    if (!allowedCurrencies.includes(currency)) {
+      return {
+        error: "Please select a valid currency.",
+      };
+    }
+
+    updateData = {
       starting_price: startingPrice,
       currency,
-      is_available: isAvailable,
-    })
+    };
+
+    successMessage = "Your pricing preferences have been updated successfully.";
+  }
+
+  // Work availability
+  else {
+    updateData = {
+      is_available: getBoolean(formData, "is_available"),
+    };
+
+    successMessage = "Your work availability has been updated successfully.";
+  }
+
+  const { error: updateError } = await supabase
+    .from("worker_profiles")
+    .update(updateData)
     .eq("id", workerProfile.id)
     .eq("user_id", user.id);
 
@@ -120,6 +164,6 @@ export async function updateWorkerProfile(
   revalidatePath(`/workers/${workerProfile.id}`);
 
   return {
-    success: "Your worker profile has been updated successfully.",
+    success: successMessage,
   };
 }

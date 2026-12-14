@@ -21,7 +21,6 @@ import {
 } from "@/lib/actions/worker-profile";
 
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -39,24 +38,25 @@ type WorkerProfileFormProps = {
 
 const initialState: WorkerProfileActionState = {};
 
-function SubmitButton() {
+function SubmitButton({ label = "Save changes" }: { label?: string }) {
   const { pending } = useFormStatus();
 
   return (
     <Button
       type="submit"
       disabled={pending}
-      className="h-11 w-full gap-2 rounded-xl px-6 sm:w-auto"
+      size="sm"
+      className="h-10 gap-2 rounded-xl px-5"
     >
       {pending ? (
         <>
           <LoaderCircle className="size-4 animate-spin" />
-          Saving changes...
+          Saving...
         </>
       ) : (
         <>
           <Save className="size-4" />
-          Save changes
+          {label}
         </>
       )}
     </Button>
@@ -75,7 +75,7 @@ function FeedbackMessage({
   return (
     <div
       role={error ? "alert" : "status"}
-      className={`flex items-start gap-3 rounded-xl border p-4 text-sm ${
+      className={`flex items-start gap-3 rounded-xl border p-3 text-sm ${
         error
           ? "border-destructive/20 bg-destructive/5 text-destructive"
           : "border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-900 dark:bg-emerald-950/30 dark:text-emerald-300"
@@ -86,6 +86,7 @@ function FeedbackMessage({
       ) : (
         <CheckCircle2 className="mt-0.5 size-4 shrink-0" />
       )}
+
       <p className="leading-5">{error || success}</p>
     </div>
   );
@@ -101,161 +102,185 @@ const verificationStyles: Record<string, string> = {
     "border-blue-200 bg-blue-50 text-blue-700 dark:border-blue-900 dark:bg-blue-950/40 dark:text-blue-300",
 };
 
-export function WorkerProfileForm({ profile }: WorkerProfileFormProps) {
+function SectionHeading({
+  icon: Icon,
+  title,
+  description,
+}: {
+  icon: typeof UserRound;
+  title: string;
+  description: string;
+}) {
+  return (
+    <div className="flex items-start gap-3">
+      <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300">
+        <Icon className="size-5" />
+      </div>
+
+      <div className="min-w-0">
+        <h2 className="text-base font-semibold tracking-tight text-foreground">
+          {title}
+        </h2>
+        <p className="mt-1 text-sm leading-5 text-muted-foreground">
+          {description}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+function SectionForm({
+  section,
+  children,
+}: {
+  section: string;
+  children: React.ReactNode;
+}) {
   const [state, formAction] = useActionState(updateWorkerProfile, initialState);
 
+  return (
+    <form action={formAction} className="space-y-5">
+      <input type="hidden" name="section" value={section} />
+
+      {children}
+
+      <FeedbackMessage error={state.error} success={state.success} />
+
+      <div className="flex justify-end border-t border-border pt-4">
+        <SubmitButton />
+      </div>
+    </form>
+  );
+}
+
+export function WorkerProfileForm({ profile }: WorkerProfileFormProps) {
   const verificationStatus = profile.verification_status.toLowerCase();
 
   return (
-    <form action={formAction} className="mx-auto w-full max-w-5xl space-y-6">
+    <div className="mx-auto w-full max-w-5xl space-y-8">
       {/* Professional information */}
-      <Card className="overflow-hidden rounded-2xl shadow-sm">
-        <CardHeader className="border-b bg-muted/20 px-5 py-5 sm:px-6">
-          <div className="flex items-start gap-3">
-            <div className="flex size-11 shrink-0 items-center justify-center rounded-xl border bg-background text-primary">
-              <UserRound className="size-5" />
-            </div>
+      <section className="space-y-5">
+        <SectionForm section="professional">
+          <SectionHeading
+            icon={UserRound}
+            title="Professional information"
+            description="Introduce yourself and highlight the experience you bring to each job."
+          />
 
-            <div>
-              <CardTitle className="text-lg">
-                Professional information
-              </CardTitle>
-              <p className="mt-1 text-sm leading-5 text-muted-foreground">
-                Introduce yourself and highlight the experience you bring to
-                each job.
+          <div className="grid gap-5">
+            <div className="space-y-2">
+              <Label htmlFor="bio">Professional bio</Label>
+
+              <Textarea
+                id="bio"
+                name="bio"
+                defaultValue={profile.bio ?? ""}
+                placeholder="Tell customers about your experience, skills and the services you provide..."
+                rows={5}
+                maxLength={2000}
+                className="min-h-32 resize-y rounded-xl"
+              />
+
+              <p className="text-xs text-muted-foreground">
+                Explain what you specialise in and what makes your service
+                valuable to customers.
               </p>
             </div>
+
+            <div className="max-w-sm space-y-2">
+              <Label htmlFor="years_of_experience">Years of experience</Label>
+
+              <div className="relative">
+                <BriefcaseBusiness className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+
+                <Input
+                  id="years_of_experience"
+                  name="years_of_experience"
+                  type="number"
+                  min="0"
+                  step="1"
+                  defaultValue={profile.years_of_experience ?? 0}
+                  className="h-11 rounded-xl pl-10"
+                />
+              </div>
+            </div>
           </div>
-        </CardHeader>
+        </SectionForm>
+      </section>
 
-        <CardContent className="space-y-6 p-5 sm:p-6">
-          <div className="space-y-2">
-            <Label htmlFor="bio">Professional bio</Label>
+      <div className="border-t border-border" />
 
-            <Textarea
-              id="bio"
-              name="bio"
-              defaultValue={profile.bio ?? ""}
-              placeholder="Tell customers about your experience, skills and the services you provide..."
-              rows={6}
-              maxLength={2000}
-              className="min-h-36 resize-y rounded-xl leading-6"
-            />
+      {/* Pricing preferences */}
+      <section className="space-y-5">
+        <SectionForm section="pricing">
+          <SectionHeading
+            icon={Coins}
+            title="Pricing preferences"
+            description="Set a starting price to help customers understand your rates."
+          />
 
-            <p className="text-xs leading-5 text-muted-foreground">
-              Explain what you specialise in and what makes your service
-              valuable to customers.
-            </p>
-          </div>
+          <div className="grid gap-5 sm:grid-cols-2">
+            <div className="space-y-2">
+              <Label htmlFor="starting_price">Starting price</Label>
 
-          <div className="space-y-2">
-            <Label htmlFor="years_of_experience">Years of experience</Label>
-
-            <div className="relative">
-              <BriefcaseBusiness className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
               <Input
-                id="years_of_experience"
-                name="years_of_experience"
+                id="starting_price"
+                name="starting_price"
                 type="number"
                 min="0"
-                step="1"
-                defaultValue={profile.years_of_experience ?? 0}
-                className="h-11 rounded-xl pl-10"
+                step="0.01"
+                defaultValue={profile.starting_price ?? 0}
+                className="h-11 rounded-xl"
               />
+
+              <p className="text-xs text-muted-foreground">
+                Your final quotation can vary depending on the job.
+              </p>
             </div>
 
-            <p className="text-xs leading-5 text-muted-foreground">
-              Enter the number of years you have worked in your field.
-            </p>
-          </div>
-        </CardContent>
-      </Card>
+            <div className="space-y-2">
+              <Label htmlFor="currency">Preferred currency</Label>
 
-      {/* Pricing */}
-      <Card className="overflow-hidden rounded-2xl shadow-sm">
-        <CardHeader className="border-b bg-muted/20 px-5 py-5 sm:px-6">
-          <div className="flex items-start gap-3">
-            <div className="flex size-11 shrink-0 items-center justify-center rounded-xl border bg-background text-primary">
-              <Coins className="size-5" />
-            </div>
+              <select
+                id="currency"
+                name="currency"
+                defaultValue={profile.currency || "NGN"}
+                className="flex h-11 w-full rounded-xl border border-input bg-background px-3 py-2 text-sm outline-none transition-colors focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/20"
+              >
+                <option value="NGN">NGN — Nigerian Naira</option>
+                <option value="USD">USD — US Dollar</option>
+                <option value="GBP">GBP — British Pound</option>
+                <option value="EUR">EUR — Euro</option>
+              </select>
 
-            <div>
-              <CardTitle className="text-lg">Pricing preferences</CardTitle>
-              <p className="mt-1 text-sm leading-5 text-muted-foreground">
-                Set a starting price to help customers understand your rates.
+              <p className="text-xs text-muted-foreground">
+                Choose the currency you use when quoting for work.
               </p>
             </div>
           </div>
-        </CardHeader>
+        </SectionForm>
+      </section>
 
-        <CardContent className="grid gap-5 p-5 sm:grid-cols-2 sm:p-6">
-          <div className="space-y-2">
-            <Label htmlFor="starting_price">Starting price</Label>
-
-            <Input
-              id="starting_price"
-              name="starting_price"
-              type="number"
-              min="0"
-              step="0.01"
-              defaultValue={profile.starting_price ?? 0}
-              className="h-11 rounded-xl"
-            />
-
-            <p className="text-xs leading-5 text-muted-foreground">
-              Your final quotation can vary depending on the job.
-            </p>
-          </div>
-
-          <div className="space-y-2">
-            <Label htmlFor="currency">Preferred currency</Label>
-
-            <select
-              id="currency"
-              name="currency"
-              defaultValue={profile.currency || "NGN"}
-              className="flex h-11 w-full rounded-xl border border-input bg-background px-3 py-2 text-sm outline-none transition-colors focus-visible:border-primary focus-visible:ring-2 focus-visible:ring-primary/20"
-            >
-              <option value="NGN">NGN — Nigerian Naira</option>
-              <option value="USD">USD — US Dollar</option>
-              <option value="GBP">GBP — British Pound</option>
-              <option value="EUR">EUR — Euro</option>
-            </select>
-
-            <p className="text-xs leading-5 text-muted-foreground">
-              Choose the currency you use when quoting for work.
-            </p>
-          </div>
-        </CardContent>
-      </Card>
+      <div className="border-t border-border" />
 
       {/* Availability */}
-      <Card className="overflow-hidden rounded-2xl shadow-sm">
-        <CardHeader className="border-b bg-muted/20 px-5 py-5 sm:px-6">
-          <div className="flex items-start gap-3">
-            <div className="flex size-11 shrink-0 items-center justify-center rounded-xl border bg-background text-primary">
-              <Clock3 className="size-5" />
-            </div>
+      <section className="space-y-5">
+        <SectionForm section="availability">
+          <SectionHeading
+            icon={Clock3}
+            title="Work availability"
+            description="Control whether customers can find you for new jobs."
+          />
 
-            <div>
-              <CardTitle className="text-lg">Work availability</CardTitle>
-              <p className="mt-1 text-sm leading-5 text-muted-foreground">
-                Let customers know whether you are open to new jobs.
-              </p>
-            </div>
-          </div>
-        </CardHeader>
-
-        <CardContent className="p-5 sm:p-6">
           <label
             htmlFor="is_available"
-            className="flex cursor-pointer items-center justify-between gap-4 rounded-2xl border p-4 transition-colors hover:bg-muted/30 sm:p-5"
+            className="flex cursor-pointer items-center justify-between gap-4 rounded-xl border border-border p-4 transition-colors hover:bg-muted/40"
           >
-            <div className="flex min-w-0 items-start gap-3">
+            <div className="flex min-w-0 items-center gap-3">
               <div
                 className={`flex size-10 shrink-0 items-center justify-center rounded-xl ${
                   profile.is_available
-                    ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300"
+                    ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300"
                     : "bg-muted text-muted-foreground"
                 }`}
               >
@@ -263,22 +288,15 @@ export function WorkerProfileForm({ profile }: WorkerProfileFormProps) {
               </div>
 
               <div className="min-w-0">
-                <p className="font-semibold">Available for new jobs</p>
-                <p className="mt-1 text-sm leading-5 text-muted-foreground">
-                  {profile.is_available
-                    ? "You're available to receive job opportunities and submit quotations."
-                    : "Turn this on when you're ready to receive job opportunities and submit quotations."}
+                <p className="text-sm font-semibold text-foreground">
+                  Available for new jobs
                 </p>
 
-                <span
-                  className={`mt-3 inline-flex rounded-full border px-2.5 py-1 text-xs font-medium ${
-                    profile.is_available
-                      ? "border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-300"
-                      : "border-border bg-muted text-muted-foreground"
-                  }`}
-                >
-                  {profile.is_available ? "Currently available" : "Unavailable"}
-                </span>
+                <p className="mt-1 text-xs leading-5 text-muted-foreground">
+                  {profile.is_available
+                    ? "You're available to receive job opportunities and submit quotations."
+                    : "You're currently unavailable for new job opportunities."}
+                </p>
               </div>
             </div>
 
@@ -291,63 +309,36 @@ export function WorkerProfileForm({ profile }: WorkerProfileFormProps) {
               className="size-5 shrink-0 cursor-pointer accent-primary"
             />
           </label>
-        </CardContent>
-      </Card>
+        </SectionForm>
+      </section>
 
-      {/* Verification */}
-      <Card className="overflow-hidden rounded-2xl shadow-sm">
-        <CardHeader className="border-b bg-muted/20 px-5 py-5 sm:px-6">
-          <div className="flex items-start gap-3">
-            <div className="flex size-11 shrink-0 items-center justify-center rounded-xl border bg-background text-primary">
-              <ShieldCheck className="size-5" />
-            </div>
+      <div className="border-t border-border" />
 
-            <div>
-              <CardTitle className="text-lg">Account verification</CardTitle>
-              <p className="mt-1 text-sm leading-5 text-muted-foreground">
-                Review your current verification status.
-              </p>
-            </div>
+      {/* Verification - read only */}
+      <section className="space-y-5">
+        <SectionHeading
+          icon={ShieldCheck}
+          title="Account verification"
+          description="Your verification status is managed by the administrator."
+        />
+
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-2 text-sm text-muted-foreground">
+            <BadgeCheck className="size-4 shrink-0" />
+            <span>Current verification status</span>
           </div>
-        </CardHeader>
 
-        <CardContent className="p-5 sm:p-6">
-          <div className="flex flex-col gap-4 rounded-2xl border p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
-            <div className="flex items-start gap-3">
-              <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-muted">
-                <BadgeCheck className="size-5 text-muted-foreground" />
-              </div>
-
-              <div>
-                <p className="font-semibold">Verification status</p>
-                <p className="mt-1 text-sm leading-5 text-muted-foreground">
-                  Your verification status is managed by the administrator.
-                </p>
-              </div>
-            </div>
-
-            <span
-              className={`inline-flex w-fit items-center gap-2 rounded-full border px-3 py-1.5 text-sm font-semibold capitalize ${
-                verificationStyles[verificationStatus] ??
-                "border-border bg-muted text-foreground"
-              }`}
-            >
-              <span className="size-1.5 rounded-full bg-current" />
-              {profile.verification_status.replaceAll("_", " ")}
-            </span>
-          </div>
-        </CardContent>
-      </Card>
-
-      <FeedbackMessage error={state.error} success={state.success} />
-
-      {/* Save action */}
-      <div className="sticky bottom-3 z-10 flex flex-col gap-3 rounded-2xl border bg-background/95 p-4 shadow-lg backdrop-blur supports-backdrop-filter:bg-background/80 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm text-muted-foreground">
-          Keep your professional profile up to date.
-        </p>
-        <SubmitButton />
-      </div>
-    </form>
+          <span
+            className={`inline-flex w-fit items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-semibold capitalize ${
+              verificationStyles[verificationStatus] ??
+              "border-border bg-muted text-foreground"
+            }`}
+          >
+            <span className="size-1.5 rounded-full bg-current" />
+            {profile.verification_status.replaceAll("_", " ")}
+          </span>
+        </div>
+      </section>
+    </div>
   );
 }

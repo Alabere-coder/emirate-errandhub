@@ -207,18 +207,31 @@ function isPathActive(pathname: string, item: NavItem) {
   );
 }
 
+function shouldShowWorkerMobileNavigation(pathname: string) {
+  const allowedPaths = [
+    "/dashboard/worker",
+    "/dashboard/worker/jobs/my",
+    "/dashboard/worker/earnings",
+    "/notifications",
+    "/dashboard/worker/profile",
+  ];
+
+  // Exact matches only: hide navigation on nested pages and other routes.
+  return allowedPaths.includes(pathname);
+}
+
 function isMobileTabActive(pathname: string, href: string) {
+  // Jobs homepage
   if (href === "/dashboard/worker") {
     return pathname === href;
   }
 
-  if (href === "/dashboard/worker/jobs") {
-    return (
-      (pathname === href || pathname.startsWith(`${href}/`)) &&
-      !pathname.startsWith(`${href}/my`)
-    );
+  // Notifications — only active on notification pages
+  if (href === "/notifications") {
+    return pathname === href || pathname.startsWith(`${href}/`);
   }
 
+  // My Jobs
   if (href === "/dashboard/worker/jobs/my") {
     return isPathActive(pathname, {
       label: "My Jobs",
@@ -227,6 +240,7 @@ function isMobileTabActive(pathname: string, href: string) {
     });
   }
 
+  // Earnings
   if (href === "/dashboard/worker/earnings") {
     return isPathActive(pathname, {
       label: "Earnings",
@@ -235,22 +249,30 @@ function isMobileTabActive(pathname: string, href: string) {
     });
   }
 
-  // Account includes profile, settings, business management,
+  // Account — profile, settings, business management,
   // verification, payout account, reviews, and disputes.
-  return [
-    "/dashboard/worker/profile",
-    "/dashboard/worker/settings",
-    "/dashboard/worker/categories",
-    "/dashboard/worker/service-areas",
-    "/dashboard/worker/availability",
-    "/dashboard/worker/portfolio",
-    "/dashboard/worker/reviews",
-    "/dashboard/worker/application",
-    "/dashboard/worker/documents",
-    "/dashboard/worker/phone-verification",
-    "/dashboard/worker/payout-account",
-    "/dashboard/disputes",
-  ].some((path) => pathname === path || pathname.startsWith(`${path}/`));
+  if (href === "/dashboard/worker/profile") {
+    const accountPaths = [
+      "/dashboard/worker/profile",
+      "/dashboard/worker/settings",
+      "/dashboard/worker/categories",
+      "/dashboard/worker/service-areas",
+      "/dashboard/worker/availability",
+      "/dashboard/worker/portfolio",
+      "/dashboard/worker/reviews",
+      "/dashboard/worker/application",
+      "/dashboard/worker/documents",
+      "/dashboard/worker/phone-verification",
+      "/dashboard/worker/payout-account",
+      "/dashboard/disputes",
+    ];
+
+    return accountPaths.some(
+      (path) => pathname === path || pathname.startsWith(`${path}/`),
+    );
+  }
+
+  return false;
 }
 
 function SidebarLink({ item, active }: { item: NavItem; active: boolean }) {
@@ -581,7 +603,13 @@ export function WorkerDashboardShell({
             />
           </DashboardNavbar>
 
-          <main className="min-h-[calc(100vh-72px)] bg-background px-4 py-5 pb-28 transition-colors duration-200 sm:px-6 sm:py-8 sm:pb-28 lg:px-8 lg:py-9 lg:pb-9">
+          <main
+            className={`min-h-[calc(100vh-72px)] bg-background px-4 py-5 transition-colors duration-200 sm:px-6 sm:py-8 lg:px-8 lg:py-9 ${
+              shouldShowWorkerMobileNavigation(pathname)
+                ? "pb-28 sm:pb-28 lg:pb-9"
+                : "pb-5 sm:pb-8 lg:pb-9"
+            }`}
+          >
             <div className="mx-auto w-full max-w-360">{children}</div>
           </main>
 
@@ -590,7 +618,9 @@ export function WorkerDashboardShell({
 
         {/* Mobile bottom navigation */}
 
-        <WorkerMobileNavigation pathname={pathname} />
+        {shouldShowWorkerMobileNavigation(pathname) && (
+          <WorkerMobileNavigation pathname={pathname} />
+        )}
       </div>
     </NotificationCountProvider>
   );
