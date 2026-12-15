@@ -483,39 +483,41 @@ export function WorkerDashboardShell({
             </Link>
           </div>
 
-          <div className="mx-4 mt-5 rounded-2xl border border-border bg-muted/60 p-3.5">
-            <div className="flex items-center gap-3">
-              <div className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-linear-to-br from-emerald-700 to-emerald-900 text-sm font-bold text-white ring-4 ring-background">
-                {avatarUrl ? (
-                  <Image
-                    src={avatarUrl}
-                    alt={`${firstName} ${lastName}`}
-                    fill
-                    unoptimized
-                    sizes="44px"
-                    className="object-cover"
-                  />
-                ) : (
-                  initials || "U"
-                )}
+          <Link href="/dashboard/worker/personal-information">
+            <div className="mx-4 mt-5 rounded-2xl border border-border bg-muted/60 p-3.5">
+              <div className="flex items-center gap-3">
+                <div className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-linear-to-br from-emerald-700 to-emerald-900 text-sm font-bold text-white ring-4 ring-background">
+                  {avatarUrl ? (
+                    <Image
+                      src={avatarUrl}
+                      alt={`${firstName} ${lastName}`}
+                      fill
+                      unoptimized
+                      sizes="44px"
+                      className="object-cover"
+                    />
+                  ) : (
+                    initials || "U"
+                  )}
+                </div>
+
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-semibold text-foreground">
+                    {firstName} {lastName}
+                  </p>
+
+                  <p className="mt-0.5 truncate text-xs text-muted-foreground">
+                    Service Provider
+                  </p>
+                </div>
+
+                <span
+                  className="h-2 w-2 shrink-0 rounded-full bg-emerald-500 ring-4 ring-emerald-100 dark:ring-emerald-500/15"
+                  title="Account"
+                />
               </div>
-
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-semibold text-foreground">
-                  {firstName} {lastName}
-                </p>
-
-                <p className="mt-0.5 truncate text-xs text-muted-foreground">
-                  Service Provider
-                </p>
-              </div>
-
-              <span
-                className="h-2 w-2 shrink-0 rounded-full bg-emerald-500 ring-4 ring-emerald-100 dark:ring-emerald-500/15"
-                title="Account"
-              />
             </div>
-          </div>
+          </Link>
 
           <nav className="flex-1 overflow-y-auto px-4 pb-5 pt-6">
             <p className="mb-3 px-3 text-[10px] font-bold uppercase tracking-[0.18em] text-muted-foreground">

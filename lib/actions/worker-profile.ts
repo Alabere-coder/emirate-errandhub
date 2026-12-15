@@ -9,23 +9,23 @@ export type WorkerProfileActionState = {
   success?: string;
 };
 
-type WorkerProfileSection = "professional" | "pricing" | "availability";
+type WorkerProfileSection =
+  | "professional"
+  | "pricing"
+  | "availability"
+  | "personal";
 
 function getString(formData: FormData, name: string) {
   const value = formData.get(name);
-
   return typeof value === "string" ? value.trim() : "";
 }
 
 function getNumber(formData: FormData, name: string) {
   const value = getString(formData, name);
 
-  if (!value) {
-    return null;
-  }
+  if (!value) return null;
 
   const number = Number(value);
-
   return Number.isFinite(number) ? number : null;
 }
 
@@ -42,12 +42,64 @@ export async function updateWorkerProfile(
 
   const section = getString(formData, "section") as WorkerProfileSection;
 
-  if (!["professional", "pricing", "availability"].includes(section)) {
+  if (
+    !["professional", "pricing", "availability", "personal"].includes(section)
+  ) {
     return {
       error: "Invalid profile section. Please refresh and try again.",
     };
   }
 
+  // Personal information
+  if (section === "personal") {
+    const firstName = getString(formData, "first_name");
+    const lastName = getString(formData, "last_name");
+
+    if (!firstName || !lastName) {
+      return {
+        error: "First name and last name are required.",
+      };
+    }
+
+    if (firstName.length > 100 || lastName.length > 100) {
+      return {
+        error: "Names cannot exceed 100 characters.",
+      };
+    }
+
+    const { error } = await supabase
+      .from("profiles")
+      .update({
+        first_name: firstName,
+        last_name: lastName,
+      })
+      .eq("id", user.id);
+
+    if (error) {
+      console.error("Worker personal information update error:", error);
+
+      if (error.message.includes("PERSONAL_INFO_COOLDOWN")) {
+        return {
+          error:
+            "You have already updated your name recently. You can update it again 30 days after your previous change.",
+        };
+      }
+
+      return {
+        error: "Unable to update your personal information. Please try again.",
+      };
+    }
+
+    revalidatePath("/dashboard/worker/personal-information");
+    revalidatePath("/dashboard/worker/profile");
+    revalidatePath("/dashboard/worker");
+
+    return {
+      success: "Your personal information has been updated successfully.",
+    };
+  }
+
+  // Remaining sections require a worker profile.
   const { data: workerProfile, error: workerProfileError } = await supabase
     .from("worker_profiles")
     .select("id")

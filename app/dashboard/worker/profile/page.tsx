@@ -1,10 +1,11 @@
+import Image from "next/image";
 import Link from "next/link";
+
 import {
   ArrowLeft,
   BadgeCheck,
-  BriefcaseBusiness,
   CircleAlert,
-  ShieldCheck,
+  Pencil,
   UserRound,
 } from "lucide-react";
 
@@ -18,14 +19,14 @@ export default async function WorkerProfilePage() {
     .from("worker_profiles")
     .select(
       `
-      id,
-      bio,
-      years_of_experience,
-      starting_price,
-      currency,
-      verification_status,
-      is_available
-    `,
+        id,
+        bio,
+        years_of_experience,
+        starting_price,
+        currency,
+        verification_status,
+        is_available
+      `,
     )
     .eq("user_id", user.id)
     .maybeSingle();
@@ -37,16 +38,16 @@ export default async function WorkerProfilePage() {
   if (!workerProfile) {
     return (
       <div className="mx-auto max-w-5xl space-y-6">
-        <section className="overflow-hidden rounded-3xl border bg-card shadow-sm">
-          <div className="border-b bg-muted/20 p-6 sm:p-8">
+        <section className="overflow-hidden rounded-3xl border border-border bg-card shadow-sm">
+          <div className="border-b border-border bg-muted/20 p-6 sm:p-8">
             <div className="flex items-start gap-4">
-              <div className="flex size-12 shrink-0 items-center justify-center rounded-2xl border bg-background text-primary">
+              <div className="flex size-12 shrink-0 items-center justify-center rounded-2xl border border-border bg-background text-primary">
                 <UserRound className="size-6" />
               </div>
 
               <div>
                 <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
-                  My Profile
+                  My Professional Profile
                 </h1>
                 <p className="mt-2 text-sm leading-6 text-muted-foreground">
                   Manage the professional information customers see about you.
@@ -72,7 +73,7 @@ export default async function WorkerProfilePage() {
 
               <Link
                 href="/dashboard/worker"
-                className="mt-6 inline-flex h-10 items-center justify-center gap-2 rounded-xl border bg-background px-4 text-sm font-medium transition-colors hover:bg-muted"
+                className="mt-6 inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-border bg-background px-4 text-sm font-medium transition-colors hover:bg-muted"
               >
                 <ArrowLeft className="size-4" />
                 Return to dashboard
@@ -88,75 +89,133 @@ export default async function WorkerProfilePage() {
     [profile.first_name, profile.last_name].filter(Boolean).join(" ") ||
     "Service Provider";
 
+  const initials =
+    [profile.first_name, profile.last_name]
+      .filter(Boolean)
+      .map((name) => name.charAt(0).toUpperCase())
+      .join("") || "U";
+
   const verificationStatus = (
-    workerProfile.verification_status ?? "Not submitted"
-  ).replaceAll("_", " ");
+    workerProfile.verification_status ?? "not_submitted"
+  )
+    .replaceAll("_", " ")
+    .replace(/\b\w/g, (character) => character.toUpperCase());
+
+  const isVerified = workerProfile.verification_status === "approved";
 
   return (
-    <div className="mx-auto max-w-7xl space-y-7">
-      {/* Profile overview */}
-      <section className="space-y-4">
-        {/* Profile introduction card */}
-        <div className="relative overflow-hidden  rounded-3xl  bg-card p-4 shadow-sm sm:p-8">
-          <div className="relative flex flex-col max-sm:gap-0 gap-6 sm:flex-row max-sm:items-center max-sm:justify-center sm:items-center">
-            <div className="flex size-20 shrink-0 items-center justify-center  rounded-3xl border border-border bg-background text-primary shadow-sm">
-              <UserRound className="size-9" />
+    <div className="mx-auto max-w-7xl space-y-6">
+      {/* Professional profile header */}
+      <section className="overflow-hidden rounded-3xl border border-border bg-card shadow-sm">
+        <div className="bg-emerald-950 px-5 py-7 text-white sm:px-8 sm:py-9">
+          <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
+            <div className="flex items-center gap-4">
+              <div className="relative flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-white/20 bg-white/10 text-xl font-bold text-white shadow-lg">
+                {profile.avatar_url ? (
+                  <Image
+                    src={profile.avatar_url}
+                    alt={fullName}
+                    fill
+                    unoptimized
+                    sizes="80px"
+                    className="object-cover"
+                  />
+                ) : (
+                  initials
+                )}
+              </div>
+
+              <div className="min-w-0">
+                <h1 className="mt-1 truncate text-xl font-bold tracking-tight sm:text-2xl">
+                  {fullName}
+                </h1>
+
+                <p className="mt-1 text-sm text-emerald-100/80">
+                  Service Provider
+                </p>
+
+                <div className="mt-3 flex flex-wrap items-center gap-2">
+                  <span
+                    className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium ${
+                      isVerified
+                        ? "border-emerald-300/30 bg-emerald-400/15 text-emerald-100"
+                        : "border-amber-300/30 bg-amber-400/15 text-amber-100"
+                    }`}
+                  >
+                    {isVerified ? (
+                      <BadgeCheck className="size-3.5" />
+                    ) : (
+                      <CircleAlert className="size-3.5" />
+                    )}
+                    {verificationStatus}
+                  </span>
+
+                  <span
+                    className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium ${
+                      workerProfile.is_available
+                        ? "border-emerald-300/30 bg-emerald-400/15 text-emerald-100"
+                        : "border-white/20 bg-white/10 text-white/80"
+                    }`}
+                  >
+                    <span
+                      className={`size-1.5 rounded-full ${
+                        workerProfile.is_available
+                          ? "bg-emerald-300"
+                          : "bg-white/50"
+                      }`}
+                    />
+                    {workerProfile.is_available
+                      ? "Available for jobs"
+                      : "Currently unavailable"}
+                  </span>
+                </div>
+              </div>
             </div>
 
-            <div className="min-w-0 flex-1">
-              <h1 className="mt-3 wrap-break-word text-2xl font-bold tracking-tight sm:text-3xl">
-                My Profile
-              </h1>
-
-              <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground sm:text-base">
-                Manage your professional information and the details customers
-                see when considering your services.
-              </p>
+            <div className="sm:ml-auto">
+              <Link
+                href="/dashboard/worker/personal-information"
+                className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 text-sm font-medium text-white transition-colors hover:bg-white/20"
+              >
+                <Pencil className="size-4" />
+                Personal information
+              </Link>
             </div>
           </div>
         </div>
 
-        {/* Profile information cards */}
-        <div className="grid gap-4 sm:grid-cols-2">
-          {/* Profile name card */}
-          <div className="flex items-center gap-3 rounded-2xl border border-border bg-card p-5 shadow-sm">
-            <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-              <UserRound className="size-5" />
-            </div>
-
-            <div className="min-w-0">
-              <p className="text-xs font-medium text-muted-foreground">
-                Profile name
-              </p>
-              <p className="mt-1 truncate font-semibold">{fullName}</p>
-            </div>
+        <div className="grid gap-4 p-5 sm:grid-cols-2 sm:p-6">
+          <div className="rounded-2xl border border-border bg-muted/20 p-4">
+            <p className="text-xs font-medium text-muted-foreground">
+              Profile visibility
+            </p>
+            <p className="mt-1 text-sm font-semibold text-foreground">
+              {isVerified ? "Verified professional" : "Verification required"}
+            </p>
           </div>
 
-          {/* Verification status card */}
-          <div className="flex items-center gap-3 rounded-2xl border border-border bg-card p-5 shadow-sm">
-            <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-              <ShieldCheck className="size-5" />
-            </div>
-
-            <div className="min-w-0">
-              <p className="text-xs font-medium text-muted-foreground">
-                Verification status
-              </p>
-
-              <p className="mt-1 truncate font-semibold capitalize">
-                {verificationStatus}
-              </p>
-
-              <p className="mt-0.5 text-xs text-muted-foreground">
-                Managed by the administrator
-              </p>
-            </div>
+          <div className="rounded-2xl border border-border bg-muted/20 p-4">
+            <p className="text-xs font-medium text-muted-foreground">
+              Profile management
+            </p>
+            <p className="mt-1 text-sm font-semibold text-foreground">
+              Update your professional details below
+            </p>
           </div>
         </div>
       </section>
-      <div className="border-t border-border py-4" />
-      {/* Professional details card */}
-      <section className="">
+
+      {/* Professional information */}
+      <section className="space-y-4">
+        <div>
+          <h2 className="text-lg font-bold tracking-tight text-foreground">
+            Professional details
+          </h2>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Update your experience, description, pricing and availability.
+          </p>
+        </div>
+
         <WorkerProfileForm profile={workerProfile} />
       </section>
     </div>
