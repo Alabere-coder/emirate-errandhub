@@ -195,7 +195,7 @@ const mobileNavigation = [
   },
   {
     label: "Account",
-    href: "/dashboard/worker/profile",
+    href: "/dashboard/worker/account",
     icon: UserRound,
   },
 ];
@@ -213,7 +213,7 @@ function shouldShowWorkerMobileNavigation(pathname: string) {
     "/dashboard/worker/jobs/my",
     "/dashboard/worker/earnings",
     "/notifications",
-    "/dashboard/worker/profile",
+    "/dashboard/worker/account",
   ];
 
   // Exact matches only: hide navigation on nested pages and other routes.
@@ -251,7 +251,7 @@ function isMobileTabActive(pathname: string, href: string) {
 
   // Account — profile, settings, business management,
   // verification, payout account, reviews, and disputes.
-  if (href === "/dashboard/worker/profile") {
+  if (href === "/dashboard/worker/account") {
     const accountPaths = [
       "/dashboard/worker/profile",
       "/dashboard/worker/settings",
