@@ -203,7 +203,10 @@ const mobileNavigation = [
 function isPathActive(pathname: string, item: NavItem) {
   return (
     pathname === item.href ||
-    (item.href !== "/dashboard/worker" && pathname.startsWith(`${item.href}/`))
+    (item.href !== "/dashboard/worker" &&
+      pathname.startsWith(`${item.href}/`)) ||
+    (item.href === "/dashboard/worker/profile" &&
+      pathname === "/dashboard/worker/personal-information")
   );
 }
 
@@ -253,7 +256,9 @@ function isMobileTabActive(pathname: string, href: string) {
   // verification, payout account, reviews, and disputes.
   if (href === "/dashboard/worker/account") {
     const accountPaths = [
+      "/dashboard/worker/account",
       "/dashboard/worker/profile",
+      "/dashboard/worker/personal-information",
       "/dashboard/worker/settings",
       "/dashboard/worker/categories",
       "/dashboard/worker/service-areas",
@@ -410,6 +415,8 @@ export function WorkerDashboardShell({
 }: WorkerDashboardShellProps) {
   const pathname = usePathname();
 
+  const showBottomNavigation = shouldShowWorkerMobileNavigation(pathname);
+
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({
     Work: true,
   });
@@ -425,7 +432,12 @@ export function WorkerDashboardShell({
     .filter((item) => isPathActive(pathname, item))
     .sort((a, b) => b.href.length - a.href.length)[0];
 
-  const currentPage = matchingItem?.label ?? "Dashboard";
+  const currentPage =
+    pathname === "/dashboard/worker/account"
+      ? "Account"
+      : pathname === "/dashboard/worker/personal-information"
+        ? "Personal Information"
+        : (matchingItem?.label ?? "Dashboard");
 
   useEffect(() => {
     const activeGroup = workerNavigation.find((group) =>
@@ -595,6 +607,10 @@ export function WorkerDashboardShell({
           <DashboardNavbar
             role="worker"
             currentPage={currentPage}
+            firstName={firstName}
+            lastName={lastName}
+            avatarUrl={avatarUrl}
+            showMobileBottomTabs={showBottomNavigation}
             showMenuButton={false}
           >
             <AccountDropdown
@@ -607,22 +623,18 @@ export function WorkerDashboardShell({
 
           <main
             className={`min-h-[calc(100vh-72px)] bg-background px-4 py-5 transition-colors duration-200 sm:px-6 sm:py-8 lg:px-8 lg:py-9 ${
-              shouldShowWorkerMobileNavigation(pathname)
+              showBottomNavigation
                 ? "pb-28 sm:pb-28 lg:pb-9"
                 : "pb-5 sm:pb-8 lg:pb-9"
             }`}
           >
             <div className="mx-auto w-full max-w-360">{children}</div>
           </main>
-
-          <SupportButton />
         </div>
 
         {/* Mobile bottom navigation */}
 
-        {shouldShowWorkerMobileNavigation(pathname) && (
-          <WorkerMobileNavigation pathname={pathname} />
-        )}
+        {showBottomNavigation && <WorkerMobileNavigation pathname={pathname} />}
       </div>
     </NotificationCountProvider>
   );
