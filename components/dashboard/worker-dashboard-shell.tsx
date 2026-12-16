@@ -190,7 +190,7 @@ const mobileNavigation = [
   },
   {
     label: "Notifications",
-    href: "/notifications",
+    href: "/dashboard/notifications",
     icon: Bell,
   },
   {
@@ -215,7 +215,7 @@ function shouldShowWorkerMobileNavigation(pathname: string) {
     "/dashboard/worker",
     "/dashboard/worker/jobs/my",
     "/dashboard/worker/earnings",
-    "/notifications",
+    "/dashboard/notifications",
     "/dashboard/worker/account",
   ];
 
@@ -230,7 +230,7 @@ function isMobileTabActive(pathname: string, href: string) {
   }
 
   // Notifications — only active on notification pages
-  if (href === "/notifications") {
+  if (href === "/dashboard/notifications") {
     return pathname === href || pathname.startsWith(`${href}/`);
   }
 
@@ -350,7 +350,7 @@ function WorkerMobileNavigation({ pathname }: { pathname: string }) {
         {mobileNavigation.map((item) => {
           const Icon = item.icon;
           const active = isMobileTabActive(pathname, item.href);
-          const isNotifications = item.href === "/notifications";
+          const isNotifications = item.href === "/dashboard/notifications";
 
           return (
             <Link

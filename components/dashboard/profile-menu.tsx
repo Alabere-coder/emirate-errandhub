@@ -125,7 +125,7 @@ export function AccountDropdown({
   };
 
   const ProfileAvatar = () => (
-    <div className="flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-full border border-border bg-muted text-sm font-semibold text-foreground">
+    <div className="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-full border border-border bg-muted text-sm font-semibold text-foreground">
       {avatarUrl ? (
         <Image
           src={avatarUrl}

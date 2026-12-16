@@ -80,7 +80,7 @@ export function DashboardNavbar({
 
             <Link
               href="/dashboard/worker/account"
-              className="flex size-10 items-center justify-center overflow-hidden rounded-full border border-border bg-card text-sm font-semibold text-foreground transition-all hover:border-primary/50 hover:ring-2 hover:ring-primary/10"
+              className="flex size-8 items-center justify-center overflow-hidden rounded-full border border-border bg-card text-sm font-semibold text-foreground transition-all hover:border-primary/50 hover:ring-2 hover:ring-primary/10"
               aria-label="Go to account"
             >
               {avatarUrl ? (

@@ -448,8 +448,8 @@ export function NotificationsList({
   return (
     <div className="space-y-6">
       {/* Actions */}
-      <section className="flex flex-col gap-3 shadow-sm sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex flex-wrap items-center gap-3">
+      <section className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-center justify-between w-full">
           <button
             type="button"
             onClick={markAllAsRead}

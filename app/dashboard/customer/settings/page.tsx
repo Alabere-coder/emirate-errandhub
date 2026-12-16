@@ -3,7 +3,7 @@ import { Bell, Settings } from "lucide-react";
 
 import { createClient } from "@/lib/supabase/server";
 import { requireRole } from "@/lib/auth/require-role";
-import { NotificationPreferencesForm } from "@/app/notifications/preferences/notification-preferences-form";
+import { NotificationPreferencesForm } from "@/app/dashboard/notifications/preferences/notification-preferences-form";
 import { PushNotificationToggle } from "@/components/dashboard/notifications/push-notification-toggle";
 
 export const dynamic = "force-dynamic";

@@ -220,7 +220,7 @@ export default async function WorkerDashboardPage() {
 
           <Link
             href="/dashboard/worker/jobs/my"
-            className="inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-lg border border-border bg-card px-4 text-sm font-semibold text-foreground transition hover:border-emerald-300 hover:bg-muted dark:hover:border-emerald-800"
+            className="inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-lg border border-border bg-emerald-700 px-4 text-sm font-semibold text-white transition hover:border-emerald-300 hover:bg-muted dark:hover:border-emerald-800"
           >
             <BriefcaseBusiness className="h-4 w-4" />
             My jobs

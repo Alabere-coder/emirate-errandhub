@@ -37,7 +37,7 @@ export function DashboardHeading() {
     : "--:--:--";
 
   return (
-    <section className="relative isolate overflow-hidden rounded-xl border border-border bg-card shadow-sm">
+    <section className="relative isolate overflow-hidden rounded-xl border border-border bg-emerald-950 text-white shadow-sm">
       {/* Background decoration */}
 
       <div className="flex flex-col gap-3 sm:gap-6 p-4 sm:p-7 lg:flex-row lg:items-center lg:justify-between">
@@ -49,11 +49,11 @@ export function DashboardHeading() {
             </div>
 
             <div className="min-w-0">
-              <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+              <h1 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
                 Dashboard Overview
               </h1>
 
-              <p className="mt-1 text-sm leading-6 text-muted-foreground">
+              <p className="mt-1 text-sm leading-6 text-emerald-100/90">
                 Welcome to your dashboard. Here's what's happening today.
               </p>
             </div>
@@ -63,30 +63,22 @@ export function DashboardHeading() {
         {/* Date and live clock */}
         <div className="grid grid-cols-2 gap-3  sm:grid-cols-2 lg:min-w-98">
           <div className="flex items-center gap-3 rounded-xl p-3.5 backdrop-blur-sm">
-            {/* <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
-              <CalendarDays className="h-5 w-5" />
-            </div> */}
-
             <div className="min-w-0">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-white">
                 Today
               </p>
-              <p className="mt-1 text-xs font-semibold leading-5 text-foreground sm:text-sm">
+              <p className="mt-1 text-xs font-semibold leading-5 text-emerald-100/90 sm:text-sm">
                 {date}
               </p>
             </div>
           </div>
 
           <div className="flex items-center gap-3 rounded-xl p-3.5 backdrop-blur-sm">
-            {/* <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
-              <Clock3 className="h-5 w-5" />
-            </div> */}
-
             <div className="min-w-0">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-white">
                 Lagos Time
               </p>
-              <p className="mt-1 text-sm font-bold tabular-nums text-foreground">
+              <p className="mt-1 text-sm font-bold tabular-nums text-emerald-100/90 sm:text-base">
                 {time.toUpperCase()}
               </p>
             </div>
