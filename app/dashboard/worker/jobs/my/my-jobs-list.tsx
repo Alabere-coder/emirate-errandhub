@@ -110,66 +110,6 @@ export function MyJobsList({ jobs }: { jobs: Job[] }) {
 
   return (
     <div className="space-y-6">
-      {/* Category summary */}
-      <section className="grid grid-cols-2 gap-3 sm:gap-4">
-        <button
-          type="button"
-          onClick={() => setActiveCategory("in_progress")}
-          className={`rounded-2xl border p-4 text-left transition-all sm:p-5 ${
-            activeCategory === "in_progress"
-              ? "border-emerald-600 bg-emerald-50/70 shadow-sm dark:bg-emerald-950/30"
-              : "border-border bg-card hover:border-emerald-500/50"
-          }`}
-        >
-          <div className="flex items-center justify-between gap-2">
-            <div className="rounded-xl bg-amber-100 p-2.5 dark:bg-amber-950/50">
-              <PlayCircle className="h-5 w-5 text-amber-700 dark:text-amber-300" />
-            </div>
-
-            <span className="text-xs font-medium text-muted-foreground">
-              Active assignments
-            </span>
-          </div>
-
-          <p className="mt-4 text-3xl font-bold tabular-nums text-foreground">
-            {inProgressJobs.length}
-          </p>
-
-          <p className="mt-1 text-sm font-semibold text-foreground">
-            In Progress
-          </p>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setActiveCategory("completed")}
-          className={`rounded-2xl border p-4 text-left transition-all sm:p-5 ${
-            activeCategory === "completed"
-              ? "border-emerald-600 bg-emerald-50/70 shadow-sm dark:bg-emerald-950/30"
-              : "border-border bg-card hover:border-emerald-500/50"
-          }`}
-        >
-          <div className="flex items-center justify-between gap-2">
-            <div className="rounded-xl bg-emerald-100 p-2.5 dark:bg-emerald-950/50">
-              <CheckCircle2 className="h-5 w-5 text-emerald-700 dark:text-emerald-300" />
-            </div>
-
-            <span className="text-xs font-medium text-muted-foreground">
-              Finished assignments
-            </span>
-          </div>
-
-          <p className="mt-4 text-3xl font-bold tabular-nums text-foreground">
-            {completedJobs.length}
-          </p>
-
-          <p className="mt-1 text-sm font-semibold text-foreground">
-            Completed
-          </p>
-        </button>
-      </section>
-
-      {/* Category heading and tabs */}
       <section className="space-y-5">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
@@ -186,13 +126,13 @@ export function MyJobsList({ jobs }: { jobs: Job[] }) {
             </p>
           </div>
 
-          <div className="inline-flex w-fit rounded-xl border border-border bg-muted/50 p-1">
+          <div className="rounded-xl border border-border bg-muted/50 p-1 sm:w-fit">
             <button
               type="button"
               onClick={() => setActiveCategory("in_progress")}
-              className={`rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
+              className={`rounded-lg px-4 py-2 text-sm font-medium transition-colors max-sm:w-1/2 ${
                 activeCategory === "in_progress"
-                  ? "bg-card text-foreground shadow-sm"
+                  ? "bg-card text-emerald-500 shadow-sm"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
@@ -205,9 +145,9 @@ export function MyJobsList({ jobs }: { jobs: Job[] }) {
             <button
               type="button"
               onClick={() => setActiveCategory("completed")}
-              className={`rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
+              className={`rounded-lg px-4 py-2 text-sm font-medium transition-colors max-sm:w-1/2 ${
                 activeCategory === "completed"
-                  ? "bg-card text-foreground shadow-sm"
+                  ? "bg-card text-emerald-500 shadow-sm"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
@@ -219,10 +159,9 @@ export function MyJobsList({ jobs }: { jobs: Job[] }) {
           </div>
         </div>
 
-        {/* Job list */}
         {displayedJobs.length === 0 ? (
           <Card className="border-dashed shadow-none">
-            <CardContent className="flex flex-col items-center px-5 py-12 text-center">
+            <CardContent className="flex flex-col items-center px-4 py-12 text-center">
               <div className="mb-4 rounded-2xl bg-muted p-4">
                 {activeCategory === "in_progress" ? (
                   <Briefcase className="h-8 w-8 text-muted-foreground" />
@@ -253,75 +192,86 @@ export function MyJobsList({ jobs }: { jobs: Job[] }) {
             </CardContent>
           </Card>
         ) : (
-          <div className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card">
+          <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
             {displayedJobs.map((job) => {
               const request = job.service_requests;
 
               return (
-                <div
+                <Card
                   key={job.id}
-                  className="p-5 transition-colors hover:bg-muted/30 sm:p-6"
+                  className="group overflow-hidden border-border bg-card shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-md"
                 >
-                  <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
-                    <div className="min-w-0 flex-1 space-y-4">
+                  <CardContent className="flex h-full flex-col px-4 sm:p-5">
+                    <div className="flex items-start justify-between gap-3">
                       <div className="flex flex-wrap items-center gap-2">
                         <span
-                          className={`inline-flex rounded-full px-3 py-1 text-xs font-medium ring-1 ring-inset ${getStatusClasses(job.status)}`}
+                          className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold ring-1 ring-inset ${getStatusClasses(job.status)}`}
                         >
                           {formatStatus(job.status)}
                         </span>
 
                         {request?.is_urgent && (
-                          <span className="inline-flex rounded-full bg-red-50 px-3 py-1 text-xs font-medium text-red-700 ring-1 ring-inset ring-red-600/20 dark:bg-red-950/40 dark:text-red-300">
+                          <span className="inline-flex items-center rounded-full bg-red-50 px-3 py-1 text-xs font-semibold text-red-700 ring-1 ring-inset ring-red-600/20 dark:bg-red-950/40 dark:text-red-300">
                             Urgent
                           </span>
                         )}
                       </div>
 
-                      <div>
-                        <h3 className="text-lg font-semibold text-foreground">
-                          {request?.title ?? "Service Job"}
-                        </h3>
-
-                        <p className="mt-2 line-clamp-3 text-sm leading-6 text-muted-foreground">
-                          {request?.description || "No description provided."}
-                        </p>
-                      </div>
-
-                      <div className="flex flex-wrap gap-x-5 gap-y-3 text-sm text-muted-foreground">
-                        {(request?.city ||
-                          request?.state ||
-                          request?.address) && (
-                          <div className="flex items-start gap-2">
-                            <MapPin className="mt-0.5 h-4 w-4 shrink-0" />
-                            <span>
-                              {[request.address, request.city, request.state]
-                                .filter(Boolean)
-                                .join(", ")}
-                            </span>
-                          </div>
-                        )}
-
-                        <div className="flex items-start gap-2">
-                          <CalendarDays className="mt-0.5 h-4 w-4 shrink-0" />
-                          <span>{formatDate(job.scheduled_at)}</span>
-                        </div>
+                      <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                        <Briefcase className="size-5" />
                       </div>
                     </div>
 
-                    <div className="flex flex-col items-start gap-3 border-t border-border pt-4 lg:min-w-52 lg:items-end lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
-                      <p className="text-xl font-bold text-foreground">
-                        {formatCurrency(job.agreed_amount, job.currency)}
-                      </p>
+                    <div className="mt-5 flex-1">
+                      <h3 className="text-base font-bold leading-snug text-foreground transition-colors group-hover:text-primary sm:text-lg">
+                        {request?.title ?? "Service Job"}
+                      </h3>
 
-                      <Button>
+                      <p className="mt-2 line-clamp-3 text-sm leading-6 text-muted-foreground">
+                        {request?.description || "No description provided."}
+                      </p>
+                    </div>
+
+                    <div className="mt-5 space-y-3 border-t border-border pt-4">
+                      {(request?.city ||
+                        request?.state ||
+                        request?.address) && (
+                        <div className="flex items-start gap-3 text-sm text-muted-foreground">
+                          <MapPin className="mt-0.5 size-4 shrink-0 text-muted-foreground/70" />
+                          <span className="min-w-0 leading-5">
+                            {[request.address, request.city, request.state]
+                              .filter(Boolean)
+                              .join(", ")}
+                          </span>
+                        </div>
+                      )}
+
+                      <div className="flex items-start gap-3 text-sm text-muted-foreground">
+                        <CalendarDays className="mt-0.5 size-4 shrink-0 text-muted-foreground/70" />
+                        <span className="leading-5">
+                          {formatDate(job.scheduled_at)}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-4">
+                      <div className="min-w-0">
+                        <p className="text-xs font-medium text-muted-foreground">
+                          Agreed amount
+                        </p>
+                        <p className="mt-1 text-lg font-bold tracking-tight text-foreground">
+                          {formatCurrency(job.agreed_amount, job.currency)}
+                        </p>
+                      </div>
+
+                      <Button className="shrink-0">
                         <Link href={`/dashboard/worker/jobs/my/${job.id}`}>
                           View Job
                         </Link>
                       </Button>
                     </div>
-                  </div>
-                </div>
+                  </CardContent>
+                </Card>
               );
             })}
           </div>

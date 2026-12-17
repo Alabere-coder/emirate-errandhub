@@ -202,11 +202,11 @@ export default async function WorkerDashboardPage() {
 
   return (
     <main className="min-h-screen bg-background">
-      <div className="mx-auto max-w-7xl space-y-6 py-6 sm:px-6 lg:px-8 lg:py-8">
+      <div className="mx-auto max-w-7xl space-y-6  sm:px-6 lg:px-8 lg:py-8">
         <DashboardHeading />
         {/* Welcome header */}
 
-        <section className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <section className="flex flex-col gap-3 my-8 sm:flex-row sm:items-end sm:justify-between">
           <div className="min-w-0">
             <h1 className="mt-1 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
               Find your next job

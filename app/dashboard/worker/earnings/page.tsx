@@ -228,25 +228,20 @@ export default async function WorkerEarningsPage({
   return (
     <div className="mx-auto max-w-7xl space-y-7">
       {/* Page header */}
-      <section className="relative isolate overflow-hidden rounded-3xl bg-emerald-950 to-teal-800 p-6 text-white shadow-sm sm:p-8">
+      <section className="relative isolate overflow-hidden rounded-3xl bg-emerald-950 to-teal-800 p-4 text-white shadow-sm sm:p-8">
         <div className="relative flex items-start gap-4">
           <div className="flex size-14 shrink-0 items-center justify-center rounded-2xl border border-white/15 bg-white/10 text-emerald-100 shadow-inner">
             <Wallet className="size-7" />
           </div>
 
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-200">
-              Worker finances
-            </p>
-
-            <h1 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
+            <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
               My Earnings
             </h1>
 
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-emerald-100/80">
+            <p className="mt-2 max-w-2xl text-xs leading-6 text-emerald-100/80">
               Review your earnings, platform commission, withdrawal requests,
-              and payouts released following customer confirmation and
-              administrator approval.
+              and payouts.
             </p>
           </div>
         </div>
@@ -268,81 +263,53 @@ export default async function WorkerEarningsPage({
       {/* Earnings overview */}
       <section className="grid grid-cols-2 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <Card className="rounded-2xl border-border bg-card shadow-sm">
-          <CardContent className="p-5">
+          <CardContent className="px-4">
             <div className="flex items-center justify-between gap-3">
-              <p className="text-sm text-muted-foreground">
+              <p className="text-xs text-muted-foreground">
                 Available earnings
               </p>
-              <div className="flex size-10 items-center justify-center rounded-xl bg-emerald-50 dark:bg-emerald-950/50">
-                <Wallet className="size-5 text-emerald-600 dark:text-emerald-400" />
-              </div>
             </div>
 
-            <p className="mt-3 text-2xl font-bold tracking-tight text-foreground">
+            <p className="mt-3 text-xl font-bold tracking-tight text-foreground">
               {formatMoney(availableEarnings, currency)}
             </p>
-
-            <p className="mt-2 text-xs text-muted-foreground">
-              Released earnings, after commission
-            </p>
           </CardContent>
         </Card>
 
         <Card className="rounded-2xl border-border bg-card shadow-sm">
-          <CardContent className="p-5">
+          <CardContent className="px-4">
             <div className="flex items-center justify-between gap-3">
-              <p className="text-sm text-muted-foreground">Pending earnings</p>
-              <div className="flex size-10 items-center justify-center rounded-xl bg-amber-50 dark:bg-amber-950/50">
-                <Clock3 className="size-5 text-amber-600 dark:text-amber-400" />
-              </div>
+              <p className="text-xs text-muted-foreground">Pending earnings</p>
             </div>
 
-            <p className="mt-3 text-2xl font-bold tracking-tight text-foreground">
+            <p className="mt-3 text-xl font-bold tracking-tight text-foreground">
               {formatMoney(pendingEarnings, currency)}
             </p>
-
-            <p className="mt-2 text-xs text-muted-foreground">
-              Not yet released
-            </p>
           </CardContent>
         </Card>
 
         <Card className="rounded-2xl border-border bg-card shadow-sm">
-          <CardContent className="p-5">
+          <CardContent className="px-4">
             <div className="flex items-center justify-between gap-3">
-              <p className="text-sm text-muted-foreground">Gross earnings</p>
-              <div className="flex size-10 items-center justify-center rounded-xl bg-primary/10">
-                <Banknote className="size-5 text-primary" />
-              </div>
+              <p className="text-xs text-muted-foreground">Gross earnings</p>
             </div>
 
-            <p className="mt-3 text-2xl font-bold tracking-tight text-foreground">
+            <p className="mt-3 text-xl font-bold tracking-tight text-foreground">
               {formatMoney(totalGross, currency)}
             </p>
-
-            <p className="mt-2 text-xs text-muted-foreground">
-              Before platform commission
-            </p>
           </CardContent>
         </Card>
 
         <Card className="rounded-2xl border-border bg-card shadow-sm">
-          <CardContent className="p-5">
+          <CardContent className="px-4">
             <div className="flex items-center justify-between gap-3">
-              <p className="text-sm text-muted-foreground">
+              <p className="text-xs text-muted-foreground">
                 Platform commission
               </p>
-              <div className="flex size-10 items-center justify-center rounded-xl bg-muted">
-                <BriefcaseBusiness className="size-5 text-muted-foreground" />
-              </div>
             </div>
 
-            <p className="mt-3 text-2xl font-bold tracking-tight text-foreground">
+            <p className="mt-3 text-xl font-bold tracking-tight text-foreground">
               {formatMoney(totalCommission, currency)}
-            </p>
-
-            <p className="mt-2 text-xs text-muted-foreground">
-              Deducted from recorded earnings
             </p>
           </CardContent>
         </Card>

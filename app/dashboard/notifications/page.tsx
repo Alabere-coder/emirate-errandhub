@@ -54,7 +54,7 @@ export default async function NotificationsPage() {
 
   return (
     <main className="mx-auto w-full max-w-6xl space-y-6 pb-28 sm:p-6 sm:pb-10 lg:p-8">
-      <div className="relative overflow-hidden rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-7">
+      <div className="relative overflow-hidden rounded-2xl border border-border bg-card p-3 shadow-sm sm:p-7">
         <div className="pointer-events-none absolute -right-12 -top-16 size-48 rounded-full bg-emerald-500/10 blur-3xl" />
 
         <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -68,13 +68,12 @@ export default async function NotificationsPage() {
                 Your activity centre
               </p>
 
-              <h1 className="mt-1 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+              {/* <h1 className="mt-1 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
                 Notifications
-              </h1>
+              </h1> */}
 
-              <p className="mt-1 max-w-xl text-sm leading-6 text-muted-foreground">
-                Keep track of important updates, messages, payments, and
-                activity on your account.
+              <p className="mt-1 max-w-xl text-xs leading-6 text-muted-foreground">
+                Keep track of important updates and activity on your account.
               </p>
             </div>
           </div>

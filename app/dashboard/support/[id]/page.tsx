@@ -110,21 +110,10 @@ export default async function SupportTicketPage({
     supportTicket.status === "resolved" || supportTicket.status === "closed";
 
   return (
-    <div className="mx-auto max-w-4xl space-y-6 px-4 pb-10 sm:px-6">
-      {/* Back navigation */}
-      <Link
-        href="/dashboard/support"
-        className="group inline-flex items-center mt-4 gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
-      >
-        <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-card transition-colors group-hover:border-primary/30 group-hover:bg-primary/5">
-          <ArrowLeft className="h-4 w-4" />
-        </span>
-        Back to Support Center
-      </Link>
-
+    <div className="mx-auto max-w-4xl space-y-6 pb-10 sm:px-6">
       {/* Ticket header */}
       <Card className="overflow-hidden border-border bg-card shadow-sm">
-        <div className="relative overflow-hidden bg-card px-5 py-7 text-white sm:px-7 sm:py-8">
+        <div className="relative overflow-hidden bg-card px-5 py-2 text-white sm:px-7 sm:py-8">
           <div className="relative">
             <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2 text-sm font-medium text-emerald-100">
@@ -170,7 +159,7 @@ export default async function SupportTicketPage({
 
       {/* Original request */}
       <Card className="border-border bg-card shadow-sm">
-        <CardHeader className="border-b border-border px-5 py-4 sm:px-6">
+        <CardHeader className="border-b border-border px-4 sm:px-6">
           <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
               <MessageSquareText className="h-5 w-5" />
@@ -187,7 +176,7 @@ export default async function SupportTicketPage({
           </div>
         </CardHeader>
 
-        <CardContent className="p-5 sm:p-6">
+        <CardContent className=" sm:p-6">
           <div className="rounded-xl border border-border bg-muted/30 p-4 sm:p-5">
             <div className="mb-3 flex items-center gap-2">
               <UserRound className="h-4 w-4 text-primary" />

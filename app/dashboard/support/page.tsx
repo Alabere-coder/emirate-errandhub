@@ -61,21 +61,21 @@ export default async function SupportPage() {
   const supportTickets = (tickets ?? []) as SupportTicket[];
 
   return (
-    <div className="mx-auto max-w-5xl space-y-8 px-4 py-6 sm:p-6">
+    <div className="mx-auto max-w-5xl space-y-8 sm:p-6">
       {/* Page heading */}
       <Card className="overflow-hidden border-border bg-card shadow-sm">
-        <CardContent className="flex flex-col gap-5 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+        <CardContent className="flex flex-col gap-5 px-4 sm:flex-row sm:items-center sm:justify-between sm:p-6">
           <div>
             <div className="mb-3 flex items-center gap-2 text-sm font-medium text-primary">
               <Headset className="h-4 w-4" />
               Help and assistance
             </div>
 
-            <h1 className="text-3xl font-bold tracking-tight text-foreground">
+            <h1 className="text-2xl font-bold tracking-tight text-foreground">
               Support Center
             </h1>
 
-            <p className="mt-2 max-w-xl text-sm leading-6 text-muted-foreground">
+            <p className="mt-2 max-w-xl text-xs leading-6 text-muted-foreground">
               Contact our support team, get help with your account or services,
               and keep track of your support requests.
             </p>

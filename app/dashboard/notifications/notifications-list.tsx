@@ -454,7 +454,7 @@ export function NotificationsList({
             type="button"
             onClick={markAllAsRead}
             disabled={unreadCount === 0 || isPending}
-            className="inline-flex items-center gap-2 rounded-xl border border-border px-3 py-2 text-sm font-medium text-foreground transition hover:bg-muted disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex items-center gap-2 rounded-xl border border-border px-2.5 py-1.5 text-xs font-medium text-foreground transition hover:bg-muted disabled:cursor-not-allowed disabled:opacity-50"
           >
             {isPending ? (
               <Loader2 className="size-4 animate-spin" />
@@ -469,7 +469,7 @@ export function NotificationsList({
               type="button"
               onClick={() => setShowClearConfirm(true)}
               disabled={isPending}
-              className="inline-flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-red-600 transition hover:bg-red-500/10 disabled:opacity-50 dark:text-red-400"
+              className="inline-flex items-center gap-2 rounded-xl px-2.5 py-1.5 text-xs font-medium text-red-600 transition hover:bg-red-500/10 disabled:opacity-50 dark:text-red-400"
             >
               <Trash2 className="size-4" />
               Clear all
@@ -482,7 +482,7 @@ export function NotificationsList({
       {feedback && (
         <div
           role={feedback.type === "error" ? "alert" : "status"}
-          className={`flex items-center gap-3 rounded-xl border px-4 py-3 text-sm ${
+          className={`flex items-center gap-3 rounded-xl border px-4 py-3 text-xs ${
             feedback.type === "success"
               ? "border-emerald-500/20 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300"
               : "border-red-500/20 bg-red-500/10 text-red-700 dark:text-red-300"
@@ -533,7 +533,7 @@ export function NotificationsList({
               type="button"
               onClick={() => setReadFilter(item.key)}
               aria-pressed={readFilter === item.key}
-              className={`inline-flex shrink-0 items-center gap-2 rounded-xl border px-4 py-2 text-sm font-medium transition ${
+              className={`inline-flex shrink-0 items-center gap-2 rounded-xl border px-2.5 py-1.5 text-xs font-medium transition ${
                 readFilter === item.key
                   ? "border-primary bg-primary text-primary-foreground"
                   : "border-border bg-card text-muted-foreground hover:bg-muted hover:text-foreground"
@@ -556,7 +556,7 @@ export function NotificationsList({
 
       {/* Categories */}
       <section className="space-y-3">
-        <h3 className="text-sm font-semibold text-foreground">
+        <h3 className="text-xs font-semibold text-foreground">
           Filter by category
         </h3>
 
@@ -565,7 +565,7 @@ export function NotificationsList({
             type="button"
             onClick={() => setCategory("all")}
             aria-pressed={category === "all"}
-            className={`shrink-0 rounded-xl border px-3 py-2 text-sm font-medium transition ${
+            className={`shrink-0 rounded-xl border px-2.5 py-1.5 text-xs font-medium transition ${
               category === "all"
                 ? "border-primary/40 bg-primary/10 text-primary"
                 : "border-border bg-card text-muted-foreground hover:bg-muted"
@@ -586,7 +586,7 @@ export function NotificationsList({
                 type="button"
                 onClick={() => setCategory(key)}
                 aria-pressed={selected}
-                className={`inline-flex shrink-0 items-center gap-2 rounded-xl border px-3 py-2 text-sm font-medium transition ${
+                className={`inline-flex shrink-0 items-center gap-2 rounded-xl border px-2.5 py-1.5 text-xs font-medium transition ${
                   selected
                     ? "border-primary/40 bg-primary/10 text-primary"
                     : "border-border bg-card text-muted-foreground hover:bg-muted"
@@ -624,7 +624,7 @@ export function NotificationsList({
                     : `No ${categoryDefinitions[category].label.toLowerCase()} notifications`}
             </h3>
 
-            <p className="mt-1 max-w-sm text-sm leading-6 text-muted-foreground">
+            <p className="mt-1 max-w-sm text-xs leading-6 text-muted-foreground">
               {readFilter === "unread"
                 ? "You don't have any unread notifications at the moment."
                 : "New updates about your account and activities will appear here."}
@@ -637,7 +637,7 @@ export function NotificationsList({
                   setCategory("all");
                   setReadFilter("all");
                 }}
-                className="mt-4 text-sm font-semibold text-primary hover:underline"
+                className="mt-4 text-xs font-semibold text-primary hover:underline"
               >
                 Clear filters
               </button>
@@ -677,14 +677,14 @@ export function NotificationsList({
                         <div
                           className={`flex size-10 shrink-0 items-center justify-center rounded-xl ${categoryInfo.background} ${categoryInfo.color}`}
                         >
-                          <Icon className="size-5" />
+                          <Icon className="size-4.5" />
                         </div>
 
                         <div className="min-w-0 flex-1">
                           <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
                             <div className="flex min-w-0 items-center gap-2">
                               <h4
-                                className={`min-w-0 text-sm font-semibold ${
+                                className={`min-w-0 text-xs font-semibold ${
                                   notification.is_read
                                     ? "text-foreground"
                                     : "text-foreground"
@@ -694,7 +694,7 @@ export function NotificationsList({
                               </h4>
 
                               {!notification.is_read && (
-                                <span className="size-2 shrink-0 rounded-full bg-emerald-500" />
+                                <span className="size-2 shrink-0 rounded-full bg-red-500" />
                               )}
                             </div>
 
@@ -706,7 +706,7 @@ export function NotificationsList({
                             </time>
                           </div>
 
-                          <p className="mt-1 text-sm leading-6 text-muted-foreground">
+                          <p className="mt-1 text-xs leading-6 text-muted-foreground">
                             {notification.message}
                           </p>
 
@@ -794,7 +794,7 @@ export function NotificationsList({
 
             <p
               id="clear-notifications-description"
-              className="mt-2 text-sm leading-6 text-muted-foreground"
+              className="mt-2 text-xs leading-6 text-muted-foreground"
             >
               This will permanently delete all {notifications.length}{" "}
               notifications in your notification centre. This action cannot be
@@ -806,7 +806,7 @@ export function NotificationsList({
                 type="button"
                 onClick={() => setShowClearConfirm(false)}
                 disabled={isPending}
-                className="rounded-xl border border-border px-4 py-2.5 text-sm font-semibold text-foreground transition hover:bg-muted disabled:opacity-50"
+                className="rounded-xl border border-border px-4 py-2.5 text-xs font-semibold text-foreground transition hover:bg-muted disabled:opacity-50"
               >
                 Cancel
               </button>
@@ -815,7 +815,7 @@ export function NotificationsList({
                 type="button"
                 onClick={() => void clearAllNotifications()}
                 disabled={isPending}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-red-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-red-600 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {isPending && <Loader2 className="size-4 animate-spin" />}
                 Clear all notifications
