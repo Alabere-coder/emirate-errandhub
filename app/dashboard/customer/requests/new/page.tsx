@@ -200,36 +200,21 @@ export default async function NewRequestPage({
   }
 
   return (
-    <div className="mx-auto w-full max-w-5xl space-y-8 py-6 sm:px-6 lg:px-8">
+    <div className="mx-auto w-full max-w-5xl space-y-8 sm:px-6 lg:px-8">
       {/* Header */}
-      <section className="relative overflow-hidden rounded-3xl bg-emerald-950 to-teal-800 px-6 py-8 text-white shadow-lg shadow-emerald-950/10 sm:px-8 sm:py-10">
-        <div className="pointer-events-none absolute -right-12 -top-20 h-60 w-60 rounded-full bg-emerald-400/10 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-24 left-1/3 h-48 w-48 rounded-full bg-teal-300/10 blur-3xl" />
-
+      <section className="relative overflow-hidden rounded-xl bg-emerald-950 to-teal-800 px-4 py-4 text-white shadow-lg shadow-emerald-950/10 sm:px-8 sm:py-10">
         <div className="relative">
-          <Link
-            href="/dashboard/customer/requests"
-            className="inline-flex items-center gap-2 text-sm font-medium text-emerald-100/80 transition-colors hover:text-white"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            Back to my requests
-          </Link>
-
-          <div className="mt-6 flex items-start gap-4">
+          <div className=" flex items-start gap-4">
             <div className="hidden h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-white/15 bg-white/10 text-emerald-200 sm:flex">
               <ClipboardList className="h-7 w-7" />
             </div>
 
             <div className="max-w-2xl">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-200">
-                EMIRATE ERRANDHUB
-              </p>
-
               <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
                 Request a service
               </h1>
 
-              <p className="mt-3 text-sm leading-6 text-emerald-100/80 sm:text-base">
+              <p className="mt-3 text-xs leading-6 text-emerald-100/80 sm:text-base">
                 Tell us what you need, where you need it, and when you need it.
                 Provide enough detail to help workers understand your request
                 and send suitable quotations.

@@ -147,9 +147,55 @@ export default async function CustomerDashboardPage() {
 
   return (
     <main className="min-h-screen bg-background">
-      <div className="mx-auto max-w-7xl space-y-7 px-0 py-4 sm:space-y-9 sm:px-6 sm:py-9 lg:px-8">
+      <div className="mx-auto max-w-7xl space-y-7 px-0 sm:space-y-9 sm:px-6 sm:py-9 lg:px-8">
         {/* Welcome banner */}
         <DashboardHeading />
+
+        <section className=" sm:px-0">
+          <div className="mb-6 flex items-end justify-between gap-3">
+            <div>
+              <h2 className="text-base font-semibold tracking-tight text-foreground">
+                Your overview
+              </h2>
+            </div>
+
+            <Link
+              href="/dashboard/customer/requests"
+              className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-emerald-700 transition hover:text-emerald-800 dark:text-emerald-400 dark:hover:text-emerald-300 sm:text-sm"
+            >
+              View requests
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-3 gap-3 sm:gap-4 lg:grid-cols-3">
+            <OverviewCard
+              label="Active requests"
+              value={activeRequests}
+              description="Your latest requests"
+              accent="bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300"
+            />
+
+            <OverviewCard
+              label="Quotes to review"
+              value={pendingQuotes}
+              description="Awaiting your response"
+              accent="bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300"
+            />
+
+            <OverviewCard
+              label="Completed jobs"
+              value={completedRequests}
+              description="All completed jobs"
+              accent="bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300"
+            />
+          </div>
+        </section>
+
+        {/* Customer marketing campaigns */}
+        <div className=" sm:px-0">
+          <CampaignBanners placement="customer_dashboard" />
+        </div>
 
         <section className="relative isolate overflow-hidden rounded-2xl bg-emerald-950 px-5 py-7 text-white shadow-sm sm:rounded-3xl sm:px-9 sm:py-10 dark:bg-emerald-950">
           <div className="pointer-events-none absolute -right-16 -top-24 h-64 w-64 rounded-full bg-emerald-500/10 blur-3xl" />
@@ -187,75 +233,24 @@ export default async function CustomerDashboardPage() {
           </div>
         </section>
 
-        {/* Customer marketing campaigns */}
-        <div className=" sm:px-0">
-          <CampaignBanners placement="customer_dashboard" />
-        </div>
-
         {/* Overview */}
-        <section className=" sm:px-0">
-          <div className="mb-4 flex items-end justify-between gap-3">
-            <div>
-              <h2 className="text-lg font-semibold tracking-tight text-foreground">
-                Your overview
-              </h2>
-              <p className="mt-1 text-sm text-muted-foreground">
-                A snapshot of your latest activity.
-              </p>
-            </div>
-
-            <Link
-              href="/dashboard/customer/requests"
-              className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-emerald-700 transition hover:text-emerald-800 dark:text-emerald-400 dark:hover:text-emerald-300 sm:text-sm"
-            >
-              View requests
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
-            <OverviewCard
-              icon={<ClipboardList className="h-5 w-5" />}
-              label="Active requests"
-              value={activeRequests}
-              description="Among your latest 5 requests"
-              accent="bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300"
-            />
-
-            <OverviewCard
-              icon={<Clock3 className="h-5 w-5" />}
-              label="Quotes to review"
-              value={pendingQuotes}
-              description="Awaiting your response"
-              accent="bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300"
-            />
-
-            <OverviewCard
-              icon={<CheckCircle2 className="h-5 w-5" />}
-              label="Completed jobs"
-              value={completedRequests}
-              description="All completed jobs"
-              accent="bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300"
-            />
-          </div>
-        </section>
 
         {/* Active jobs */}
         <section className=" sm:px-0">
-          <div className="mb-4 flex flex-col gap-2 sm:mb-5 sm:flex-row sm:items-end sm:justify-between">
+          <div className="mb-4 flex justify-between gap-2 sm:mb-5 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <h2 className="text-xl font-semibold tracking-tight text-foreground">
+              <h2 className="text-lg font-semibold tracking-tight text-foreground">
                 Active jobs
               </h2>
 
-              <p className="mt-1 text-sm text-muted-foreground">
+              <p className="mt-1 text-xs text-muted-foreground">
                 Keep up with the services currently underway.
               </p>
             </div>
 
             <Link
               href="/dashboard/customer/jobs"
-              className="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-foreground transition hover:text-emerald-700 dark:hover:text-emerald-400"
+              className="inline-flex w-fit items-center gap-1.5 text-xs font-semibold text-foreground transition hover:text-emerald-700 dark:hover:text-emerald-400"
             >
               View all jobs
               <ArrowRight className="h-4 w-4" />
@@ -312,7 +307,7 @@ export default async function CustomerDashboardPage() {
                           <StatusBadge status={job.status} />
                         </div>
 
-                        <p className="mt-2 text-lg font-bold tracking-tight text-foreground">
+                        <p className="mt-2 text-base font-bold tracking-tight text-foreground">
                           {job.currency}{" "}
                           {Number(job.agreed_amount).toLocaleString("en-NG")}
                         </p>
@@ -324,7 +319,7 @@ export default async function CustomerDashboardPage() {
                           </p>
                         )}
 
-                        <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-700 dark:text-emerald-400">
+                        <span className="mt-4 inline-flex items-center justify-self-end gap-1.5 text-sm font-semibold text-emerald-700 dark:text-emerald-400">
                           View job details
                           <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
                         </span>
@@ -344,7 +339,7 @@ export default async function CustomerDashboardPage() {
               Quick access
             </h2>
 
-            <p className="mt-1 text-sm text-muted-foreground">
+            <p className="mt-1 text-xs text-muted-foreground">
               Your frequently used shortcuts.
             </p>
           </div>
@@ -386,20 +381,20 @@ export default async function CustomerDashboardPage() {
 
         {/* Recent requests */}
         <section className=" sm:px-0">
-          <div className="mb-4 flex flex-col gap-2 sm:mb-5 sm:flex-row sm:items-end sm:justify-between">
+          <div className="mb-4 flex justify-between items-center gap-2 sm:mb-5 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <h2 className="text-xl font-semibold tracking-tight text-foreground">
+              <h2 className="text-lg font-semibold tracking-tight text-foreground">
                 Recent requests
               </h2>
 
-              <p className="mt-1 text-sm text-muted-foreground">
+              <p className="mt-1 text-xs text-muted-foreground">
                 Follow your latest service requests and quotations.
               </p>
             </div>
 
             <Link
               href="/dashboard/customer/requests"
-              className="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-foreground transition hover:text-emerald-700 dark:hover:text-emerald-400"
+              className="inline-flex w-fit items-center gap-1.5 text-xs font-semibold text-foreground transition hover:text-emerald-700 dark:hover:text-emerald-400"
             >
               View all requests
               <ArrowRight className="h-4 w-4" />
@@ -542,33 +537,25 @@ function DashboardCard({
 }
 
 function OverviewCard({
-  icon,
   label,
   value,
   description,
   accent,
 }: {
-  icon: ReactNode;
   label: string;
   value: number;
   description: string;
   accent: string;
 }) {
   return (
-    <div className="rounded-2xl border border-border/80 bg-card p-4 shadow-sm sm:p-6">
+    <div className="flex flex-col items-center rounded-2xl border border-border/80 bg-card p-4 shadow-sm sm:p-6">
       <div className="flex items-center justify-between gap-2">
         <p className="text-xs font-medium leading-5 text-muted-foreground sm:text-sm">
           {label}
         </p>
-
-        <div
-          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${accent}`}
-        >
-          {icon}
-        </div>
       </div>
 
-      <p className="mt-3 text-2xl font-bold tracking-tight text-foreground tabular-nums sm:mt-4 sm:text-3xl">
+      <p className="mt-3 text-xl font-bold tracking-tight text-foreground tabular-nums sm:mt-4 sm:text-3xl">
         {value}
       </p>
 

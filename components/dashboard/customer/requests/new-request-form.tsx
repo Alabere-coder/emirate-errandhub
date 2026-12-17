@@ -361,7 +361,7 @@ export default function NewRequestForm({
       {state.error && (
         <div
           role="alert"
-          className="flex items-start gap-3 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-800 dark:border-red-900/70 dark:bg-red-950/40 dark:text-red-200"
+          className="flex items-start rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-800 dark:border-red-900/70 dark:bg-red-950/40 dark:text-red-200"
         >
           <AlertCircle className="mt-0.5 size-5 shrink-0" />
           <div>
@@ -399,8 +399,8 @@ export default function NewRequestForm({
       )}
 
       {/* Step 1: Service selection */}
-      <Card className="overflow-hidden rounded-2xl border-border bg-card shadow-sm">
-        <CardContent className="space-y-6 p-5 sm:p-7">
+      <div className="overflow-hidden rounded-2xl border-border bg-card shadow-sm">
+        <CardContent className="space-y-6 sm:p-7">
           <SectionHeading
             number="01"
             icon={CheckCircle2}
@@ -474,11 +474,13 @@ export default function NewRequestForm({
             </div>
           </div>
         </CardContent>
-      </Card>
+      </div>
+
+      <div className="border border-border" />
 
       {/* Step 2: Request details */}
-      <Card className="overflow-hidden rounded-2xl border-border bg-card shadow-sm">
-        <CardContent className="space-y-6 p-5 sm:p-7">
+      <div className="overflow-hidden rounded-2xl border-border bg-card shadow-sm">
+        <CardContent className="space-y-6 sm:p-7">
           <SectionHeading
             number="02"
             icon={FileText}
@@ -532,11 +534,11 @@ export default function NewRequestForm({
             </div>
           </div>
         </CardContent>
-      </Card>
+      </div>
 
       {/* Step 3: Photos and videos */}
-      <Card className="overflow-hidden rounded-2xl border-border bg-card shadow-sm">
-        <CardContent className="space-y-6 p-5 sm:p-7">
+      <div className="overflow-hidden rounded-2xl border-border bg-card shadow-sm">
+        <CardContent className="space-y-6  sm:p-7">
           <SectionHeading
             number="03"
             icon={ImagePlus}
@@ -740,11 +742,11 @@ export default function NewRequestForm({
             )}
           </div>
         </CardContent>
-      </Card>
+      </div>
 
       {/* Step 4: Budget and schedule */}
-      <Card className="overflow-hidden rounded-2xl border-border bg-card shadow-sm">
-        <CardContent className="space-y-6 p-5 sm:p-7">
+      <div className="overflow-hidden rounded-2xl border-border bg-card shadow-sm">
+        <CardContent className="space-y-6 sm:p-7">
           <SectionHeading
             number="04"
             icon={Wallet}
@@ -852,11 +854,11 @@ export default function NewRequestForm({
             </label>
           </div>
         </CardContent>
-      </Card>
+      </div>
 
       {/* Step 5: Location */}
-      <Card className="overflow-hidden rounded-2xl border-border bg-card shadow-sm">
-        <CardContent className="space-y-6 p-5 sm:p-7">
+      <div className="overflow-hidden rounded-2xl border-border bg-card shadow-sm">
+        <CardContent className="space-y-6 sm:p-7">
           <SectionHeading
             number="05"
             icon={MapPin}
@@ -967,7 +969,7 @@ export default function NewRequestForm({
             <input type="hidden" name="longitude" value={locationLongitude} />
           </div>
         </CardContent>
-      </Card>
+      </div>
 
       {/* Submission */}
       <div className="rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6">
