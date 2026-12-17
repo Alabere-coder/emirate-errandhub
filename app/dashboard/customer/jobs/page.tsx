@@ -140,12 +140,23 @@ export default async function CustomerJobsPage() {
               </div>
 
               <div className="min-w-0 pt-0.5">
-                <CardTitle className="text-base font-semibold leading-6 tracking-tight sm:text-lg">
-                  {job.service_requests?.title ?? "Service Job"}
-                </CardTitle>
+                <div className="flex w-full items-center justify-between pb-2">
+                  <CardTitle className="text-base font-semibold leading-6 tracking-tight sm:text-lg">
+                    {job.service_requests?.title ?? "Service Job"}
+                  </CardTitle>
+
+                  <div className="flex shrink-0 items-center sm:hidden">
+                    <Badge
+                      variant={getStatusVariant(job.status)}
+                      className="rounded-full px-3 py-1 text-xs font-medium"
+                    >
+                      {STATUS_LABELS[job.status] ?? job.status}
+                    </Badge>
+                  </div>
+                </div>
 
                 {job.service_requests?.description && (
-                  <p className="mt-1.5 line-clamp-2 text-sm leading-6 text-muted-foreground">
+                  <p className="mt-1.5 line-clamp-1 text-sm leading-6 text-muted-foreground">
                     {job.service_requests.description}
                   </p>
                 )}
@@ -159,7 +170,7 @@ export default async function CustomerJobsPage() {
               </div>
             </div>
 
-            <div className="flex shrink-0 items-center">
+            <div className="max-sm:hidden flex shrink-0 items-center">
               <Badge
                 variant={getStatusVariant(job.status)}
                 className="rounded-full px-3 py-1 text-xs font-medium"
@@ -171,26 +182,18 @@ export default async function CustomerJobsPage() {
         </CardHeader>
 
         <CardContent className="space-y-5">
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-3 grid-cols-3 lg:grid-cols-3">
             <div className="rounded-xl border border-border/60 bg-muted/30 p-4">
-              <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                <BriefcaseBusiness className="h-4 w-4" />
-              </div>
-
               <p className="text-xs font-medium text-muted-foreground">
                 Agreed amount
               </p>
 
-              <p className="mt-1 wrap-break-word text-lg font-bold tracking-tight">
+              <p className="mt-1 wrap-break-word text-base font-bold tracking-tight">
                 {formatCurrency(job.agreed_amount, job.currency)}
               </p>
             </div>
 
             <div className="rounded-xl border border-border/60 bg-muted/30 p-4">
-              <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-lg bg-blue-500/10 text-blue-600 dark:text-blue-400">
-                <CalendarDays className="h-4 w-4" />
-              </div>
-
               <p className="text-xs font-medium text-muted-foreground">
                 {job.status === "completed" ? "Completed on" : "Scheduled for"}
               </p>
@@ -203,10 +206,6 @@ export default async function CustomerJobsPage() {
             </div>
 
             <div className="rounded-xl border border-border/60 bg-muted/30 p-4 sm:col-span-2 lg:col-span-1">
-              <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-lg bg-violet-500/10 text-violet-600 dark:text-violet-400">
-                <UserRound className="h-4 w-4" />
-              </div>
-
               <p className="text-xs font-medium text-muted-foreground">
                 Service provider
               </p>
@@ -215,32 +214,12 @@ export default async function CustomerJobsPage() {
             </div>
           </div>
 
-          {/* <div className="flex flex-col gap-3 border-t border-border/60 pt-4 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-xs text-muted-foreground">
-              Keep track of your service request and job details.
-            </p>
-
-            <Button className="w-full rounded-xl px-5 shadow-sm transition-all hover:shadow-md sm:w-auto">
-              <Link href={`/dashboard/customer/requests/${job.request_id}`}>
-                View Job Details
-              </Link>
-            </Button>
-          </div> */}
-
           <div className="flex flex-col gap-3 border-t border-border/60 pt-4 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-xs text-muted-foreground">
-              {job.status === "completed"
-                ? reviewsByJobId.has(job.id)
-                  ? "Thank you for sharing your experience."
-                  : "How was your experience with this service provider?"
-                : "Keep track of your service request and job details."}
-            </p>
-
-            {/* <div className="flex flex-col gap-2 sm:flex-row">
+            <div className="flex flex-row gap-2 sm:flex-row">
               {job.status === "completed" && (
                 <Button
                   variant="outline"
-                  className="w-full rounded-xl sm:w-auto"
+                  className="w-fit rounded-lg sm:w-auto"
                 >
                   <Link href={`/dashboard/customer/jobs/${job.id}/review`}>
                     {reviewsByJobId.has(job.id)
@@ -250,33 +229,13 @@ export default async function CustomerJobsPage() {
                 </Button>
               )}
 
-              <Button className="w-full rounded-xl px-5 shadow-sm transition-all hover:shadow-md sm:w-auto">
-                <Link href={`/dashboard/customer/requests/${job.request_id}`}>
-                  View Job Details
-                </Link>
-              </Button>
-            </div> */}
-            <div className="flex flex-col gap-2 sm:flex-row">
-              {job.status === "completed" && (
-                <Button
-                  variant="outline"
-                  className="w-full rounded-xl sm:w-auto"
-                >
-                  <Link href={`/dashboard/customer/jobs/${job.id}/review`}>
-                    {reviewsByJobId.has(job.id)
-                      ? "View Your Review"
-                      : "Rate Worker"}
-                  </Link>
-                </Button>
-              )}
-
-              <Button variant="outline" className="w-full rounded-xl sm:w-auto">
+              <Button variant="outline" className="w-fit rounded-lg sm:w-auto">
                 <Link href={`/dashboard/disputes/new?jobId=${job.id}`}>
                   Open a dispute
                 </Link>
               </Button>
 
-              <Button className="w-full rounded-xl px-5 shadow-sm transition-all hover:shadow-md sm:w-auto">
+              <Button className="w-fit rounded-lg transition-all hover:shadow-md sm:w-auto">
                 <Link href={`/dashboard/customer/requests/${job.request_id}`}>
                   View Job Details
                 </Link>
@@ -313,59 +272,56 @@ export default async function CustomerJobsPage() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-7xl space-y-8 pb-10 sm:space-y-10">
-      <section className="relative overflow-hidden rounded-3xl border border-border/60 bg-linear-to-br from-primary/10 via-card to-card p-6 shadow-sm sm:p-8 lg:p-10">
+    <div className="mx-auto w-full max-w-7xl space-y-8 sm:space-y-10">
+      <section className="relative overflow-hidden rounded-2xl border border-border/60 bg-linear-to-br from-primary/10 via-card to-card p-4 shadow-sm sm:p-8 lg:p-10">
         <div className="pointer-events-none absolute -right-12 -top-16 h-48 w-48 rounded-full bg-primary/10 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-20 right-1/4 h-40 w-40 rounded-full bg-primary/5 blur-3xl" />
 
         <div className="relative flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="max-w-2xl">
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-primary/15 bg-background/80 px-3 py-1.5 text-xs font-medium text-primary shadow-sm">
-              <BriefcaseBusiness className="h-3.5 w-3.5" />
-              Your service dashboard
-            </div>
-
-            <h1 className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
+            <h1 className="text-2xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
               My Jobs
             </h1>
 
-            <p className="mt-3 max-w-xl text-sm leading-6 text-muted-foreground sm:text-base sm:leading-7">
-              Manage your ongoing services, keep track of scheduled work, and
-              revisit completed jobs — all in one place.
+            <p className="mt-3 max-w-xl text-xs leading-6 text-muted-foreground sm:text-base sm:leading-7">
+              Manage your ongoing services and keep track of scheduled work —
+              all in one place.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div className="grid grid-cols-3 gap-2 sm:min-w-67.5 sm:gap-3">
+          <div className="rounded-2xl border border-border/60 bg-card p-3 text-center shadow-sm backdrop-blur sm:p-4">
+            <p className="text-2xl font-bold tracking-tight">
+              {activeJobs.length}
+            </p>
+            <p className="mt-1 text-[11px] font-medium text-muted-foreground sm:text-xs">
+              Active
             </p>
           </div>
 
-          <div className="grid grid-cols-3 gap-2 sm:min-w-67.5 sm:gap-3">
-            <div className="rounded-2xl border border-border/60 bg-background/80 p-3 text-center shadow-sm backdrop-blur sm:p-4">
-              <p className="text-2xl font-bold tracking-tight">
-                {activeJobs.length}
-              </p>
-              <p className="mt-1 text-[11px] font-medium text-muted-foreground sm:text-xs">
-                Active
-              </p>
-            </div>
+          <div className="rounded-2xl border border-border/60 bg-card p-3 text-center shadow-sm backdrop-blur sm:p-4">
+            <p className="text-2xl font-bold tracking-tight">
+              {completedJobs.length}
+            </p>
+            <p className="mt-1 text-[11px] font-medium text-muted-foreground sm:text-xs">
+              Completed
+            </p>
+          </div>
 
-            <div className="rounded-2xl border border-border/60 bg-background/80 p-3 text-center shadow-sm backdrop-blur sm:p-4">
-              <p className="text-2xl font-bold tracking-tight">
-                {completedJobs.length}
-              </p>
-              <p className="mt-1 text-[11px] font-medium text-muted-foreground sm:text-xs">
-                Completed
-              </p>
-            </div>
-
-            <div className="rounded-2xl border border-border/60 bg-background/80 p-3 text-center shadow-sm backdrop-blur sm:p-4">
-              <p className="text-2xl font-bold tracking-tight">{jobs.length}</p>
-              <p className="mt-1 text-[11px] font-medium text-muted-foreground sm:text-xs">
-                Total jobs
-              </p>
-            </div>
+          <div className="rounded-2xl border border-border/60 bg-card p-3 text-center shadow-sm backdrop-blur sm:p-4">
+            <p className="text-2xl font-bold tracking-tight">{jobs.length}</p>
+            <p className="mt-1 text-[11px] font-medium text-muted-foreground sm:text-xs">
+              Total jobs
+            </p>
           </div>
         </div>
       </section>
 
       <section className="space-y-4 sm:space-y-5">
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between ">
           <div>
             <div className="flex items-center gap-2">
               <span className="h-6 w-1 rounded-full bg-primary" />
@@ -379,9 +335,9 @@ export default async function CustomerJobsPage() {
             </p>
           </div>
 
-          <Badge variant="secondary" className="w-fit rounded-full px-3 py-1">
+          {/* <Badge variant="secondary" className="w-fit rounded-full px-3 py-1">
             {activeJobs.length} {activeJobs.length === 1 ? "job" : "jobs"}
-          </Badge>
+          </Badge> */}
         </div>
 
         {activeJobs.length === 0 ? (

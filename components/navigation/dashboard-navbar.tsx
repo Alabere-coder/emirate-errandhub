@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 
 import {
   ArrowLeft,
@@ -57,7 +58,27 @@ export function DashboardNavbar({
 }: DashboardNavbarProps) {
   const router = useRouter();
 
-  const showWorkerMobileActions = role === "worker" && !showMobileBottomTabs;
+  const [hasMounted, setHasMounted] = useState(false);
+
+  useEffect(() => {
+    setHasMounted(true);
+  }, []);
+
+  // const showWorkerMobileActions = role === "worker" && !showMobileBottomTabs;
+  const showMobileActions =
+    hasMounted &&
+    (role === "worker" || role === "customer") &&
+    !showMobileBottomTabs;
+
+  const accountHref =
+    role === "worker"
+      ? "/dashboard/worker/account"
+      : "/dashboard/customer/account";
+
+  const showHomepageShortcut =
+    hasMounted &&
+    (role === "worker" || role === "customer") &&
+    showMobileBottomTabs;
 
   const fullName = `${firstName} ${lastName}`.trim();
 
@@ -67,19 +88,20 @@ export function DashboardNavbar({
     <header className="sticky top-0 z-30 flex h-18 items-center justify-between border-b border-border bg-background/90 px-4 backdrop-blur-xl sm:px-6 lg:px-8">
       <div className="flex min-w-0 items-center gap-3">
         {/* Mobile navigation controls */}
-        {showWorkerMobileActions ? (
+        {/* Mobile navigation controls */}
+        {showMobileActions ? (
           <div className="flex shrink-0 items-center gap-2 lg:hidden">
             <button
               type="button"
               onClick={() => router.back()}
-              className="flex size-10 items-center justify-center text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+              className="flex size-10 items-center justify-center rounded-xl text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
               aria-label="Go back"
             >
               <ArrowLeft className="size-6" />
             </button>
 
             <Link
-              href="/dashboard/worker/account"
+              href={accountHref}
               className="flex size-8 items-center justify-center overflow-hidden rounded-full border border-border bg-card text-sm font-semibold text-foreground transition-all hover:border-primary/50 hover:ring-2 hover:ring-primary/10"
               aria-label="Go to account"
             >
@@ -113,7 +135,7 @@ export function DashboardNavbar({
         )}
 
         <div className="flex min-w-0 items-center gap-2">
-          {showMobileBottomTabs && (
+          {showHomepageShortcut && (
             <Link
               href="/"
               aria-label="Go to public homepage"
@@ -123,6 +145,7 @@ export function DashboardNavbar({
               <Home className="size-4" />
             </Link>
           )}
+
           <div className="min-w-0">
             <p className="hidden text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground sm:block">
               {getRoleLabel(role)} workspace
@@ -147,9 +170,28 @@ export function DashboardNavbar({
         </Link>
 
         {/* Workers access notifications through mobile bottom navigation */}
-        <div className={role === "worker" ? "hidden lg:flex" : "flex"}>
+        {/* Notifications */}
+        <div
+          className={
+            (role === "worker" || role === "customer") && hasMounted
+              ? "hidden lg:flex"
+              : "flex"
+          }
+        >
           <NotificationBell />
         </div>
+
+        {/* <div
+          className={
+            (role === "worker" || role === "customer") &&
+            hasMounted &&
+            showMobileBottomTabs
+              ? "hidden lg:flex"
+              : "flex"
+          }
+        >
+          <NotificationBell />
+        </div> */}
 
         <div className="hidden h-8 w-px bg-border sm:block" />
 
