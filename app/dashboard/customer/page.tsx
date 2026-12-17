@@ -149,19 +149,14 @@ export default async function CustomerDashboardPage() {
     <main className="min-h-screen bg-background">
       <div className="mx-auto max-w-7xl space-y-7 px-0 py-4 sm:space-y-9 sm:px-6 sm:py-9 lg:px-8">
         {/* Welcome banner */}
+        <DashboardHeading />
+
         <section className="relative isolate overflow-hidden rounded-2xl bg-emerald-950 px-5 py-7 text-white shadow-sm sm:rounded-3xl sm:px-9 sm:py-10 dark:bg-emerald-950">
           <div className="pointer-events-none absolute -right-16 -top-24 h-64 w-64 rounded-full bg-emerald-500/10 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-28 right-1/3 h-56 w-56 rounded-full bg-teal-400/10 blur-3xl" />
 
           <div className="relative flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
             <div className="max-w-2xl">
-              <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-emerald-100">
-                <span className="h-1.5 w-1.5 rounded-full bg-teal-400" />
-                Your personal dashboard
-              </div>
-
-              <DashboardHeading />
-
               <p className="mt-2 max-w-xl text-sm leading-6 text-emerald-100/75 sm:mt-3 sm:text-base">
                 What do you need help with today? Find trusted professionals,
                 manage your requests, and keep your jobs on track.
