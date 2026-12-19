@@ -310,25 +310,31 @@ export default async function NewRequestPage({
         </div>
       )}
 
+      {/* Helpful note */}
+      {/* <div className="flex items-start gap-3 rounded-2xl border border-border bg-muted/50 p-4">
+        <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700 dark:text-emerald-300" />
+
+        <p className="text-sm leading-6 text-muted-foreground">
+          <span className="font-semibold text-foreground">Helpful tip:</span>{" "}
+          Include clear job details, your location, and any important scheduling
+          preferences. This helps workers assess your request and provide more
+          relevant quotations.
+        </p>
+      </div> */}
+
       {/* Form section */}
-      <section className="overflow-hidden rounded-3xl border border-border bg-card shadow-sm">
-        <div className="border-b border-border bg-muted/50 px-5 py-5 sm:px-8">
+      <section className="overflow-hidden shadow-sm">
+        <div className=" border-border px-5 py-5 sm:px-8">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">
-              <Wrench className="h-5 w-5" />
-            </div>
-
             <div>
-              <h2 className="font-bold text-foreground">Request details</h2>
-
-              <p className="mt-1 text-sm text-muted-foreground">
-                Complete the form below to describe the work you need.
-              </p>
+              <h2 className="font-bold text-foreground text-lg">
+                Request details
+              </h2>
             </div>
           </div>
         </div>
 
-        <div className="p-5 sm:p-8">
+        <div className="sm:p-8">
           <NewRequestForm
             categories={availableCategories}
             services={services ?? []}
@@ -340,18 +346,6 @@ export default async function NewRequestPage({
           />
         </div>
       </section>
-
-      {/* Helpful note */}
-      <div className="flex items-start gap-3 rounded-2xl border border-border bg-muted/50 p-4">
-        <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700 dark:text-emerald-300" />
-
-        <p className="text-sm leading-6 text-muted-foreground">
-          <span className="font-semibold text-foreground">Helpful tip:</span>{" "}
-          Include clear job details, your location, and any important scheduling
-          preferences. This helps workers assess your request and provide more
-          relevant quotations.
-        </p>
-      </div>
     </div>
   );
 }

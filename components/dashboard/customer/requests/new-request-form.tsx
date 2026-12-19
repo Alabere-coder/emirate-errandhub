@@ -135,10 +135,10 @@ function SectionHeading({
         <p className="mb-1 text-xs font-semibold uppercase tracking-[0.16em] text-emerald-700 dark:text-emerald-400">
           Step {number}
         </p>
-        <h2 className="text-lg font-bold tracking-tight text-foreground sm:text-xl">
+        <h2 className="text-base font-bold tracking-tight text-foreground sm:text-xl">
           {title}
         </h2>
-        <p className="mt-1 text-sm leading-6 text-muted-foreground">
+        <p className="mt-1 text-xs leading-6 text-muted-foreground">
           {description}
         </p>
       </div>
@@ -339,7 +339,7 @@ export default function NewRequestForm({
   }
 
   const inputClassName =
-    "h-12 rounded-xl border-border bg-background px-4 text-foreground placeholder:text-muted-foreground focus-visible:ring-emerald-500";
+    "h-12 w-full rounded-xl border-border bg-background px-4 text-foreground placeholder:text-muted-foreground placeholder:text-xs sm:placeholder:text-sm focus-visible:ring-emerald-500";
 
   const selectClassName =
     "h-12 w-full rounded-xl border border-border bg-background px-4 text-sm text-foreground outline-none transition focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 disabled:cursor-not-allowed disabled:bg-muted disabled:text-muted-foreground";
@@ -399,7 +399,7 @@ export default function NewRequestForm({
       )}
 
       {/* Step 1: Service selection */}
-      <div className="overflow-hidden rounded-2xl border-border bg-card shadow-sm">
+      <Card className="overflow-hidden rounded-2xl border-border bg-card shadow-sm">
         <CardContent className="space-y-6 sm:p-7">
           <SectionHeading
             number="01"
@@ -474,12 +474,12 @@ export default function NewRequestForm({
             </div>
           </div>
         </CardContent>
-      </div>
+      </Card>
 
       <div className="border border-border" />
 
       {/* Step 2: Request details */}
-      <div className="overflow-hidden rounded-2xl border-border bg-card shadow-sm">
+      <Card className="overflow-hidden rounded-2xl border-border bg-card shadow-sm">
         <CardContent className="space-y-6 sm:p-7">
           <SectionHeading
             number="02"
@@ -524,7 +524,7 @@ export default function NewRequestForm({
                 required
                 minLength={10}
                 rows={6}
-                className="min-h-36 resize-y rounded-xl border-border bg-background px-4 py-3 leading-6 text-foreground placeholder:text-muted-foreground focus-visible:ring-emerald-500"
+                className="min-h-24 resize-y rounded-xl border-border bg-background px-4 py-3 leading-6 text-foreground placeholder:text-xs placeholder:text-muted-foreground focus-visible:ring-emerald-500"
               />
 
               <FieldHint>
@@ -534,10 +534,10 @@ export default function NewRequestForm({
             </div>
           </div>
         </CardContent>
-      </div>
+      </Card>
 
       {/* Step 3: Photos and videos */}
-      <div className="overflow-hidden rounded-2xl border-border bg-card shadow-sm">
+      <Card className="overflow-hidden rounded-2xl border-border bg-card shadow-sm">
         <CardContent className="space-y-6  sm:p-7">
           <SectionHeading
             number="03"
@@ -742,10 +742,10 @@ export default function NewRequestForm({
             )}
           </div>
         </CardContent>
-      </div>
+      </Card>
 
       {/* Step 4: Budget and schedule */}
-      <div className="overflow-hidden rounded-2xl border-border bg-card shadow-sm">
+      <Card className="overflow-hidden rounded-2xl border-border bg-card shadow-sm">
         <CardContent className="space-y-6 sm:p-7">
           <SectionHeading
             number="04"
@@ -854,10 +854,10 @@ export default function NewRequestForm({
             </label>
           </div>
         </CardContent>
-      </div>
+      </Card>
 
       {/* Step 5: Location */}
-      <div className="overflow-hidden rounded-2xl border-border bg-card shadow-sm">
+      <Card className="overflow-hidden rounded-2xl border-border bg-card shadow-sm">
         <CardContent className="space-y-6 sm:p-7">
           <SectionHeading
             number="05"
@@ -969,7 +969,7 @@ export default function NewRequestForm({
             <input type="hidden" name="longitude" value={locationLongitude} />
           </div>
         </CardContent>
-      </div>
+      </Card>
 
       {/* Submission */}
       <div className="rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6">

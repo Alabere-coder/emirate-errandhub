@@ -172,21 +172,21 @@ export default async function CustomerDashboardPage() {
             <OverviewCard
               label="Active requests"
               value={activeRequests}
-              description="Your latest requests"
+              description="Latest requests"
               accent="bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300"
             />
 
             <OverviewCard
               label="Quotes to review"
               value={pendingQuotes}
-              description="Awaiting your response"
+              description="Awaiting res."
               accent="bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300"
             />
 
             <OverviewCard
               label="Completed jobs"
               value={completedRequests}
-              description="All completed jobs"
+              description="Completed jobs"
               accent="bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300"
             />
           </div>
@@ -550,7 +550,7 @@ function OverviewCard({
   return (
     <div className="flex flex-col items-center rounded-2xl border border-border/80 bg-card p-4 shadow-sm sm:p-6">
       <div className="flex items-center justify-between gap-2">
-        <p className="text-xs font-medium leading-5 text-muted-foreground sm:text-sm">
+        <p className="text-xs font-medium leading-5 text-center text-muted-foreground sm:text-sm">
           {label}
         </p>
       </div>
@@ -559,7 +559,7 @@ function OverviewCard({
         {value}
       </p>
 
-      <p className="mt-1 text-[11px] leading-4 text-muted-foreground sm:text-xs sm:leading-5">
+      <p className="mt-1 text-[11px] leading-4 text-center text-muted-foreground sm:text-xs sm:leading-5">
         {description}
       </p>
     </div>
