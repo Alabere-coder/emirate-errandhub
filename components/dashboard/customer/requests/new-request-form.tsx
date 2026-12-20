@@ -118,12 +118,10 @@ function SectionHeading({
   number,
   icon: Icon,
   title,
-  description,
 }: {
   number: string;
   icon: typeof FileText;
   title: string;
-  description: string;
 }) {
   return (
     <div className="flex items-start gap-4">
@@ -138,9 +136,6 @@ function SectionHeading({
         <h2 className="text-base font-bold tracking-tight text-foreground sm:text-xl">
           {title}
         </h2>
-        <p className="mt-1 text-xs leading-6 text-muted-foreground">
-          {description}
-        </p>
       </div>
     </div>
   );
@@ -405,7 +400,6 @@ export default function NewRequestForm({
             number="01"
             icon={CheckCircle2}
             title="Choose your service"
-            description="Tell us what kind of help you need."
           />
 
           <div className="grid gap-5 border-t border-border pt-6">
@@ -476,8 +470,6 @@ export default function NewRequestForm({
         </CardContent>
       </Card>
 
-      <div className="border border-border" />
-
       {/* Step 2: Request details */}
       <Card className="overflow-hidden rounded-2xl border-border bg-card shadow-sm">
         <CardContent className="space-y-6 sm:p-7">
@@ -485,7 +477,6 @@ export default function NewRequestForm({
             number="02"
             icon={FileText}
             title="Describe the task"
-            description="A clear description helps workers understand what you need."
           />
 
           <div className="space-y-5 border-t border-border pt-6">
@@ -543,7 +534,6 @@ export default function NewRequestForm({
             number="03"
             icon={ImagePlus}
             title="Add photos or videos"
-            description="Visual details can help workers understand the job before quoting."
           />
 
           {existingMedia.length > 0 && (
@@ -751,7 +741,6 @@ export default function NewRequestForm({
             number="04"
             icon={Wallet}
             title="Budget and schedule"
-            description="Share your estimated budget and when you would prefer the work to happen."
           />
 
           <div className="space-y-5 border-t border-border pt-6">
@@ -859,12 +848,7 @@ export default function NewRequestForm({
       {/* Step 5: Location */}
       <Card className="overflow-hidden rounded-2xl border-border bg-card shadow-sm">
         <CardContent className="space-y-6 sm:p-7">
-          <SectionHeading
-            number="05"
-            icon={MapPin}
-            title="Service location"
-            description="Tell the worker where the task will take place."
-          />
+          <SectionHeading number="05" icon={MapPin} title="Service location" />
 
           <div className="space-y-5 border-t border-border pt-6">
             {savedAddresses.length > 0 && (

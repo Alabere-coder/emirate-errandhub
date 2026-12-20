@@ -210,7 +210,7 @@ export default async function NewRequestPage({
             </div>
 
             <div className="max-w-2xl">
-              <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
+              <h1 className="mt-2 text-2xl tracking-tight sm:text-4xl">
                 Request a service
               </h1>
 

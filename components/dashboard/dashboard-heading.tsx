@@ -49,11 +49,11 @@ export function DashboardHeading() {
             </div>
 
             <div className="min-w-0">
-              <h1 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+              <h1 className="text-xl font-bold tracking-tight text-white sm:text-3xl">
                 Dashboard Overview
               </h1>
 
-              <p className="mt-1 text-sm leading-6 text-emerald-100/90">
+              <p className="mt-1 text-xs leading-6 text-emerald-100/90">
                 Welcome to your dashboard. Here's what's happening today.
               </p>
             </div>
@@ -61,9 +61,9 @@ export function DashboardHeading() {
         </div>
 
         {/* Date and live clock */}
-        <div className="grid grid-cols-2 gap-3  sm:grid-cols-2 lg:min-w-98">
-          <div className="flex items-center gap-3 rounded-xl p-3.5 backdrop-blur-sm">
-            <div className="min-w-0">
+        <div className="grid grid-cols-2 gap-6  sm:grid-cols-2 lg:min-w-98">
+          <div className="flex items-center gap-3 rounded-xl backdrop-blur-sm">
+            <div className="">
               <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-white">
                 Today
               </p>
@@ -73,12 +73,12 @@ export function DashboardHeading() {
             </div>
           </div>
 
-          <div className="flex items-center gap-3 rounded-xl p-3.5 backdrop-blur-sm">
-            <div className="min-w-0">
+          <div className="flex items-center gap-3 rounded-xl backdrop-blur-sm">
+            <div className="">
               <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-white">
                 Lagos Time
               </p>
-              <p className="mt-1 text-sm font-bold tabular-nums text-emerald-100/90 sm:text-base">
+              <p className="mt-1 text-xs font-bold tabular-nums text-emerald-100/90 sm:text-base">
                 {time.toUpperCase()}
               </p>
             </div>

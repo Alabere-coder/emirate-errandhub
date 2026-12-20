@@ -170,25 +170,44 @@ export default async function CustomerDashboardPage() {
 
           <div className="grid grid-cols-3 gap-3 sm:gap-4 lg:grid-cols-3">
             <OverviewCard
-              label="Active requests"
               value={activeRequests}
-              description="Latest requests"
+              description="Active latest requests"
               accent="bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300"
             />
 
             <OverviewCard
-              label="Quotes to review"
               value={pendingQuotes}
-              description="Awaiting res."
+              description="Quotes Awaiting res."
               accent="bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300"
             />
 
             <OverviewCard
-              label="Completed jobs"
               value={completedRequests}
               description="Completed jobs"
               accent="bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300"
             />
+          </div>
+        </section>
+
+        <section className="relative sm:hidden overflow-hidden rounded-2xl text-white shadow-sm sm:rounded-3xl sm:px-9 sm:py-10 ">
+          <div className="relative flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+            <div className="mt-5 flex flex-col gap-3 min-[420px]:flex-row sm:mt-6">
+              <Link
+                href="/dashboard/customer/requests/new"
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-teal-400 px-5 text-sm font-semibold text-slate-950 shadow-sm transition hover:bg-teal-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-400/30"
+              >
+                <Plus className="h-4 w-4" />
+                Request a service
+              </Link>
+
+              <Link
+                href="/services"
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 text-sm font-medium text-white transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/20"
+              >
+                Explore services
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
           </div>
         </section>
 
@@ -197,7 +216,7 @@ export default async function CustomerDashboardPage() {
           <CampaignBanners placement="customer_dashboard" />
         </div>
 
-        <section className="relative isolate overflow-hidden rounded-2xl bg-emerald-950 px-5 py-7 text-white shadow-sm sm:rounded-3xl sm:px-9 sm:py-10 dark:bg-emerald-950">
+        <section className="relative max-sm:hidden isolate overflow-hidden rounded-2xl bg-emerald-950 px-5 py-7 text-white shadow-sm sm:rounded-3xl sm:px-9 sm:py-10 dark:bg-emerald-950">
           <div className="pointer-events-none absolute -right-16 -top-24 h-64 w-64 rounded-full bg-emerald-500/10 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-28 right-1/3 h-56 w-56 rounded-full bg-teal-400/10 blur-3xl" />
 
@@ -537,24 +556,16 @@ function DashboardCard({
 }
 
 function OverviewCard({
-  label,
   value,
   description,
   accent,
 }: {
-  label: string;
   value: number;
   description: string;
   accent: string;
 }) {
   return (
     <div className="flex flex-col items-center rounded-2xl border border-border/80 bg-card p-4 shadow-sm sm:p-6">
-      <div className="flex items-center justify-between gap-2">
-        <p className="text-xs font-medium leading-5 text-center text-muted-foreground sm:text-sm">
-          {label}
-        </p>
-      </div>
-
       <p className="mt-3 text-xl font-bold tracking-tight text-foreground tabular-nums sm:mt-4 sm:text-3xl">
         {value}
       </p>

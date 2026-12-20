@@ -183,17 +183,17 @@ export default async function CustomerJobsPage() {
 
         <CardContent className="space-y-5">
           <div className="grid gap-3 grid-cols-3 lg:grid-cols-3">
-            <div className="rounded-xl border border-border/60 bg-muted/30 p-4">
+            <div className="rounded-xl border border-border/60 bg-muted/30 px-3 py-4">
               <p className="text-xs font-medium text-muted-foreground">
                 Agreed amount
               </p>
 
-              <p className="mt-1 wrap-break-word text-base font-bold tracking-tight">
+              <p className="mt-1 wrap-break-word text-sm font-semibold tracking-tight">
                 {formatCurrency(job.agreed_amount, job.currency)}
               </p>
             </div>
 
-            <div className="rounded-xl border border-border/60 bg-muted/30 p-4">
+            <div className="rounded-xl border border-border/60 bg-muted/30 px-3 py-4">
               <p className="text-xs font-medium text-muted-foreground">
                 {job.status === "completed" ? "Completed on" : "Scheduled for"}
               </p>
@@ -205,7 +205,7 @@ export default async function CustomerJobsPage() {
               </p>
             </div>
 
-            <div className="rounded-xl border border-border/60 bg-muted/30 p-4 sm:col-span-2 lg:col-span-1">
+            <div className="rounded-xl border border-border/60 bg-muted/30 px-3 py-4 sm:col-span-2 lg:col-span-1">
               <p className="text-xs font-medium text-muted-foreground">
                 Service provider
               </p>
@@ -215,11 +215,11 @@ export default async function CustomerJobsPage() {
           </div>
 
           <div className="flex flex-col gap-3 border-t border-border/60 pt-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex flex-row gap-2 sm:flex-row">
+            <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
               {job.status === "completed" && (
                 <Button
                   variant="outline"
-                  className="w-fit rounded-lg sm:w-auto"
+                  className="w-full rounded-lg sm:w-auto"
                 >
                   <Link href={`/dashboard/customer/jobs/${job.id}/review`}>
                     {reviewsByJobId.has(job.id)
@@ -229,13 +229,17 @@ export default async function CustomerJobsPage() {
                 </Button>
               )}
 
-              <Button variant="outline" className="w-fit rounded-lg sm:w-auto">
+              <Button variant="outline" className="w-full rounded-lg sm:w-auto">
                 <Link href={`/dashboard/disputes/new?jobId=${job.id}`}>
                   Open a dispute
                 </Link>
               </Button>
 
-              <Button className="w-fit rounded-lg transition-all hover:shadow-md sm:w-auto">
+              <Button
+                className={`w-full rounded-lg transition-all hover:shadow-md sm:w-auto ${
+                  job.status === "completed" ? "col-span-2 sm:col-span-1" : ""
+                }`}
+              >
                 <Link href={`/dashboard/customer/requests/${job.request_id}`}>
                   View Job Details
                 </Link>
