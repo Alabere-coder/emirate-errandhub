@@ -87,7 +87,7 @@ const customerNavigation: NavGroup[] = [
     label: "Requests & Jobs",
     items: [
       {
-        label: "My Requests",
+        label: "New Requests",
         href: "/dashboard/customer/requests",
         icon: ClipboardList,
       },

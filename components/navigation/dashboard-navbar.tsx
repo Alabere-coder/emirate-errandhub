@@ -151,7 +151,7 @@ export function DashboardNavbar({
               {getRoleLabel(role)} workspace
             </p>
 
-            <h1 className="truncate text-sm font-bold text-foreground sm:mt-0.5 sm:text-base">
+            <h1 className="truncate text-base font-bold text-foreground sm:mt-0.5 sm:text-base">
               {currentPage}
             </h1>
           </div>

@@ -124,7 +124,7 @@ function SectionHeading({
   title: string;
 }) {
   return (
-    <div className="flex items-start gap-4">
+    <div className="flex items-start pl-4 gap-4">
       <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100 dark:bg-emerald-950/50 dark:text-emerald-300 dark:ring-emerald-900">
         <Icon className="size-5" />
       </div>
@@ -394,15 +394,14 @@ export default function NewRequestForm({
       )}
 
       {/* Step 1: Service selection */}
+      <SectionHeading
+        number="01"
+        icon={CheckCircle2}
+        title="Choose your service"
+      />
       <Card className="overflow-hidden rounded-2xl border-border bg-card shadow-sm">
         <CardContent className="space-y-6 sm:p-7">
-          <SectionHeading
-            number="01"
-            icon={CheckCircle2}
-            title="Choose your service"
-          />
-
-          <div className="grid gap-5 border-t border-border pt-6">
+          <div className="grid gap-5 pt-6">
             <div className="space-y-2">
               <Label
                 htmlFor="category_id"
@@ -471,15 +470,10 @@ export default function NewRequestForm({
       </Card>
 
       {/* Step 2: Request details */}
+      <SectionHeading number="02" icon={FileText} title="Describe the task" />
       <Card className="overflow-hidden rounded-2xl border-border bg-card shadow-sm">
         <CardContent className="space-y-6 sm:p-7">
-          <SectionHeading
-            number="02"
-            icon={FileText}
-            title="Describe the task"
-          />
-
-          <div className="space-y-5 border-t border-border pt-6">
+          <div className="space-y-5 pt-6">
             <div className="space-y-2">
               <Label
                 htmlFor="title"
@@ -517,25 +511,19 @@ export default function NewRequestForm({
                 rows={6}
                 className="min-h-24 resize-y rounded-xl border-border bg-background px-4 py-3 leading-6 text-foreground placeholder:text-xs placeholder:text-muted-foreground focus-visible:ring-emerald-500"
               />
-
-              <FieldHint>
-                Include relevant details, such as the issue, quantity,
-                measurements, or any special instructions.
-              </FieldHint>
             </div>
           </div>
         </CardContent>
       </Card>
 
       {/* Step 3: Photos and videos */}
+      <SectionHeading
+        number="03"
+        icon={ImagePlus}
+        title="Add photos or videos"
+      />
       <Card className="overflow-hidden rounded-2xl border-border bg-card shadow-sm">
-        <CardContent className="space-y-6  sm:p-7">
-          <SectionHeading
-            number="03"
-            icon={ImagePlus}
-            title="Add photos or videos"
-          />
-
+        <CardContent className="space-y-6 sm:p-7">
           {existingMedia.length > 0 && (
             <div className="space-y-3">
               <div>
@@ -655,7 +643,7 @@ export default function NewRequestForm({
             </div>
           )}
 
-          <div className="space-y-4 border-t border-border pt-6">
+          <div className="space-y-4 pt-6">
             <input
               ref={fileInputRef}
               id="media"
@@ -735,15 +723,10 @@ export default function NewRequestForm({
       </Card>
 
       {/* Step 4: Budget and schedule */}
+      <SectionHeading number="04" icon={Wallet} title="Budget and schedule" />
       <Card className="overflow-hidden rounded-2xl border-border bg-card shadow-sm">
         <CardContent className="space-y-6 sm:p-7">
-          <SectionHeading
-            number="04"
-            icon={Wallet}
-            title="Budget and schedule"
-          />
-
-          <div className="space-y-5 border-t border-border pt-6">
+          <div className="space-y-5  pt-6">
             <div className="grid gap-5 sm:grid-cols-2">
               <div className="space-y-2">
                 <Label
@@ -824,7 +807,7 @@ export default function NewRequestForm({
               </div>
             </div>
 
-            <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-amber-200 bg-amber-50/70 p-4 transition hover:bg-amber-50 dark:border-amber-900/70 dark:bg-amber-950/25 dark:hover:bg-amber-950/40">
+            <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-amber-600 bg-amber-50/70 p-4 transition hover:bg-amber-50 dark:border-amber-900/70 dark:bg-amber-950/25 dark:hover:bg-amber-950/40">
               <Checkbox
                 id="is_urgent"
                 name="is_urgent"
@@ -846,11 +829,10 @@ export default function NewRequestForm({
       </Card>
 
       {/* Step 5: Location */}
+      <SectionHeading number="05" icon={MapPin} title="Service location" />
       <Card className="overflow-hidden rounded-2xl border-border bg-card shadow-sm">
         <CardContent className="space-y-6 sm:p-7">
-          <SectionHeading number="05" icon={MapPin} title="Service location" />
-
-          <div className="space-y-5 border-t border-border pt-6">
+          <div className="space-y-5  pt-6">
             {savedAddresses.length > 0 && (
               <div className="space-y-2">
                 <Label
@@ -977,7 +959,7 @@ export default function NewRequestForm({
                 ? `/dashboard/customer/requests/${initialRequest.id}`
                 : "/dashboard/customer/requests"
             }
-            className="inline-flex h-10 w-full items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition hover:bg-accent hover:text-accent-foreground sm:w-auto"
+            className="inline-flex h-8 w-full items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition hover:bg-accent hover:text-accent-foreground sm:w-auto"
           >
             <ArrowLeft className="mr-2 size-4" />
             Cancel

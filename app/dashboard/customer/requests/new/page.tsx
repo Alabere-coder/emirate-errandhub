@@ -327,7 +327,7 @@ export default async function NewRequestPage({
         <div className=" border-border px-5 py-5 sm:px-8">
           <div className="flex items-center gap-3">
             <div>
-              <h2 className="font-bold text-foreground text-lg">
+              <h2 className="font-bold text-foreground text-xl">
                 Request details
               </h2>
             </div>

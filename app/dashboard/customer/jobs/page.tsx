@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { BriefcaseBusiness, CalendarDays, UserRound } from "lucide-react";
+import { BriefcaseBusiness } from "lucide-react";
 
 import { requireRole } from "@/lib/auth/require-role";
 
-import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 type CustomerJob = {
   id: string;
@@ -38,7 +38,9 @@ const STATUS_LABELS: Record<string, string> = {
   cancelled: "Cancelled",
 };
 
-function getStatusVariant(status: string) {
+function getStatusVariant(
+  status: string,
+): "default" | "destructive" | "secondary" {
   switch (status) {
     case "completed":
       return "default";
@@ -70,6 +72,7 @@ function formatDate(value: string | null) {
 export default async function CustomerJobsPage() {
   const { user, supabase } = await requireRole(["customer"]);
 
+  // Fetch customer jobs
   const { data, error } = await supabase
     .from("jobs")
     .select(
@@ -99,6 +102,7 @@ export default async function CustomerJobsPage() {
 
   const jobs = (data ?? []) as CustomerJob[];
 
+  // Fetch reviews belonging to these jobs
   const jobIds = jobs.map((job) => job.id);
 
   let reviews: CustomerReview[] = [];
@@ -121,6 +125,7 @@ export default async function CustomerJobsPage() {
     reviews.map((review) => [review.job_id, review]),
   );
 
+  // Separate jobs by status
   const activeJobs = jobs.filter(
     (job) => job.status === "assigned" || job.status === "in_progress",
   );
@@ -129,6 +134,7 @@ export default async function CustomerJobsPage() {
 
   const cancelledJobs = jobs.filter((job) => job.status === "cancelled");
 
+  // Job card
   function JobCard({ job }: { job: CustomerJob }) {
     return (
       <Card className="group overflow-hidden rounded-2xl border border-border/70 bg-card shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-lg">
@@ -139,9 +145,9 @@ export default async function CustomerJobsPage() {
                 <BriefcaseBusiness className="h-5 w-5" />
               </div>
 
-              <div className="min-w-0 pt-0.5">
-                <div className="flex w-full items-center justify-between pb-2">
-                  <CardTitle className="text-base font-semibold leading-6 tracking-tight sm:text-lg">
+              <div className="min-w-0 flex-1 pt-0.5">
+                <div className="flex w-full items-center justify-between gap-2 pb-2">
+                  <CardTitle className="min-w-0 text-base font-semibold leading-6 tracking-tight sm:text-lg">
                     {job.service_requests?.title ?? "Service Job"}
                   </CardTitle>
 
@@ -170,7 +176,7 @@ export default async function CustomerJobsPage() {
               </div>
             </div>
 
-            <div className="max-sm:hidden flex shrink-0 items-center">
+            <div className="hidden shrink-0 items-center sm:flex">
               <Badge
                 variant={getStatusVariant(job.status)}
                 className="rounded-full px-3 py-1 text-xs font-medium"
@@ -182,7 +188,7 @@ export default async function CustomerJobsPage() {
         </CardHeader>
 
         <CardContent className="space-y-5">
-          <div className="grid gap-3 grid-cols-3 lg:grid-cols-3">
+          <div className="grid grid-cols-3 gap-3">
             <div className="rounded-xl border border-border/60 bg-muted/30 px-3 py-4">
               <p className="text-xs font-medium text-muted-foreground">
                 Agreed amount
@@ -215,35 +221,33 @@ export default async function CustomerJobsPage() {
           </div>
 
           <div className="flex flex-col gap-3 border-t border-border/60 pt-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
+            <div className="grid w-full grid-cols-2 gap-3 sm:flex sm:flex-wrap">
               {job.status === "completed" && (
-                <Button
-                  variant="outline"
-                  className="w-full rounded-lg sm:w-auto"
+                <Link
+                  href={`/dashboard/customer/jobs/${job.id}/review`}
+                  className="inline-flex min-h-10 w-full items-center justify-center rounded-lg border border-input bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground sm:w-auto"
                 >
-                  <Link href={`/dashboard/customer/jobs/${job.id}/review`}>
-                    {reviewsByJobId.has(job.id)
-                      ? "View Your Review"
-                      : "Rate Worker"}
-                  </Link>
-                </Button>
+                  {reviewsByJobId.has(job.id)
+                    ? "View Your Review"
+                    : "Rate Worker"}
+                </Link>
               )}
 
-              <Button variant="outline" className="w-full rounded-lg sm:w-auto">
-                <Link href={`/dashboard/disputes/new?jobId=${job.id}`}>
-                  Open a dispute
-                </Link>
-              </Button>
+              <Link
+                href={`/dashboard/disputes/new?jobId=${job.id}`}
+                className="inline-flex min-h-10 w-full items-center justify-center rounded-lg border border-input bg-background px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground sm:w-auto"
+              >
+                Open a dispute
+              </Link>
 
-              <Button
-                className={`w-full rounded-lg transition-all hover:shadow-md sm:w-auto ${
+              <Link
+                href={`/dashboard/customer/requests/${job.request_id}`}
+                className={`inline-flex min-h-10 w-full items-center justify-center rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-sm transition-colors hover:bg-primary/90 hover:shadow-md sm:w-auto ${
                   job.status === "completed" ? "col-span-2 sm:col-span-1" : ""
                 }`}
               >
-                <Link href={`/dashboard/customer/requests/${job.request_id}`}>
-                  View Job Details
-                </Link>
-              </Button>
+                View Job Details
+              </Link>
             </div>
           </div>
         </CardContent>
@@ -251,6 +255,7 @@ export default async function CustomerJobsPage() {
     );
   }
 
+  // Empty state
   function EmptyState({
     title,
     description,
@@ -277,8 +282,10 @@ export default async function CustomerJobsPage() {
 
   return (
     <div className="mx-auto w-full max-w-7xl space-y-8 sm:space-y-10">
+      {/* Page heading */}
       <section className="relative overflow-hidden rounded-2xl border border-border/60 bg-linear-to-br from-primary/10 via-card to-card p-4 shadow-sm sm:p-8 lg:p-10">
         <div className="pointer-events-none absolute -right-12 -top-16 h-48 w-48 rounded-full bg-primary/10 blur-3xl" />
+
         <div className="pointer-events-none absolute -bottom-20 right-1/4 h-40 w-40 rounded-full bg-primary/5 blur-3xl" />
 
         <div className="relative flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
@@ -295,28 +302,32 @@ export default async function CustomerJobsPage() {
         </div>
       </section>
 
+      {/* Job statistics */}
       <section>
         <div className="grid grid-cols-3 gap-2 sm:min-w-67.5 sm:gap-3">
-          <div className="rounded-2xl border border-border/60 bg-card p-3 text-center shadow-sm backdrop-blur sm:p-4">
+          <div className="rounded-2xl border border-border/60 bg-card p-3 text-center shadow-sm sm:p-4">
             <p className="text-2xl font-bold tracking-tight">
               {activeJobs.length}
             </p>
+
             <p className="mt-1 text-[11px] font-medium text-muted-foreground sm:text-xs">
               Active
             </p>
           </div>
 
-          <div className="rounded-2xl border border-border/60 bg-card p-3 text-center shadow-sm backdrop-blur sm:p-4">
+          <div className="rounded-2xl border border-border/60 bg-card p-3 text-center shadow-sm sm:p-4">
             <p className="text-2xl font-bold tracking-tight">
               {completedJobs.length}
             </p>
+
             <p className="mt-1 text-[11px] font-medium text-muted-foreground sm:text-xs">
               Completed
             </p>
           </div>
 
-          <div className="rounded-2xl border border-border/60 bg-card p-3 text-center shadow-sm backdrop-blur sm:p-4">
+          <div className="rounded-2xl border border-border/60 bg-card p-3 text-center shadow-sm sm:p-4">
             <p className="text-2xl font-bold tracking-tight">{jobs.length}</p>
+
             <p className="mt-1 text-[11px] font-medium text-muted-foreground sm:text-xs">
               Total jobs
             </p>
@@ -324,103 +335,100 @@ export default async function CustomerJobsPage() {
         </div>
       </section>
 
-      <section className="space-y-4 sm:space-y-5">
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between ">
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="h-6 w-1 rounded-full bg-primary" />
-              <h2 className="text-xl font-bold tracking-tight sm:text-2xl">
-                Active Jobs
-              </h2>
-            </div>
+      {/* Job status tabs */}
+      <section className="space-y-5">
+        <div>
+          <h2 className="text-xl font-bold tracking-tight sm:text-2xl">
+            Your Jobs
+          </h2>
 
-            <p className="mt-2 text-sm leading-6 text-muted-foreground">
-              Jobs that have been assigned or are currently in progress.
-            </p>
-          </div>
-
-          {/* <Badge variant="secondary" className="w-fit rounded-full px-3 py-1">
-            {activeJobs.length} {activeJobs.length === 1 ? "job" : "jobs"}
-          </Badge> */}
+          <p className="mt-1 text-sm leading-6 text-muted-foreground">
+            Track ongoing services and revisit your completed jobs.
+          </p>
         </div>
 
-        {activeJobs.length === 0 ? (
-          <EmptyState
-            title="No active jobs"
-            description="You don't have any active jobs right now. Once a quotation is accepted and a job is assigned, it will appear here."
-          />
-        ) : (
-          <div className="grid gap-4 xl:grid-cols-2">
-            {activeJobs.map((job) => (
-              <JobCard key={job.id} job={job} />
-            ))}
-          </div>
-        )}
-      </section>
+        <Tabs defaultValue="active" className="w-full">
+          <TabsList className="grid h-11 w-full grid-cols-3 rounded-xl bg-muted/70 p-1 sm:w-fit">
+            <TabsTrigger
+              value="active"
+              className="gap-1.5 rounded-lg px-3 sm:gap-2 sm:px-5"
+            >
+              Active
+              <span className="rounded-full bg-background/70 px-2 py-0.5 text-xs">
+                {activeJobs.length}
+              </span>
+            </TabsTrigger>
 
-      <section className="space-y-4 sm:space-y-5">
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="h-6 w-1 rounded-full bg-emerald-500" />
-              <h2 className="text-xl font-bold tracking-tight sm:text-2xl">
-                Completed Jobs
-              </h2>
-            </div>
+            <TabsTrigger
+              value="completed"
+              className="gap-1.5 rounded-lg px-3 sm:gap-2 sm:px-5"
+            >
+              Completed
+              <span className="rounded-full bg-background/70 px-2 py-0.5 text-xs">
+                {completedJobs.length}
+              </span>
+            </TabsTrigger>
 
-            <p className="mt-2 text-sm leading-6 text-muted-foreground">
-              Review your finished services and their final details.
-            </p>
-          </div>
+            <TabsTrigger
+              value="cancelled"
+              className="gap-1.5 rounded-lg px-3 sm:gap-2 sm:px-5"
+            >
+              Cancelled
+              <span className="rounded-full bg-background/70 px-2 py-0.5 text-xs">
+                {cancelledJobs.length}
+              </span>
+            </TabsTrigger>
+          </TabsList>
 
-          <Badge variant="secondary" className="w-fit rounded-full px-3 py-1">
-            {completedJobs.length} {completedJobs.length === 1 ? "job" : "jobs"}
-          </Badge>
-        </div>
-
-        {completedJobs.length === 0 ? (
-          <EmptyState
-            title="No completed jobs yet"
-            description="Your completed services will be collected here so you can easily revisit their details."
-          />
-        ) : (
-          <div className="grid gap-4 xl:grid-cols-2">
-            {completedJobs.map((job) => (
-              <JobCard key={job.id} job={job} />
-            ))}
-          </div>
-        )}
-      </section>
-
-      {cancelledJobs.length > 0 && (
-        <section className="space-y-4 sm:space-y-5">
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="h-6 w-1 rounded-full bg-destructive" />
-                <h2 className="text-xl font-bold tracking-tight sm:text-2xl">
-                  Cancelled Jobs
-                </h2>
+          {/* Active jobs */}
+          <TabsContent value="active" className="mt-5 space-y-4">
+            {activeJobs.length === 0 ? (
+              <EmptyState
+                title="No active jobs"
+                description="You don't have any active jobs right now. Once a quotation is accepted and a job is assigned, it will appear here."
+              />
+            ) : (
+              <div className="grid gap-4 xl:grid-cols-2">
+                {activeJobs.map((job) => (
+                  <JobCard key={job.id} job={job} />
+                ))}
               </div>
+            )}
+          </TabsContent>
 
-              <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                Review the details of jobs that were cancelled.
-              </p>
-            </div>
+          {/* Completed jobs */}
+          <TabsContent value="completed" className="mt-5 space-y-4">
+            {completedJobs.length === 0 ? (
+              <EmptyState
+                title="No completed jobs yet"
+                description="Your completed services will be collected here so you can easily revisit their details and leave a review."
+              />
+            ) : (
+              <div className="grid gap-4 xl:grid-cols-2">
+                {completedJobs.map((job) => (
+                  <JobCard key={job.id} job={job} />
+                ))}
+              </div>
+            )}
+          </TabsContent>
 
-            <Badge variant="secondary" className="w-fit rounded-full px-3 py-1">
-              {cancelledJobs.length}{" "}
-              {cancelledJobs.length === 1 ? "job" : "jobs"}
-            </Badge>
-          </div>
-
-          <div className="grid gap-4 xl:grid-cols-2">
-            {cancelledJobs.map((job) => (
-              <JobCard key={job.id} job={job} />
-            ))}
-          </div>
-        </section>
-      )}
+          {/* Cancelled jobs */}
+          <TabsContent value="cancelled" className="mt-5 space-y-4">
+            {cancelledJobs.length === 0 ? (
+              <EmptyState
+                title="No cancelled jobs"
+                description="Jobs that are cancelled will appear here so you can revisit their details."
+              />
+            ) : (
+              <div className="grid gap-4 xl:grid-cols-2">
+                {cancelledJobs.map((job) => (
+                  <JobCard key={job.id} job={job} />
+                ))}
+              </div>
+            )}
+          </TabsContent>
+        </Tabs>
+      </section>
     </div>
   );
 }
