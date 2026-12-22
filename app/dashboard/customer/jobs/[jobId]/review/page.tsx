@@ -55,10 +55,6 @@ export default async function CustomerJobReviewPage({
   return (
     <div className="mx-auto w-full max-w-2xl space-y-6 pb-10">
       <div>
-        <Button variant="ghost" className="mb-3 -ml-3">
-          <Link href="/dashboard/customer/jobs">← Back to My Jobs</Link>
-        </Button>
-
         <h1 className="text-3xl font-bold tracking-tight">
           {existingReview ? "Edit Your Review" : "Rate Your Service Provider"}
         </h1>

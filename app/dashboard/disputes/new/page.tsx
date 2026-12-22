@@ -66,17 +66,8 @@ export default async function NewDisputePage({ searchParams }: PageProps) {
 
   return (
     <div className="mx-auto max-w-3xl space-y-6 pb-10">
-      {/* Navigation */}
-      <Link
-        href={backHref}
-        className="inline-flex h-9 items-center gap-2 rounded-xl px-3 text-sm font-medium text-muted-foreground transition hover:bg-muted hover:text-foreground"
-      >
-        <ArrowLeft className="h-4 w-4" />
-        Back to job
-      </Link>
-
       {/* Page heading */}
-      <div className="relative overflow-hidden rounded-3xl border border-emerald-900/20 bg-emerald-950 to-teal-800 p-6 shadow-sm sm:p-8">
+      <div className="relative overflow-hidden rounded-3xl border border-emerald-900/20 bg-emerald-950 to-teal-800 p-4 shadow-sm sm:p-8">
         <div className="relative flex items-start gap-4">
           <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-white/15 bg-white/10 text-amber-200 shadow-sm">
             <ShieldAlert className="h-6 w-6" />
@@ -87,11 +78,11 @@ export default async function NewDisputePage({ searchParams }: PageProps) {
               Support & Resolution Centre
             </p>
 
-            <h1 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+            <h1 className="mt-2 text-xl font-bold tracking-tight text-white sm:text-3xl">
               Open a dispute
             </h1>
 
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-emerald-100/80">
+            <p className="mt-2 max-w-2xl text-xs leading-6 text-emerald-100/80">
               Submit an issue for an administrator to review. Provide enough
               detail to help us understand what happened.
             </p>
@@ -107,25 +98,6 @@ export default async function NewDisputePage({ searchParams }: PageProps) {
           </div>
         </div>
       </div>
-
-      {/* Important information */}
-      <Card className="overflow-hidden rounded-2xl border-amber-200 bg-amber-50/70 shadow-none dark:border-amber-900 dark:bg-amber-950/30">
-        <CardContent className="flex gap-3 p-4">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-100 text-amber-700 dark:bg-amber-900/60 dark:text-amber-300">
-            <ShieldAlert className="h-5 w-5" />
-          </div>
-
-          <div>
-            <p className="text-sm font-semibold text-amber-950 dark:text-amber-200">
-              Before submitting your dispute
-            </p>
-            <p className="mt-1 text-sm leading-6 text-amber-900/80 dark:text-amber-200/80">
-              Please submit accurate information. Your dispute will be reviewed
-              separately from any payment or earnings decision.
-            </p>
-          </div>
-        </CardContent>
-      </Card>
 
       {/* Dispute form */}
       <DisputeForm jobId={job.id} backHref={backHref} />

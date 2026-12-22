@@ -37,11 +37,9 @@ export function JobStatusCard({
       <div className="flex items-center justify-between gap-4">
         <div>
           <p className="text-sm text-muted-foreground">Job status</p>
-
-          <h2 className="text-xl font-semibold capitalize">{label}</h2>
         </div>
 
-        <div className="rounded-full bg-muted px-3 py-1.5 text-sm font-medium capitalize">
+        <div className="rounded-full bg-muted px-3 py-1.5 text-xs font-medium capitalize">
           {label}
         </div>
       </div>
@@ -94,7 +92,7 @@ export function JobStatusCard({
 
       {status === "assigned" && (
         <div className="rounded-lg border border-blue-500/20 bg-blue-500/5 px-4 py-3 text-sm">
-          Your quotation has been accepted. The worker has been assigned to your
+          You accepted this quotation. The worker has been assigned to your
           request.
         </div>
       )}

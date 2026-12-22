@@ -171,36 +171,28 @@ export default async function MyDisputesPage() {
   return (
     <div className="mx-auto max-w-5xl space-y-8 p-2 pb-10">
       {/* Page header */}
-      <div className="relative overflow-hidden rounded-3xl border border-emerald-900/10 bg-emerald-950 to-teal-800 p-6 shadow-sm sm:p-9">
+      <div className="relative overflow-hidden rounded-3xl border border-emerald-900/10 bg-emerald-950 to-teal-800 p-4 shadow-sm sm:p-9">
         <div className="relative z-10 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="max-w-xl">
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-emerald-300/20 bg-white/10 px-3 py-1.5 text-xs font-semibold text-emerald-100">
+            {/* <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-emerald-300/20 bg-white/10 px-3 py-1.5 text-xs font-semibold text-emerald-100">
               <ShieldCheck className="size-3.5" />
               Support & Resolution Centre
-            </div>
+            </div> */}
 
             <h1 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
               My Disputes
             </h1>
 
-            <p className="mt-2 text-sm leading-6 text-emerald-100/80 sm:text-base">
+            <p className="mt-2 text-xs leading-6 text-emerald-100/80 sm:text-base">
               Keep track of reported issues, monitor review progress, and view
               the decisions made by our support team.
             </p>
           </div>
-
-          <Link
-            href="/dashboard"
-            className="inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 text-sm font-semibold text-white shadow-sm transition hover:bg-white/20"
-          >
-            Back to dashboard
-            <ArrowRight className="size-4" />
-          </Link>
         </div>
       </div>
 
       {/* Summary cards */}
-      {disputeList.length > 0 && (
+      {/* {disputeList.length > 0 && (
         <div className="grid grid-cols-2 gap-4  sm:grid-cols-3">
           <Card className="group rounded-2xl border-border bg-card shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md">
             <CardContent className="flex items-center justify-between px-5">
@@ -268,7 +260,7 @@ export default async function MyDisputesPage() {
             </CardContent>
           </Card>
         </div>
-      )}
+      )} */}
 
       {/* Disputes list */}
       {disputeList.length === 0 ? (
@@ -304,10 +296,6 @@ export default async function MyDisputesPage() {
               <h2 className="text-lg font-bold tracking-tight text-foreground">
                 Dispute history
               </h2>
-
-              <p className="mt-1 text-xs text-muted-foreground">
-                Your reported issues and their latest updates
-              </p>
             </div>
 
             <Badge
@@ -329,7 +317,7 @@ export default async function MyDisputesPage() {
                 className="group overflow-hidden rounded-2xl border-border bg-card shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-emerald-200 hover:shadow-md dark:hover:border-emerald-900/70"
               >
                 <CardContent className="p-0">
-                  <div className="p-5 sm:p-6">
+                  <div className="px-4 sm:p-6">
                     <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                       <div className="flex min-w-0 gap-3">
                         <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-muted text-muted-foreground transition group-hover:bg-emerald-50 group-hover:text-emerald-700 dark:group-hover:bg-emerald-950/50 dark:group-hover:text-emerald-300">

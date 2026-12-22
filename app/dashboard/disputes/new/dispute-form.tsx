@@ -28,10 +28,6 @@ export default function DisputeForm({ jobId, backHref }: DisputeFormProps) {
         <CardTitle className="text-xl font-bold text-foreground">
           Describe the dispute
         </CardTitle>
-        <p className="text-sm leading-6 text-muted-foreground">
-          Explain what happened and what you would like the administrator to
-          review. Please keep your description factual and specific.
-        </p>
       </CardHeader>
 
       <CardContent className="p-5 sm:p-6">
@@ -57,9 +53,6 @@ export default function DisputeForm({ jobId, backHref }: DisputeFormProps) {
               placeholder="e.g. Incomplete service"
               className="w-full rounded-xl border border-input bg-background px-3.5 py-3 text-sm text-foreground shadow-sm outline-none transition placeholder:text-muted-foreground/60 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/15 dark:focus:border-emerald-500 dark:focus:ring-emerald-500/15"
             />
-            <p className="text-xs text-muted-foreground">
-              Briefly summarise the issue in 3–120 characters.
-            </p>
           </div>
 
           {/* Description */}
@@ -80,13 +73,8 @@ export default function DisputeForm({ jobId, backHref }: DisputeFormProps) {
               maxLength={3000}
               rows={7}
               placeholder="Describe the issue, relevant dates, and any steps already taken to resolve it..."
-              className="w-full resize-y rounded-xl border border-input bg-background px-3.5 py-3 text-sm leading-6 text-foreground shadow-sm outline-none transition placeholder:text-muted-foreground/60 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/15 dark:focus:border-emerald-500 dark:focus:ring-emerald-500/15"
+              className="w-full resize-y rounded-xl border border-input bg-card/20 px-3.5 py-3 text-sm leading-6 text-foreground shadow-sm outline-none transition placeholder:text-muted-foreground/60 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/15 dark:focus:border-emerald-500 dark:focus:ring-emerald-500/15"
             />
-
-            <p className="text-xs leading-5 text-muted-foreground">
-              Include at least 20 characters. Do not include passwords or other
-              sensitive account credentials.
-            </p>
           </div>
 
           {/* Evidence */}

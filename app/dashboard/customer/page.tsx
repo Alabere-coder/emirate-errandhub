@@ -147,12 +147,12 @@ export default async function CustomerDashboardPage() {
 
   return (
     <main className="min-h-screen bg-background">
-      <div className="mx-auto max-w-7xl space-y-7 px-0 sm:space-y-9 sm:px-6 sm:py-9 lg:px-8">
+      <div className="mx-auto max-w-7xl px-0 sm:space-y-9 sm:px-6 sm:py-9 lg:px-8">
         {/* Welcome banner */}
         <DashboardHeading />
 
         <section className=" sm:px-0">
-          <div className="mb-6 flex items-end justify-between gap-3">
+          <div className="my-6 flex items-end justify-between gap-3">
             <div>
               <h2 className="text-base font-semibold tracking-tight text-foreground">
                 Your overview
@@ -189,12 +189,12 @@ export default async function CustomerDashboardPage() {
           </div>
         </section>
 
-        <section className="relative sm:hidden overflow-hidden rounded-2xl text-white shadow-sm sm:rounded-3xl sm:px-9 sm:py-10 ">
+        <section className="relative sm:hidden overflow-hidden rounded-2xl text-white shadow-sm sm:rounded-3xl mb-6 sm:px-9 sm:py-10 ">
           <div className="relative flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
             <div className="mt-5 flex flex-col gap-3 min-[420px]:flex-row sm:mt-6">
               <Link
                 href="/dashboard/customer/requests/new"
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-teal-400 px-5 text-sm font-semibold text-slate-950 shadow-sm transition hover:bg-teal-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-400/30"
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-primary px-5 text-sm font-semibold text-slate-950 shadow-sm transition hover:bg-teal-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-400/30"
               >
                 <Plus className="h-4 w-4" />
                 Request a service
@@ -216,7 +216,7 @@ export default async function CustomerDashboardPage() {
           <CampaignBanners placement="customer_dashboard" />
         </div>
 
-        <section className="relative max-sm:hidden isolate overflow-hidden rounded-2xl bg-emerald-950 px-5 py-7 text-white shadow-sm sm:rounded-3xl sm:px-9 sm:py-10 dark:bg-emerald-950">
+        <section className="relative max-sm:hidden isolate overflow-hidden rounded-2xl bg-emerald-950 px-5 my-7 text-white shadow-sm sm:rounded-3xl sm:px-9 sm:py-10 dark:bg-emerald-950">
           <div className="pointer-events-none absolute -right-16 -top-24 h-64 w-64 rounded-full bg-emerald-500/10 blur-3xl" />
           <div className="pointer-events-none absolute -bottom-28 right-1/3 h-56 w-56 rounded-full bg-teal-400/10 blur-3xl" />
 

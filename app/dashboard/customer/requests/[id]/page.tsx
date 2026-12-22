@@ -10,6 +10,8 @@ import {
   Wallet,
   Pencil,
   CheckCircle2,
+  BriefcaseBusiness,
+  MessageCircle,
 } from "lucide-react";
 
 import { requireRole } from "@/lib/auth/require-role";
@@ -534,17 +536,21 @@ export default async function CustomerRequestDetailsPage({
       customerId={user.id}
       unreadMessageCount={unreadMessageCount}
       overview={
-        <div className="space-y-6 pb-12">
+        <div className="space-y-6 pb-16">
           {/* Request header */}
+          <div>
+            <h2 className="inline-flex items-center  px-3 py-1 text-lg font-semibold text-emerald-50">
+              Request details
+            </h2>
+          </div>
           <Card className="overflow-hidden rounded-2xl border-0 bg-emerald-950 text-white shadow-lg shadow-emerald-950/10">
-            <CardContent className="relative p-6 sm:p-8">
-              <div className="relative flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
+            <CardContent className="relative px-4 sm:p-8">
+              <div className="relative flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                 <div className="min-w-0">
                   <div className="mb-4 flex flex-wrap items-center gap-2">
-                    <span className="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-semibold text-emerald-50">
-                      Request details
-                    </span>
-
+                    <h1 className="wrap-break-word text-xl font-bold tracking-tight sm:text-3xl">
+                      {request.title}
+                    </h1>
                     {request.is_urgent && (
                       <Badge
                         variant="destructive"
@@ -556,19 +562,22 @@ export default async function CustomerRequestDetailsPage({
                     )}
                   </div>
 
-                  <h1 className="wrap-break-word text-2xl font-bold tracking-tight sm:text-3xl">
-                    {request.title}
-                  </h1>
+                  <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 text-xs text-emerald-100/90">
+                    <div className="flex flex-wrap gap-x-2 gap-y-2">
+                      <span>{category?.name ?? "Service category"}</span>
 
-                  <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-emerald-100/90">
-                    <span>{category?.name ?? "Service category"}</span>
-
-                    {service?.name && (
-                      <>
-                        <span className="text-emerald-100/50">/</span>
-                        <span>{service.name}</span>
-                      </>
-                    )}
+                      {service?.name && (
+                        <>
+                          <span className="text-emerald-100/50">/</span>
+                          <span>{service.name}</span>
+                        </>
+                      )}
+                    </div>
+                    <Badge
+                      className={`${getStatusClassName(request.status)} text-[10px] rounded-full border px-3 py-1.5`}
+                    >
+                      {getStatusLabel(request.status)}
+                    </Badge>
                   </div>
 
                   <p className="mt-4 text-sm text-emerald-100/70">
@@ -594,18 +603,12 @@ export default async function CustomerRequestDetailsPage({
                     </div>
                   )}
 
-                  <Badge
-                    className={`${getStatusClassName(request.status)} rounded-full border px-3 py-1.5`}
-                  >
-                    {getStatusLabel(request.status)}
-                  </Badge>
-
-                  <div className="rounded-xl border border-white/15 bg-white/10 px-4 py-3 backdrop-blur-sm sm:min-w-48">
-                    <p className="text-xs font-medium text-emerald-100/80">
-                      Your budget
+                  <div className="rounded-xl border flex items-center border-white/15 bg-white/10 px-2 py-1 backdrop-blur-sm sm:min-w-48">
+                    <p className="text-sm font-medium text-emerald-100/80">
+                      Your budget:
                     </p>
 
-                    <p className="mt-1 text-xl font-bold text-white">
+                    <p className="mt-1 text-base font-bold text-white">
                       {formatCurrency(request.budget, request.currency)}
                     </p>
                   </div>
@@ -614,17 +617,19 @@ export default async function CustomerRequestDetailsPage({
             </CardContent>
           </Card>
 
+          {/* <JobStatusTimeline history={jobStatusHistory} /> */}
+
           {/* Job tracking */}
           {job && (
             <>
-              <Card className="overflow-hidden rounded-2xl border-border shadow-sm">
-                <CardHeader className="border-b border-border px-5 py-5 sm:px-6">
+              <div className="overflow-hidden bg-transparent shadow-sm">
+                <CardHeader className="pt-4 sm:px-6">
                   <CardTitle className="text-lg font-bold text-foreground">
                     Job Tracking
                   </CardTitle>
                 </CardHeader>
 
-                <CardContent className="p-5 sm:p-6">
+                <CardContent className="py-4 sm:p-6">
                   <JobStatusCard
                     status={job.status}
                     agreedAmount={job.agreed_amount}
@@ -677,9 +682,7 @@ export default async function CustomerRequestDetailsPage({
                     </div>
                   )}
                 </CardContent>
-              </Card>
-
-              <JobStatusTimeline history={jobStatusHistory} />
+              </div>
 
               <div className="overflow-hidden rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-6">
                 <AssignedWorkerCard
@@ -692,7 +695,7 @@ export default async function CustomerRequestDetailsPage({
         </div>
       }
       quotations={
-        <div className="space-y-6 pb-12">
+        <div className="space-y-6 pb-16">
           <Card className="overflow-hidden rounded-2xl border-border shadow-sm">
             <CardHeader className="border-b border-border bg-card px-5 py-5 sm:px-6">
               <div className="flex items-center justify-between gap-3">
@@ -741,9 +744,9 @@ export default async function CustomerRequestDetailsPage({
                   {quotes.map((quote) => (
                     <div
                       key={quote.id}
-                      className="overflow-hidden rounded-xl border border-border transition-colors hover:border-emerald-300 dark:hover:border-emerald-700"
+                      className="overflow-hidden transition-colors hover:border-emerald-300 dark:hover:border-emerald-700"
                     >
-                      <div className="p-4 sm:p-5">
+                      <div className=" sm:p-5">
                         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                           <div className="min-w-0">
                             <p className="text-sm font-semibold text-foreground">
@@ -849,7 +852,7 @@ export default async function CustomerRequestDetailsPage({
         </div>
       }
       media={
-        <div className="space-y-6 pb-12">
+        <div className="space-y-6 pb-16">
           <RequestMediaGallery media={requestMedia} />
 
           {job && <JobMediaGallery media={jobMedia} />}
@@ -862,161 +865,127 @@ export default async function CustomerRequestDetailsPage({
             currentUserId={user.id}
             initialMessages={conversationMessages}
           />
-        ) : null
+        ) : (
+          <div className="flex min-h-96 flex-col items-center justify-center rounded-xl border border-dashed border-border p-6 text-center">
+            <MessageCircle className="h-8 w-8 text-muted-foreground" />
+
+            <h3 className="mt-3 text-sm font-semibold text-foreground">
+              No conversation yet
+            </h3>
+
+            <p className="mt-1 max-w-sm text-sm text-muted-foreground">
+              Messages will appear here once job is created and conversation
+              will start immediately.
+            </p>
+          </div>
+        )
       }
       details={
-        <div className="space-y-6 pb-12">
+        <div className="space-y-5 pb-16">
           {/* Request description */}
-          <Card className="overflow-hidden rounded-2xl border-border shadow-sm">
-            <CardHeader className="border-b border-border px-5 py-5 sm:px-6">
-              <CardTitle className="text-lg font-bold text-foreground">
-                Request Details
-              </CardTitle>
-            </CardHeader>
+          <Card className="rounded-2xl border-border bg-card shadow-sm">
+            <CardContent className="px-4 sm:p-6">
+              <div className="flex items-center justify-between gap-3">
+                <h2 className="text-base font-bold text-foreground">
+                  About this request
+                </h2>
+                <span className="text-xs text-muted-foreground">
+                  Request description
+                </span>
+              </div>
 
-            <CardContent className="p-5 sm:p-6">
-              <p className="whitespace-pre-wrap wrap-break-word text-sm leading-7 text-muted-foreground">
+              <p className="mt-4 whitespace-pre-wrap wrap-break-word text-sm leading-7 text-muted-foreground">
                 {request.description}
               </p>
             </CardContent>
           </Card>
 
-          {/* Service information */}
-          <Card className="overflow-hidden rounded-2xl border-border shadow-sm">
-            <CardHeader className="border-b border-border px-5 py-5 sm:px-6">
-              <CardTitle className="text-lg font-bold text-foreground">
-                Service Information
-              </CardTitle>
-            </CardHeader>
+          {/* Service and location */}
+          <Card className="rounded-2xl border-border bg-card shadow-sm">
+            <CardContent className="px-4 sm:p-6">
+              <h2 className="text-base font-bold text-foreground">
+                Service overview
+              </h2>
 
-            <CardContent className="space-y-5 p-5 sm:p-6">
-              <div className="flex items-start gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">
-                  <Wrench className="h-5 w-5" />
-                </div>
-
-                <div className="min-w-0 pt-0.5">
-                  <p className="text-xs font-medium text-muted-foreground">
-                    Category
-                  </p>
-
-                  <p className="mt-1 text-sm font-semibold text-foreground">
+              <div className="mt-5 grid gap-5 sm:grid-cols-2">
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2 text-muted-foreground">
+                    <Wrench className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+                    <span className="text-xs font-medium">Category</span>
+                  </div>
+                  <p className="mt-2 text-sm font-semibold text-foreground">
                     {category?.name ?? "Not specified"}
                   </p>
                 </div>
-              </div>
 
-              {service && (
-                <div className="flex items-start gap-3 border-t border-border pt-5">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-muted text-muted-foreground">
-                    <Wrench className="h-5 w-5" />
-                  </div>
-
-                  <div className="min-w-0 pt-0.5">
-                    <p className="text-xs font-medium text-muted-foreground">
-                      Specific service
-                    </p>
-
-                    <p className="mt-1 text-sm font-semibold text-foreground">
+                {service && (
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2 text-muted-foreground">
+                      <BriefcaseBusiness className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+                      <span className="text-xs font-medium">
+                        Specific service
+                      </span>
+                    </div>
+                    <p className="mt-2 text-sm font-semibold text-foreground">
                       {service.name}
                     </p>
-
                     {service.description && (
-                      <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                      <p className="mt-1 text-sm leading-6 text-muted-foreground">
                         {service.description}
                       </p>
                     )}
                   </div>
-                </div>
-              )}
-            </CardContent>
-          </Card>
-
-          {/* Service location */}
-          <Card className="overflow-hidden rounded-2xl border-border shadow-sm">
-            <CardHeader className="border-b border-border px-5 py-5 sm:px-6">
-              <CardTitle className="text-lg font-bold text-foreground">
-                Service Location
-              </CardTitle>
-            </CardHeader>
-
-            <CardContent className="space-y-5 p-5 sm:p-6">
-              <div className="flex items-start gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">
-                  <MapPin className="h-5 w-5" />
-                </div>
-
-                <div className="min-w-0 pt-0.5">
-                  <p className="text-xs font-medium text-muted-foreground">
-                    Address
-                  </p>
-
-                  <p className="mt-1 wrap-break-word text-sm font-semibold leading-6 text-foreground">
-                    {request.address ?? "Not specified"}
-                  </p>
-                </div>
+                )}
               </div>
 
-              {(request.city || request.state) && (
-                <div className="flex items-start gap-3 border-t border-border pt-5">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-muted text-muted-foreground">
-                    <MapPin className="h-5 w-5" />
-                  </div>
+              <div className="my-5 border-t border-border" />
 
-                  <div className="min-w-0 pt-0.5">
-                    <p className="text-xs font-medium text-muted-foreground">
-                      City / State
-                    </p>
-
-                    <p className="mt-1 text-sm font-semibold text-foreground">
+              <div className="flex items-start gap-3">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">
+                  <MapPin className="h-4 w-4" />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-xs font-medium text-muted-foreground">
+                    Service address
+                  </p>
+                  <p className="mt-1 text-sm font-semibold leading-6 text-foreground">
+                    {request.address ?? "Not specified"}
+                  </p>
+                  {(request.city || request.state) && (
+                    <p className="mt-1 text-sm text-muted-foreground">
                       {[request.city, request.state].filter(Boolean).join(", ")}
                     </p>
-                  </div>
+                  )}
                 </div>
-              )}
+              </div>
             </CardContent>
           </Card>
 
-          {/* Preferred schedule */}
-          <Card className="overflow-hidden rounded-2xl border-border shadow-sm">
-            <CardHeader className="border-b border-border px-5 py-5">
-              <CardTitle className="text-base font-bold text-foreground">
-                Schedule
-              </CardTitle>
+          {/* Schedule */}
+          <Card className="rounded-2xl border-border bg-card shadow-sm">
+            <CardContent className="px-4 sm:p-6">
+              <div className="flex items-center gap-2">
+                <CalendarDays className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+                <h2 className="text-base font-bold text-foreground">
+                  Preferred schedule
+                </h2>
+              </div>
 
-              <p className="text-sm text-muted-foreground">
-                Your preferred service timing.
-              </p>
-            </CardHeader>
-
-            <CardContent className="space-y-5 p-5">
-              <div className="flex items-start gap-3">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300">
-                  <CalendarDays className="h-4 w-4" />
-                </div>
-
-                <div className="min-w-0 pt-0.5">
+              <div className="mt-5 grid grid-cols-2 gap-3">
+                <div className="rounded-xl bg-muted/60 p-4">
                   <p className="text-xs font-medium text-muted-foreground">
                     Preferred date
                   </p>
-
-                  <p className="mt-1 text-sm font-semibold text-foreground">
+                  <p className="mt-2 text-sm font-semibold text-foreground">
                     {formatDate(request.preferred_date)}
                   </p>
                 </div>
-              </div>
 
-              <div className="flex items-start gap-3">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground">
-                  <Clock3 className="h-4 w-4" />
-                </div>
-
-                <div className="min-w-0 pt-0.5">
+                <div className="rounded-xl bg-muted/60 p-4">
                   <p className="text-xs font-medium text-muted-foreground">
                     Preferred time
                   </p>
-
-                  <p className="mt-1 text-sm font-semibold text-foreground">
+                  <p className="mt-2 text-sm font-semibold text-foreground">
                     {formatTime(request.preferred_time)}
                   </p>
                 </div>
@@ -1024,74 +993,47 @@ export default async function CustomerRequestDetailsPage({
             </CardContent>
           </Card>
 
-          {/* Request information */}
-          <Card className="overflow-hidden rounded-2xl border-border shadow-sm">
-            <CardHeader className="border-b border-border px-5 py-5">
-              <CardTitle className="text-base font-bold text-foreground">
-                Request Information
-              </CardTitle>
-            </CardHeader>
+          {/* Request metadata */}
+          <Card className="rounded-2xl border-border bg-card shadow-sm">
+            <CardContent className="px-4 sm:p-6">
+              <h2 className="text-base font-bold text-foreground">
+                Request information
+              </h2>
 
-            <CardContent className="space-y-4 p-5 text-sm">
-              <div>
-                <p className="text-xs font-medium text-muted-foreground">
-                  Request ID
-                </p>
+              <div className="mt-4 divide-y divide-border">
+                <div className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between">
+                  <span className="text-xs font-medium text-muted-foreground">
+                    Request ID
+                  </span>
+                  <span className="break-all font-mono text-xs text-foreground">
+                    {request.id}
+                  </span>
+                </div>
 
-                <p className="mt-1 break-all font-mono text-xs leading-5 text-foreground">
-                  {request.id}
-                </p>
-              </div>
+                <div className="flex items-center justify-between gap-4 py-3">
+                  <span className="text-xs font-medium text-muted-foreground">
+                    Created
+                  </span>
+                  <span className="text-sm font-medium text-foreground">
+                    {new Intl.DateTimeFormat("en-NG", {
+                      dateStyle: "medium",
+                    }).format(new Date(request.created_at))}
+                  </span>
+                </div>
 
-              <div className="border-t border-border pt-4">
-                <p className="text-xs font-medium text-muted-foreground">
-                  Created
-                </p>
-
-                <p className="mt-1 font-medium text-foreground">
-                  {new Intl.DateTimeFormat("en-NG", {
-                    dateStyle: "medium",
-                  }).format(new Date(request.created_at))}
-                </p>
-              </div>
-
-              <div className="border-t border-border pt-4">
-                <p className="text-xs font-medium text-muted-foreground">
-                  Last updated
-                </p>
-
-                <p className="mt-1 font-medium text-foreground">
-                  {new Intl.DateTimeFormat("en-NG", {
-                    dateStyle: "medium",
-                  }).format(new Date(request.updated_at))}
-                </p>
+                <div className="flex items-center justify-between gap-4 py-3">
+                  <span className="text-xs font-medium text-muted-foreground">
+                    Last updated
+                  </span>
+                  <span className="text-sm font-medium text-foreground">
+                    {new Intl.DateTimeFormat("en-NG", {
+                      dateStyle: "medium",
+                    }).format(new Date(request.updated_at))}
+                  </span>
+                </div>
               </div>
             </CardContent>
           </Card>
-
-          {/* Helpful information */}
-          <div className="rounded-2xl border border-emerald-200 bg-linear-to-br from-emerald-50 to-background p-5 dark:border-emerald-900/60 dark:from-emerald-950/40 dark:to-card">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-card text-emerald-700 shadow-sm ring-1 ring-emerald-200 dark:text-emerald-300 dark:ring-emerald-800">
-              <Wrench className="h-5 w-5" />
-            </div>
-
-            <h3 className="mt-4 text-sm font-bold text-foreground">
-              Your service, at a glance
-            </h3>
-
-            <p className="mt-2 text-sm leading-6 text-muted-foreground">
-              Review quotations, check your preferred schedule, and follow your
-              job&apos;s progress from this page.
-            </p>
-
-            <Link
-              href="/dashboard/customer/requests"
-              className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-emerald-700 transition-colors hover:text-emerald-800 dark:text-emerald-300 dark:hover:text-emerald-200"
-            >
-              <ArrowLeft className="h-4 w-4" />
-              All my requests
-            </Link>
-          </div>
         </div>
       }
     />

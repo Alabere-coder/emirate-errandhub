@@ -332,7 +332,17 @@ export function CustomerDashboardShell({
         ? "Support"
         : pathname.startsWith("/dashboard/disputes")
           ? "Disputes"
-          : (matchingItem?.label ?? "Dashboard");
+          : pathname === "/dashboard/customer/requests/new"
+            ? "New Request"
+            : pathname.startsWith("/dashboard/customer/requests/")
+              ? "Request Details"
+              : pathname === "/dashboard/customer/requests"
+                ? "My Requests"
+                : pathname === "/dashboard/customer/jobs"
+                  ? "Jobs"
+                  : pathname.startsWith("/dashboard/customer/jobs/")
+                    ? "Job Details"
+                    : (matchingItem?.label ?? "Dashboard");
 
   useEffect(() => {
     const activeGroup = customerNavigation.find((group) =>
@@ -508,7 +518,7 @@ export function CustomerDashboardShell({
           <main
             className={`min-h-[calc(100vh-72px)] bg-background px-4 py-5 transition-colors duration-200 sm:px-6 sm:py-8 lg:px-8 lg:py-9 ${
               showBottomNavigation
-                ? "pb-28 sm:pb-28 lg:pb-9"
+                ? "pb-20 sm:pb-28 lg:pb-9"
                 : "pb-5 sm:pb-8 lg:pb-9"
             }`}
           >

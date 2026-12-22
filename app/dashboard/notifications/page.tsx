@@ -53,7 +53,7 @@ export default async function NotificationsPage() {
     : "customer";
 
   return (
-    <main className="mx-auto w-full max-w-6xl space-y-6 pb-28 sm:p-6 sm:pb-10 lg:p-8">
+    <main className="mx-auto w-full max-w-6xl space-y-6 pb-2 sm:p-6 sm:pb-10 lg:p-8">
       <div className="relative overflow-hidden rounded-2xl border border-border bg-card p-3 shadow-sm sm:p-7">
         <div className="pointer-events-none absolute -right-12 -top-16 size-48 rounded-full bg-emerald-500/10 blur-3xl" />
 

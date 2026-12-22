@@ -342,8 +342,8 @@ export default async function CustomerJobsPage() {
             Your Jobs
           </h2>
 
-          <p className="mt-1 text-sm leading-6 text-muted-foreground">
-            Track ongoing services and revisit your completed jobs.
+          <p className="mt-1 text-xs leading-6 text-muted-foreground">
+            See ongoing services and revisit your completed jobs.
           </p>
         </div>
 
@@ -364,7 +364,7 @@ export default async function CustomerJobsPage() {
               className="gap-1.5 rounded-lg px-3 sm:gap-2 sm:px-5"
             >
               Completed
-              <span className="rounded-full bg-background/70 px-2 py-0.5 text-xs">
+              <span className="rounded-full bg-background/90 px-2 py-0.5 text-xs">
                 {completedJobs.length}
               </span>
             </TabsTrigger>

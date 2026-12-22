@@ -262,16 +262,7 @@ export default async function CustomerWorkerProfilePage({ params }: PageProps) {
   ];
 
   return (
-    <div className="mx-auto max-w-7xl space-y-8 pb-10">
-      {/* Back */}
-      <Link
-        href="/dashboard/customer/workers"
-        className="group inline-flex items-center gap-2 rounded-lg text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-      >
-        <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
-        Back to Workers
-      </Link>
-
+    <div className="mx-auto max-w-7xl space-y-8">
       {/* Header */}
       <div className="relative overflow-hidden rounded-2xl border bg-card">
         <div className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full bg-primary/10 blur-3xl" />
