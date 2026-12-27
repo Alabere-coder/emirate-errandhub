@@ -68,7 +68,7 @@ const customerNavigation: NavGroup[] = [
     items: [
       {
         label: "Find Services",
-        href: "/services",
+        href: "/dashboard/customer/explore",
         icon: Search,
       },
       {
@@ -143,7 +143,7 @@ const mobileNavigation: NavItem[] = [
   },
   {
     label: "Explore",
-    href: "/services",
+    href: "/dashboard/customer/explore",
     icon: Search,
   },
   {
@@ -174,7 +174,7 @@ function isPathActive(pathname: string, item: NavItem) {
 function shouldShowCustomerMobileNavigation(pathname: string) {
   const allowedPaths = [
     "/dashboard/customer",
-    "/services",
+    "/dashboard/customer/explore",
     "/dashboard/customer/requests/new",
     "/dashboard/customer/jobs",
     "/dashboard/notifications",
@@ -192,7 +192,7 @@ function isMobileTabActive(pathname: string, item: NavItem) {
     return pathname === item.href || pathname.startsWith(`${item.href}/`);
   }
 
-  if (item.href === "/services") {
+  if (item.href === "/dashboard/customer/explore") {
     return pathname === item.href || pathname.startsWith(`${item.href}/`);
   }
 

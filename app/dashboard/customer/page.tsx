@@ -152,67 +152,97 @@ export default async function CustomerDashboardPage() {
         <DashboardHeading />
 
         <section className=" sm:px-0">
-          <div className="my-6 flex items-end justify-between gap-3">
-            <div>
-              <h2 className="text-base font-semibold tracking-tight text-foreground">
-                Your overview
-              </h2>
-            </div>
+          <div className="my-6 p-3">
+            <div className="grid grid-cols-3 gap-3 sm:gap-4 lg:grid-cols-3">
+              <OverviewCard
+                link="/dashboard/customer/requests"
+                value={activeRequests}
+                description="Active latest requests"
+                accent="bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300"
+              />
 
-            <Link
-              href="/dashboard/customer/requests"
-              className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-emerald-700 transition hover:text-emerald-800 dark:text-emerald-400 dark:hover:text-emerald-300 sm:text-sm"
-            >
-              View requests
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
+              <OverviewCard
+                link="/dashboard/customer/quotes"
+                value={pendingQuotes}
+                description="Quotes Awaiting res."
+                accent="bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300"
+              />
+
+              <OverviewCard
+                link=""
+                value={completedRequests}
+                description="Completed jobs"
+                accent="bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300"
+              />
+            </div>
+          </div>
+        </section>
+
+        {/* Quick access */}
+        <section className="mt-2 mb-8 sm:px-0">
+          <div className="mb-4 ">
+            <h2 className="text-base font-semibold tracking-tight text-foreground">
+              Quick access
+            </h2>
           </div>
 
-          <div className="grid grid-cols-3 gap-3 sm:gap-4 lg:grid-cols-3">
-            <OverviewCard
-              value={activeRequests}
-              description="Active latest requests"
-              accent="bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300"
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+            <DashboardCard
+              href="/services"
+              icon={<Search className="h-4 w-4" />}
+              title="Find a service"
+              description="Discover services and professionals."
+              accent="bg-teal-50 text-teal-700 dark:bg-teal-950/40 dark:text-teal-300"
             />
 
-            <OverviewCard
-              value={pendingQuotes}
-              description="Quotes Awaiting res."
-              accent="bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300"
+            <DashboardCard
+              href="/dashboard/customer/requests"
+              icon={<ClipboardList className="h-4 w-4" />}
+              title="My requests"
+              description="Track requests and review quotations."
+              accent="bg-teal-50 text-teal-700 dark:bg-teal-950/40 dark:text-teal-300"
             />
 
-            <OverviewCard
-              value={completedRequests}
-              description="Completed jobs"
-              accent="bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300"
+            <DashboardCard
+              href="/dashboard/customer/favorites"
+              icon={<Heart className="h-4 w-4" />}
+              title="Favorites"
+              description="Return to your saved providers."
+              accent="bg-teal-50 text-teal-700 dark:bg-teal-950/40 dark:text-teal-300"
+            />
+
+            <DashboardCard
+              href="/dashboard/customer/profile"
+              icon={<UserRound className="h-4 w-4" />}
+              title="My profile"
+              description="Manage your account details."
+              accent="bg-teal-50 text-teal-700 dark:bg-teal-950/40 dark:text-teal-300"
             />
           </div>
         </section>
 
         <section className="relative sm:hidden overflow-hidden rounded-2xl text-white shadow-sm sm:rounded-3xl mb-6 sm:px-9 sm:py-10 ">
-          <div className="relative flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-            <div className="mt-5 flex flex-col gap-3 min-[420px]:flex-row sm:mt-6">
-              <Link
-                href="/dashboard/customer/requests/new"
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-primary px-5 text-sm font-semibold text-slate-950 shadow-sm transition hover:bg-teal-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-400/30"
-              >
-                <Plus className="h-4 w-4" />
-                Request a service
-              </Link>
+          <div className=" flex flex-row gap-3 sm:mt-2">
+            <Link
+              href="/dashboard/customer/requests/new"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-primary px-5 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-400/30"
+            >
+              <Plus className="h-4 w-4" />
+              Request a service
+            </Link>
 
-              <Link
-                href="/services"
-                className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 text-sm font-medium text-white transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/20"
-              >
-                Explore services
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
+            <Link
+              href="/services"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-white/70 bg-gray-200 px-5 text-sm font-medium text-slate-950 transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/20"
+            >
+              Explore services
+              <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
         </section>
 
         {/* Customer marketing campaigns */}
-        <div className=" sm:px-0">
+        <div className="mb-6 sm:px-0">
           <CampaignBanners placement="customer_dashboard" />
         </div>
 
@@ -252,10 +282,8 @@ export default async function CustomerDashboardPage() {
           </div>
         </section>
 
-        {/* Overview */}
-
         {/* Active jobs */}
-        <section className=" sm:px-0">
+        <section className="mb-6 sm:px-0">
           <div className="mb-4 flex justify-between gap-2 sm:mb-5 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <h2 className="text-lg font-semibold tracking-tight text-foreground">
@@ -296,7 +324,6 @@ export default async function CustomerDashboardPage() {
                 className="mt-5 inline-flex h-10 items-center gap-2 rounded-xl bg-emerald-700 px-4 text-sm font-medium text-white transition hover:bg-emerald-800 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-emerald-600/20"
               >
                 Explore services
-                <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
           ) : (
@@ -319,7 +346,7 @@ export default async function CustomerDashboardPage() {
 
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-start justify-between gap-2">
-                          <h3 className="min-w-0 flex-1 font-semibold text-foreground transition group-hover:text-emerald-700 dark:group-hover:text-emerald-400">
+                          <h3 className="min-w-0 flex-1 font-semibold text-sm text-foreground transition group-hover:text-emerald-700 dark:group-hover:text-emerald-400">
                             {request?.title || "Service job"}
                           </h3>
 
@@ -338,9 +365,8 @@ export default async function CustomerDashboardPage() {
                           </p>
                         )}
 
-                        <span className="mt-4 inline-flex items-center justify-self-end gap-1.5 text-sm font-semibold text-emerald-700 dark:text-emerald-400">
+                        <span className="mt-4 inline-flex items-center justify-self-end gap-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
                           View job details
-                          <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
                         </span>
                       </div>
                     </div>
@@ -349,53 +375,6 @@ export default async function CustomerDashboardPage() {
               })}
             </div>
           )}
-        </section>
-
-        {/* Quick access */}
-        <section className=" sm:px-0">
-          <div className="mb-4">
-            <h2 className="text-lg font-semibold tracking-tight text-foreground">
-              Quick access
-            </h2>
-
-            <p className="mt-1 text-xs text-muted-foreground">
-              Your frequently used shortcuts.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-            <DashboardCard
-              href="/services"
-              icon={<Search className="h-5 w-5" />}
-              title="Find a service"
-              description="Discover services and professionals."
-              accent="bg-teal-50 text-teal-700 dark:bg-teal-950/40 dark:text-teal-300"
-            />
-
-            <DashboardCard
-              href="/dashboard/customer/requests"
-              icon={<ClipboardList className="h-5 w-5" />}
-              title="My requests"
-              description="Track requests and review quotations."
-              accent="bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300"
-            />
-
-            <DashboardCard
-              href="/dashboard/customer/favorites"
-              icon={<Heart className="h-5 w-5" />}
-              title="Favorites"
-              description="Return to your saved providers."
-              accent="bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300"
-            />
-
-            <DashboardCard
-              href="/dashboard/customer/profile"
-              icon={<UserRound className="h-5 w-5" />}
-              title="My profile"
-              description="Manage your account details."
-              accent="bg-violet-50 text-violet-700 dark:bg-violet-950/40 dark:text-violet-300"
-            />
-          </div>
         </section>
 
         {/* Recent requests */}
@@ -532,7 +511,7 @@ function DashboardCard({
   return (
     <Link
       href={href}
-      className="group flex min-h-36 flex-col rounded-2xl border border-border/80 bg-card p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md sm:min-h-40 sm:p-5 dark:hover:border-emerald-800"
+      className="group flex flex-col items-center justify-center rounded-2xl border border-border/80 bg-card p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md sm:min-h-40 sm:p-5 dark:hover:border-emerald-800"
     >
       <div className="flex items-start justify-between gap-2">
         <div
@@ -540,15 +519,13 @@ function DashboardCard({
         >
           {icon}
         </div>
-
-        <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-muted-foreground/50 transition group-hover:translate-x-1 group-hover:text-emerald-700 dark:group-hover:text-emerald-400" />
       </div>
 
-      <h3 className="mt-4 text-sm font-semibold text-foreground sm:text-base">
+      <h3 className="mt-2 text-sm font-semibold text-foreground sm:text-base">
         {title}
       </h3>
 
-      <p className="mt-1 text-xs leading-5 text-muted-foreground sm:text-sm sm:leading-6">
+      <p className="mt-1 text-center text-[10px] leading-5 text-muted-foreground sm:text-sm sm:leading-6">
         {description}
       </p>
     </Link>
@@ -556,24 +533,42 @@ function DashboardCard({
 }
 
 function OverviewCard({
+  link,
   value,
   description,
   accent,
 }: {
+  link: string;
   value: number;
   description: string;
   accent: string;
 }) {
-  return (
-    <div className="flex flex-col items-center rounded-2xl border border-border/80 bg-card p-4 shadow-sm sm:p-6">
+  const content = (
+    <>
       <p className="mt-3 text-xl font-bold tracking-tight text-foreground tabular-nums sm:mt-4 sm:text-3xl">
         {value}
       </p>
 
-      <p className="mt-1 text-[11px] leading-4 text-center text-muted-foreground sm:text-xs sm:leading-5">
+      <p className="mt-1 text-center text-[11px] leading-4 text-muted-foreground sm:text-xs sm:leading-5">
         {description}
       </p>
-    </div>
+    </>
+  );
+
+  const className =
+    "flex flex-col items-center rounded-2xl border border-border/80 bg-card p-4 shadow-sm transition sm:p-6";
+
+  if (!link) {
+    return <div className={className}>{content}</div>;
+  }
+
+  return (
+    <Link
+      href={link}
+      className={`${className} hover:border-primary/40 hover:shadow-md`}
+    >
+      {content}
+    </Link>
   );
 }
 

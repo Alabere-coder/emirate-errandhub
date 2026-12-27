@@ -170,7 +170,7 @@ export function DashboardNavbar({
         </Link>
 
         {/* Workers access notifications through mobile bottom navigation */}
-        {/* Notifications */}
+
         <div
           className={
             (role === "worker" || role === "customer") && hasMounted

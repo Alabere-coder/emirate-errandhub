@@ -174,15 +174,12 @@ export function AccountDropdown({
       <Link
         href={profileHref}
         onClick={onNavigate}
-        className="group flex items-center justify-between rounded-lg px-3 py-3 transition-colors hover:bg-muted"
+        className="group flex items-center justify-between rounded-lg px-3 py-2 transition-colors hover:bg-muted"
       >
         <div className="flex items-center gap-3">
           <UserRound className="size-4 text-muted-foreground transition-colors group-hover:text-foreground" />
           <div>
-            <p className="text-sm font-medium text-foreground">My Profile</p>
-            <p className="text-xs text-muted-foreground">
-              View and manage your profile
-            </p>
+            <p className="text-sm text-foreground">My Profile</p>
           </div>
         </div>
 
@@ -192,15 +189,12 @@ export function AccountDropdown({
       <Link
         href={settingsHref}
         onClick={onNavigate}
-        className="group flex items-center justify-between rounded-lg px-3 py-3 transition-colors hover:bg-muted"
+        className="group flex items-center justify-between rounded-lg px-3 py-2 transition-colors hover:bg-muted"
       >
         <div className="flex items-center gap-3">
           <Settings className="size-4 text-muted-foreground transition-colors group-hover:text-foreground" />
           <div>
-            <p className="text-sm font-medium text-foreground">Settings</p>
-            <p className="text-xs text-muted-foreground">
-              Manage your account preferences
-            </p>
+            <p className="text-sm text-foreground">Settings</p>
           </div>
         </div>
 
@@ -238,9 +232,6 @@ export function AccountDropdown({
               <PopoverTitle>
                 <AccountHeader />
               </PopoverTitle>
-              <PopoverDescription className="sr-only">
-                Manage your account and preferences.
-              </PopoverDescription>
             </PopoverHeader>
 
             <div className="space-y-2 py-2">
@@ -280,32 +271,30 @@ export function AccountDropdown({
               <AccountHeader />
             </DrawerHeader>
 
-            <div className="min-h-0 flex-1 space-y-3 overflow-y-auto px-4 py-4">
+            <div className="min-h-0 flex-1 space-y-3 overflow-y-auto px-4 py-2">
               <AccountLinks onNavigate={() => setDrawerOpen(false)} />
 
               <div className="border-t border-border pt-3">
                 <ThemeSelector showLabel />
               </div>
 
-              <div className="border-t border-border pt-3">
+              {/* <div className="border-t border-border pt-3">
                 <LogoutAction
                   onClick={() => {
                     setDrawerOpen(false);
                     setLogoutDialogOpen(true);
                   }}
                 />
-              </div>
+              </div> */}
             </div>
 
             <div className="border-t border-border p-4">
-              <Button
-                type="button"
-                variant="outline"
-                className="w-full"
-                onClick={() => setDrawerOpen(false)}
-              >
-                Close
-              </Button>
+              <LogoutAction
+                onClick={() => {
+                  setDrawerOpen(false);
+                  setLogoutDialogOpen(true);
+                }}
+              />
             </div>
           </DrawerContent>
         </Drawer>

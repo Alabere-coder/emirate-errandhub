@@ -22,19 +22,19 @@ const themeOptions: {
   {
     value: "light",
     label: "Light",
-    description: "Use the light appearance",
+    description: "Use the light mode",
     icon: Sun,
   },
   {
     value: "dark",
     label: "Dark",
-    description: "Use the dark appearance",
+    description: "Use the dark mode",
     icon: Moon,
   },
   {
     value: "system",
     label: "System",
-    description: "Match your device settings",
+    description: "Let the system decide",
     icon: Monitor,
   },
 ];
@@ -102,9 +102,9 @@ export function ThemeSelector({ showLabel = false }: ThemeSelectorProps) {
 
                 <div className="min-w-0 flex-1">
                   <p className="text-sm font-medium">{option.label}</p>
-                  <p className="text-xs text-muted-foreground">
+                  {/* <p className="text-xs text-muted-foreground">
                     {option.description}
-                  </p>
+                  </p> */}
                 </div>
 
                 {isSelected && <Check className="size-4 text-emerald-600" />}

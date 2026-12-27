@@ -200,9 +200,12 @@ export default async function NewRequestPage({
   }
 
   return (
-    <div className="mx-auto w-full max-w-5xl space-y-8 sm:px-6 lg:px-8">
+    <div className="mx-auto w-full max-w-5xl space-y-8 sm:px-6 lg:px-8 border-none">
       {/* Header */}
-      <section className="relative overflow-hidden rounded-xl bg-emerald-950 to-teal-800 px-4 py-4 text-white shadow-lg shadow-emerald-950/10 sm:px-8 sm:py-10">
+      <section className="relative overflow-hidden rounded-2xl border border-border/60 bg-linear-to-br from-primary/10 via-card to-card p-4 shadow-sm sm:p-8 lg:p-10">
+        <div className="pointer-events-none absolute -right-12 -top-16 h-48 w-48 rounded-full bg-primary/10 blur-3xl" />
+
+        <div className="pointer-events-none absolute -bottom-20 right-1/4 h-40 w-40 rounded-full bg-primary/5 blur-3xl" />
         <div className="relative">
           <div className=" flex items-start gap-4">
             <div className="hidden h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-white/15 bg-white/10 text-emerald-200 sm:flex">
@@ -210,11 +213,11 @@ export default async function NewRequestPage({
             </div>
 
             <div className="max-w-2xl">
-              <h1 className="mt-2 text-2xl tracking-tight sm:text-4xl">
+              <h1 className="mt-2 text-2xl tracking-tight sm:text-4xl text-emerald-600 dark:text-emerald-400">
                 Request a service
               </h1>
 
-              <p className="mt-3 text-xs leading-6 text-emerald-100/80 sm:text-base">
+              <p className="mt-3 text-xs leading-6 text-muted-foreground sm:text-base">
                 Tell us what you need, where you need it, and when you need it.
                 Provide enough detail to help workers understand your request
                 and send suitable quotations.
@@ -309,18 +312,6 @@ export default async function NewRequestPage({
           </div>
         </div>
       )}
-
-      {/* Helpful note */}
-      {/* <div className="flex items-start gap-3 rounded-2xl border border-border bg-muted/50 p-4">
-        <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700 dark:text-emerald-300" />
-
-        <p className="text-sm leading-6 text-muted-foreground">
-          <span className="font-semibold text-foreground">Helpful tip:</span>{" "}
-          Include clear job details, your location, and any important scheduling
-          preferences. This helps workers assess your request and provide more
-          relevant quotations.
-        </p>
-      </div> */}
 
       {/* Form section */}
       <section className="overflow-hidden shadow-sm">

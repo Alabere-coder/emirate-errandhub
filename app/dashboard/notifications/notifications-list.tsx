@@ -21,8 +21,17 @@ import {
   X,
   Megaphone,
   Settings,
+  MoreVertical,
 } from "lucide-react";
 import { useNotificationCount } from "@/components/notifications/notification-count-provider";
+import { Separator } from "@/components/ui/separator";
+import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuItem,
+} from "@/components/ui/dropdown-menu";
+import { Button } from "@base-ui/react";
 
 export type NotificationRole = "customer" | "worker" | "admin" | "super_admin";
 
@@ -448,35 +457,6 @@ export function NotificationsList({
   return (
     <div className="space-y-6">
       {/* Actions */}
-      <section className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center justify-between w-full">
-          <button
-            type="button"
-            onClick={markAllAsRead}
-            disabled={unreadCount === 0 || isPending}
-            className="inline-flex items-center gap-2 rounded-xl border border-border px-2.5 py-1.5 text-xs font-medium text-foreground transition hover:bg-muted disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            {isPending ? (
-              <Loader2 className="size-4 animate-spin" />
-            ) : (
-              <CheckCheck className="size-4" />
-            )}
-            Mark all as read
-          </button>
-
-          {notifications.length > 0 && (
-            <button
-              type="button"
-              onClick={() => setShowClearConfirm(true)}
-              disabled={isPending}
-              className="inline-flex items-center gap-2 rounded-xl px-2.5 py-1.5 text-xs font-medium text-red-600 transition hover:bg-red-500/10 disabled:opacity-50 dark:text-red-400"
-            >
-              <Trash2 className="size-4" />
-              Clear all
-            </button>
-          )}
-        </div>
-      </section>
 
       {/* Feedback */}
       {feedback && (
@@ -501,65 +481,8 @@ export function NotificationsList({
         </div>
       )}
 
-      {/* Read filters */}
-      <section className="space-y-3">
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h2 className="font-semibold text-foreground">Your updates</h2>
-            <p className="text-xs text-muted-foreground">
-              Filter notifications by their read status or category.
-            </p>
-          </div>
-
-          <p className="text-xs text-muted-foreground">
-            Showing {filteredNotifications.length} of {notifications.length}
-          </p>
-        </div>
-
-        <div className="flex gap-2 overflow-x-auto pb-1">
-          {(
-            [
-              { key: "all", label: "All", count: notifications.length },
-              { key: "unread", label: "Unread", count: unreadCount },
-              {
-                key: "read",
-                label: "Read",
-                count: notifications.length - unreadCount,
-              },
-            ] as const
-          ).map((item) => (
-            <button
-              key={item.key}
-              type="button"
-              onClick={() => setReadFilter(item.key)}
-              aria-pressed={readFilter === item.key}
-              className={`inline-flex shrink-0 items-center gap-2 rounded-xl border px-2.5 py-1.5 text-xs font-medium transition ${
-                readFilter === item.key
-                  ? "border-primary bg-primary text-primary-foreground"
-                  : "border-border bg-card text-muted-foreground hover:bg-muted hover:text-foreground"
-              }`}
-            >
-              {item.label}
-              <span
-                className={`rounded-md px-1.5 py-0.5 text-xs ${
-                  readFilter === item.key
-                    ? "bg-white/15 text-primary-foreground"
-                    : "bg-muted text-muted-foreground"
-                }`}
-              >
-                {item.count}
-              </span>
-            </button>
-          ))}
-        </div>
-      </section>
-
       {/* Categories */}
       <section className="space-y-3">
-        <h3 className="text-xs font-semibold text-foreground">
-          Filter by category
-        </h3>
-
         <div className="flex gap-2 overflow-x-auto pb-2">
           <button
             type="button"
@@ -607,9 +530,9 @@ export function NotificationsList({
       </section>
 
       {/* Notifications */}
-      <section className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+      <section className="space-y-6">
         {filteredNotifications.length === 0 ? (
-          <div className="flex flex-col items-center justify-center px-6 py-16 text-center">
+          <div className="flex flex-col items-center justify-center rounded-2xl border border-border bg-card px-6 py-16 text-center">
             <div className="flex size-16 items-center justify-center rounded-2xl bg-muted">
               <Bell className="size-7 text-muted-foreground/60" />
             </div>
@@ -644,21 +567,58 @@ export function NotificationsList({
             )}
           </div>
         ) : (
-          <div>
+          <div className="space-y-7">
             {groupedNotifications.map((group) => (
-              <div key={group.label}>
-                <div className="sticky top-0 z-10 flex items-center justify-between border-b border-border bg-muted/80 px-4 py-3 backdrop-blur-sm sm:px-5">
+              <div key={group.label} className="space-y-3">
+                {/* Date group heading */}
+
+                <div className="flex items-center justify-between px-1">
                   <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                     {group.label}
                   </h3>
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="text-xs text-muted-foreground">
+                      {group.notifications.length} notification
+                      {group.notifications.length === 1 ? "" : "s"}
+                    </span>
 
-                  <span className="text-xs text-muted-foreground">
-                    {group.notifications.length} notification
-                    {group.notifications.length === 1 ? "" : "s"}
-                  </span>
+                    <section className="flex items-center justify-end">
+                      <DropdownMenu>
+                        <DropdownMenuTrigger>
+                          <MoreVertical className="size-5" />
+                        </DropdownMenuTrigger>
+
+                        <DropdownMenuContent align="end" className="w-48 p-4">
+                          <DropdownMenuItem
+                            onClick={markAllAsRead}
+                            disabled={unreadCount === 0 || isPending}
+                          >
+                            {isPending ? (
+                              <Loader2 className="mr-2 size-4 animate-spin" />
+                            ) : (
+                              <CheckCheck className="mr-2 size-4" />
+                            )}
+                            Mark all as read
+                          </DropdownMenuItem>
+
+                          {notifications.length > 0 && (
+                            <DropdownMenuItem
+                              onClick={() => setShowClearConfirm(true)}
+                              disabled={isPending}
+                              className="text-red-600 focus:text-red-600 dark:text-red-400 dark:focus:text-red-400"
+                            >
+                              <Trash2 className="mr-2 size-4" />
+                              Clear all
+                            </DropdownMenuItem>
+                          )}
+                        </DropdownMenuContent>
+                      </DropdownMenu>
+                    </section>
+                  </div>
                 </div>
 
-                <div className="divide-y divide-border">
+                {/* Individual notification cards */}
+                <div className="grid gap-3">
                   {group.notifications.map((notification) => {
                     const categoryKey = getNotificationCategory(
                       notification.type,
@@ -670,89 +630,97 @@ export function NotificationsList({
                     return (
                       <article
                         key={notification.id}
-                        className={`group flex gap-3 p-4 transition-colors hover:bg-muted/50 sm:gap-4 sm:px-5 ${
-                          !notification.is_read ? "bg-emerald-500/[0.035]" : ""
+                        className={`group relative rounded-2xl border p-4 transition-all duration-200 hover:shadow-md sm:p-5 ${
+                          notification.is_read
+                            ? "border-border bg-card hover:border-primary/20"
+                            : "border-emerald-500/30 bg-emerald-500/[0.035] shadow-sm hover:border-emerald-500/50 dark:bg-emerald-500/6"
                         }`}
                       >
-                        <div
-                          className={`flex size-10 shrink-0 items-center justify-center rounded-xl ${categoryInfo.background} ${categoryInfo.color}`}
-                        >
-                          <Icon className="size-4.5" />
-                        </div>
+                        <div className="flex flex-col gap-2 sm:gap-4">
+                          {/* Category icon */}
+                          <div className="flex items-center gap-3">
+                            <div
+                              className={`flex size-8 shrink-0 items-center justify-center rounded-xl sm:size-12 ${categoryInfo.background} ${categoryInfo.color}`}
+                            >
+                              <Icon className="size-4 sm:size-5" />
+                            </div>
 
-                        <div className="min-w-0 flex-1">
-                          <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
                             <div className="flex min-w-0 items-center gap-2">
-                              <h4
-                                className={`min-w-0 text-xs font-semibold ${
-                                  notification.is_read
-                                    ? "text-foreground"
-                                    : "text-foreground"
-                                }`}
-                              >
+                              <h4 className="min-w-0 text-sm font-semibold text-foreground">
                                 {notification.title}
                               </h4>
 
                               {!notification.is_read && (
-                                <span className="size-2 shrink-0 rounded-full bg-red-500" />
+                                <span
+                                  className="size-2 shrink-0 rounded-full bg-red-500"
+                                  aria-label="Unread"
+                                />
                               )}
                             </div>
-
-                            <time
-                              dateTime={notification.created_at}
-                              className="shrink-0 text-xs text-muted-foreground"
-                            >
-                              {formatNotificationDate(notification.created_at)}
-                            </time>
                           </div>
 
-                          <p className="mt-1 text-xs leading-6 text-muted-foreground">
-                            {notification.message}
-                          </p>
+                          {/* Notification content */}
+                          <div className="min-w-0 flex-1">
+                            <p className=" text-xs sm:text-sm leading-6 text-muted-foreground">
+                              {notification.message}
+                            </p>
 
-                          <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-                            <div className="flex flex-wrap items-center gap-3">
-                              {notification.link && (
-                                <Link
-                                  href={notification.link}
-                                  onClick={() => {
-                                    if (!notification.is_read) {
-                                      void markAsRead(notification.id);
-                                    }
-                                  }}
-                                  className="inline-flex items-center gap-1 text-xs font-semibold text-primary transition hover:underline"
-                                >
-                                  View details
-                                  <span aria-hidden="true">→</span>
-                                </Link>
-                              )}
-
-                              {!notification.is_read && (
-                                <button
-                                  type="button"
-                                  onClick={() =>
-                                    void markAsRead(notification.id)
-                                  }
-                                  disabled={isPending}
-                                  className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground transition hover:text-foreground disabled:opacity-50"
-                                >
-                                  <Check className="size-3.5" />
-                                  Mark as read
-                                </button>
-                              )}
+                            <div className="flex flex-col mt-3 mb-2 gap-2 items-end sm:flex-row sm:items-start sm:justify-between">
+                              <time
+                                dateTime={notification.created_at}
+                                className="shrink-0 text-xs text-muted-foreground"
+                              >
+                                {formatNotificationDate(
+                                  notification.created_at,
+                                )}
+                              </time>
                             </div>
+                            <Separator />
+                            {/* Actions */}
+                            <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
+                              <div className="flex flex-wrap items-center gap-4">
+                                {notification.link && (
+                                  <Link
+                                    href={notification.link}
+                                    onClick={() => {
+                                      if (!notification.is_read) {
+                                        void markAsRead(notification.id);
+                                      }
+                                    }}
+                                    className="inline-flex items-center gap-1 text-xs font-semibold text-primary transition hover:underline"
+                                  >
+                                    View details
+                                    <span aria-hidden="true">→</span>
+                                  </Link>
+                                )}
 
-                            <button
-                              type="button"
-                              onClick={() =>
-                                void deleteNotification(notification.id)
-                              }
-                              disabled={isPending}
-                              aria-label={`Delete notification: ${notification.title}`}
-                              className="inline-flex size-8 items-center justify-center rounded-lg text-muted-foreground transition hover:bg-red-500/10 hover:text-red-600 disabled:opacity-50 dark:hover:text-red-400"
-                            >
-                              <Trash2 className="size-4" />
-                            </button>
+                                {!notification.is_read && (
+                                  <button
+                                    type="button"
+                                    onClick={() =>
+                                      void markAsRead(notification.id)
+                                    }
+                                    disabled={isPending}
+                                    className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground transition hover:text-foreground disabled:opacity-50"
+                                  >
+                                    <Check className="size-3.5" />
+                                    Mark as read
+                                  </button>
+                                )}
+                              </div>
+
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  void deleteNotification(notification.id)
+                                }
+                                disabled={isPending}
+                                aria-label={`Delete notification: ${notification.title}`}
+                                className="inline-flex size-8 items-center justify-center rounded-lg text-muted-foreground transition hover:bg-red-500/10 hover:text-red-600 disabled:opacity-50 dark:hover:text-red-400"
+                              >
+                                <Trash2 className="size-4" />
+                              </button>
+                            </div>
                           </div>
                         </div>
                       </article>
