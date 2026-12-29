@@ -260,17 +260,20 @@ export function AccountDropdown({
         >
           <DrawerTrigger className="flex items-center justify-center rounded-full outline-none transition-opacity hover:opacity-80 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
             <div className="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-full border border-border bg-muted text-sm font-semibold text-foreground">
-              {avatarUrl ? (
+              {typeof avatarUrl === "string" &&
+              (avatarUrl.startsWith("https://") ||
+                avatarUrl.startsWith("http://") ||
+                avatarUrl.startsWith("/")) ? (
                 <Image
                   src={avatarUrl}
                   alt={fullName || "Profile"}
                   width={36}
                   height={36}
-                  sizes="36px"
+                  unoptimized
                   className="size-full object-cover"
                 />
               ) : (
-                initials || <UserRound className="size-4" />
+                initials || "U"
               )}
             </div>
           </DrawerTrigger>

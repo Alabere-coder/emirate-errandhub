@@ -187,7 +187,7 @@ export function PersonalInformationForm({
               </p>
 
               <p className="mt-2 text-xs leading-5 text-amber-700 dark:text-amber-400">
-                For account security, name changes are limited to once every 30
+                For account security, name changes are limited to once every 14
                 days.
               </p>
             </div>

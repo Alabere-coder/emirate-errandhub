@@ -51,13 +51,22 @@ export async function SharedDashboardShell({
 
   const platformLogoUrl = branding?.[0]?.platform_logo_url ?? null;
 
+  const avatarUrl = profile.avatar_url
+    ? profile.avatar_url.startsWith("http://") ||
+      profile.avatar_url.startsWith("https://")
+      ? profile.avatar_url
+      : supabase.storage
+          .from("avatars")
+          .getPublicUrl(profile.avatar_url.replace(/^\/+/, "")).data.publicUrl
+    : null;
+
   // Customer dashboard
   if (profile.role === "customer") {
     return (
       <CustomerDashboardShell
         firstName={profile.first_name}
         lastName={profile.last_name}
-        avatarUrl={profile.avatar_url}
+        avatarUrl={avatarUrl}
         platformLogoUrl={platformLogoUrl}
         platformName={platformName}
         platformDescription={platformDescription}
@@ -120,7 +129,7 @@ export async function SharedDashboardShell({
       <WorkerDashboardShell
         firstName={profile.first_name}
         lastName={profile.last_name}
-        avatarUrl={profile.avatar_url}
+        avatarUrl={avatarUrl}
         platformLogoUrl={platformLogoUrl}
         platformName={platformName}
         platformDescription={platformDescription}

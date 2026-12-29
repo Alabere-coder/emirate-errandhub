@@ -365,6 +365,11 @@ export function CustomerDashboardShell({
     }));
   }
 
+  const validAvatarUrl =
+    typeof avatarUrl === "string" &&
+    (avatarUrl.startsWith("https://") ||
+      avatarUrl.startsWith("http://") ||
+      avatarUrl.startsWith("/"));
   return (
     <NotificationCountProvider>
       <div className="min-h-screen bg-background text-foreground transition-colors duration-200">
@@ -407,7 +412,7 @@ export function CustomerDashboardShell({
             <div className="mx-4 mt-5 rounded-2xl border border-border bg-muted/60 p-3.5 transition-colors hover:border-primary/30 hover:bg-muted">
               <div className="flex items-center gap-3">
                 <div className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-linear-to-br from-emerald-700 to-emerald-900 text-sm font-bold text-white ring-4 ring-background">
-                  {avatarUrl ? (
+                  {validAvatarUrl && avatarUrl ? (
                     <Image
                       src={avatarUrl}
                       alt={`${firstName} ${lastName}`}

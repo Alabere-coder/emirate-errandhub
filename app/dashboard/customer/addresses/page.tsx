@@ -37,12 +37,11 @@ export default async function CustomerAddressesPage() {
 
   return (
     <main className="mx-auto w-full max-w-6xl space-y-8 pb-10">
-      <section className="flex flex-col gap-4 rounded-xl border border-border bg-card p-5 shadow-sm">
-        <p className="text-sm font-medium text-primary">Account settings</p>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
+      <section className="flex flex-col gap-4 rounded-xl border border-border bg-card p-4 shadow-sm">
+        <h1 className=" text-xl font-bold tracking-tight sm:text-3xl">
           Saved addresses
         </h1>
-        <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground sm:text-base">
+        <p className=" max-w-2xl text-xs leading-6 text-muted-foreground sm:text-base">
           Manage the locations where you need services. Choose a default address
           to make future requests easier.
         </p>
@@ -50,7 +49,7 @@ export default async function CustomerAddressesPage() {
 
       <div className="grid gap-4 grid-cols-2">
         <Card className="rounded-2xl border-border/70 shadow-sm">
-          <CardContent className="flex items-center gap-4 p-5">
+          <CardContent className="flex items-center gap-4 px-4">
             <div className="flex size-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
               <MapPinned className="size-6" />
             </div>
@@ -62,7 +61,7 @@ export default async function CustomerAddressesPage() {
         </Card>
 
         <Card className="rounded-2xl border-border/70 shadow-sm">
-          <CardContent className="flex items-center gap-4 p-5">
+          <CardContent className="flex items-center gap-4 px-4">
             <div className="flex size-12 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
               <MapPin className="size-6" />
             </div>
