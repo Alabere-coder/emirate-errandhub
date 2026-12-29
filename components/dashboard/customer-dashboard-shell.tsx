@@ -87,7 +87,7 @@ const customerNavigation: NavGroup[] = [
     label: "Requests & Jobs",
     items: [
       {
-        label: "New Requests",
+        label: "Requests",
         href: "/dashboard/customer/requests",
         icon: ClipboardList,
       },
@@ -141,11 +141,7 @@ const mobileNavigation: NavItem[] = [
     href: "/dashboard/customer",
     icon: Home,
   },
-  {
-    label: "Explore",
-    href: "/dashboard/customer/explore",
-    icon: Search,
-  },
+
   {
     label: "New Request",
     href: "/dashboard/customer/requests/new",
@@ -161,6 +157,11 @@ const mobileNavigation: NavItem[] = [
     href: "/dashboard/notifications",
     icon: Bell,
   },
+  {
+    label: "Account",
+    href: "/dashboard/customer/account",
+    icon: UserRound,
+  },
 ];
 
 function isPathActive(pathname: string, item: NavItem) {
@@ -174,10 +175,10 @@ function isPathActive(pathname: string, item: NavItem) {
 function shouldShowCustomerMobileNavigation(pathname: string) {
   const allowedPaths = [
     "/dashboard/customer",
-    "/dashboard/customer/explore",
     "/dashboard/customer/requests/new",
     "/dashboard/customer/jobs",
     "/dashboard/notifications",
+    "/dashboard/customer/account",
   ];
 
   return allowedPaths.includes(pathname);

@@ -588,7 +588,10 @@ export function NotificationsList({
                           <MoreVertical className="size-5" />
                         </DropdownMenuTrigger>
 
-                        <DropdownMenuContent align="end" className="w-48 p-4">
+                        <DropdownMenuContent
+                          align="end"
+                          className="w-48 p-4 border border-border"
+                        >
                           <DropdownMenuItem
                             onClick={markAllAsRead}
                             disabled={unreadCount === 0 || isPending}
@@ -605,7 +608,7 @@ export function NotificationsList({
                             <DropdownMenuItem
                               onClick={() => setShowClearConfirm(true)}
                               disabled={isPending}
-                              className="text-red-600 focus:text-red-600 dark:text-red-400 dark:focus:text-red-400"
+                              className="text-red-600 mt-6 focus:text-red-600 dark:text-red-400 dark:focus:text-red-400"
                             >
                               <Trash2 className="mr-2 size-4" />
                               Clear all

@@ -188,7 +188,7 @@ export default async function CustomerDashboardPage() {
 
           <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
             <DashboardCard
-              href="/services"
+              href="/customer/explore"
               icon={<Search className="h-4 w-4" />}
               title="Find a service"
               description="Discover services and professionals."
@@ -221,21 +221,21 @@ export default async function CustomerDashboardPage() {
           </div>
         </section>
 
-        <section className="relative sm:hidden overflow-hidden rounded-2xl text-white shadow-sm sm:rounded-3xl mb-6 sm:px-9 sm:py-10 ">
+        <section className="relative sm:hidden overflow-hidden rounded-2xl text-white sm:rounded-3xl mb-6 sm:px-9 sm:py-10 ">
           <div className=" flex flex-row gap-3 sm:mt-2">
             <Link
               href="/dashboard/customer/requests/new"
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-primary px-5 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-400/30"
+              className="inline-flex w-full h-10 items-center justify-center gap-2 rounded-xl bg-primary px-3 text-sm font-semibold text-white shadow-sm transition hover:bg-teal-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-teal-400/30"
             >
               <Plus className="h-4 w-4" />
               Request a service
             </Link>
 
             <Link
-              href="/services"
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-white/70 bg-gray-200 px-5 text-sm font-medium text-slate-950 transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/20"
+              href="/dashboard/support"
+              className="inline-flex w-full h-10 items-center justify-center gap-2 rounded-xl border border-white/70 bg-gray-200 px-5 text-sm font-medium text-slate-950 transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/20"
             >
-              Explore services
+              Support
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>

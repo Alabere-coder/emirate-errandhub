@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 import {
   Bell,
@@ -60,6 +61,13 @@ export function NotificationBell() {
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [selectedNotification, setSelectedNotification] =
     useState<Notification | null>(null);
+
+  const router = useRouter();
+  const [hasMounted, setHasMounted] = useState(false);
+
+  useEffect(() => {
+    setHasMounted(true);
+  }, []);
 
   const loadNotifications = useCallback(async () => {
     try {
@@ -199,12 +207,19 @@ export function NotificationBell() {
       {/* Notification button */}
       <button
         type="button"
-        onClick={() => setIsOpen((previous) => !previous)}
+        onClick={() => {
+          if (window.matchMedia("(max-width: 639px)").matches) {
+            router.push("/dashboard/notifications");
+            return;
+          }
+
+          setIsOpen((previous) => !previous);
+        }}
         aria-label={`Notifications${unreadCount > 0 ? `, ${unreadCount} unread` : ""}`}
         aria-expanded={isOpen}
-        className="relative flex size-9 items-center justify-center rounded-xl border border-border/80 bg-card text-muted-foreground transition-colors hover:border-emerald-500/40 hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+        className="relative flex size-9 items-center justify-center text-muted-foreground transition-colors hover:border-emerald-500/40 hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
       >
-        <Bell className="size-4.5" />
+        <Bell className="size-6" />
 
         {unreadCount > 0 && (
           <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 text-[10px] font-bold text-white">
@@ -214,16 +229,16 @@ export function NotificationBell() {
       </button>
 
       {/* Notification dropdown */}
-      {isOpen && (
+      {hasMounted && isOpen && (
         <>
           <button
             type="button"
             aria-label="Close notifications"
-            className="fixed inset-0 z-40 cursor-default"
+            className="fixed inset-0 z-40 hidden cursor-default sm:block"
             onClick={() => setIsOpen(false)}
           />
 
-          <div className="absolute -right-6 z-50 mt-1.5 w-[min(360px,calc(100vw-4.5rem))] overflow-hidden rounded-2xl border border-border bg-card text-card-foreground shadow-xl">
+          <div className="absolute -right-6 z-50 mt-1.5 hidden w-[min(360px,calc(100vw-4.5rem))] overflow-hidden rounded-2xl border border-border bg-card text-card-foreground shadow-xl sm:block">
             {/* Header */}
             <div className="flex items-center justify-between border-b border-border px-4 py-3">
               <div>

@@ -48,19 +48,40 @@ export default async function CustomerFavoritesPage() {
     return worker?.verification_status === "verified";
   });
 
+  const workerIds = (favorites ?? []).map((favorite) => favorite.worker_id);
+
+  const { data: workerNames, error: workerNamesError } =
+    workerIds.length > 0
+      ? await supabase
+          .from("public_worker_profiles")
+          .select("worker_profile_id, first_name, last_name")
+          .in("worker_profile_id", workerIds)
+      : { data: [], error: null };
+
+  if (workerNamesError) {
+    console.error("Failed to load favorite worker names:", workerNamesError);
+  }
+
+  const workerNameMap = new Map(
+    (workerNames ?? []).map((worker) => [
+      worker.worker_profile_id,
+      `${worker.first_name ?? ""} ${worker.last_name ?? ""}`.trim(),
+    ]),
+  );
+
   return (
     <div className="mx-auto max-w-7xl space-y-8 pb-8 sm:px-6 lg:px-8">
-      <div className="rounded-2xl border bg-card p-6 sm:p-8">
+      <div className="rounded-2xl border bg-card border-border p-4 sm:p-8">
         <div className="flex items-start gap-4">
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-rose-500/10 text-rose-600">
-            <Heart className="h-6 w-6 fill-rose-500" />
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-primary-foreground text-rose-600">
+            <Heart className="h-5 w-5 fill-rose-500" />
           </div>
 
           <div>
-            <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
+            <h1 className="text-xl font-bold tracking-tight sm:text-3xl">
               My Favourite Workers
             </h1>
-            <p className="mt-2 max-w-xl text-sm leading-6 text-muted-foreground">
+            <p className="mt-2 max-w-xl text-xs leading-6 text-muted-foreground">
               Keep your preferred professionals close at hand and revisit their
               profiles whenever you need a service.
             </p>
@@ -106,13 +127,7 @@ export default async function CustomerFavoritesPage() {
 
             if (!worker) return null;
 
-            const profile = Array.isArray(worker.profiles)
-              ? worker.profiles[0]
-              : worker.profiles;
-
-            const fullName =
-              `${profile?.first_name ?? ""} ${profile?.last_name ?? ""}`.trim() ||
-              "Worker";
+            const fullName = workerNameMap.get(worker.id) || "Worker";
 
             return (
               <article

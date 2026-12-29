@@ -16,6 +16,7 @@ type CustomerJob = {
   scheduled_at: string | null;
   started_at: string | null;
   completed_at: string | null;
+  workerName?: string | null;
   status: string;
   created_at: string;
   service_requests: {
@@ -73,25 +74,26 @@ export default async function CustomerJobsPage() {
   const { user, supabase } = await requireRole(["customer"]);
 
   // Fetch customer jobs
+  // Fetch customer jobs
   const { data, error } = await supabase
     .from("jobs")
     .select(
       `
-      id,
-      request_id,
-      worker_id,
-      agreed_amount,
-      currency,
-      scheduled_at,
-      started_at,
-      completed_at,
-      status,
-      created_at,
-      service_requests (
-        title,
-        description
-      )
-    `,
+    id,
+    request_id,
+    worker_id,
+    agreed_amount,
+    currency,
+    scheduled_at,
+    started_at,
+    completed_at,
+    status,
+    created_at,
+    service_requests (
+      title,
+      description
+    )
+  `,
     )
     .eq("customer_id", user.id)
     .order("created_at", { ascending: false });
@@ -100,7 +102,34 @@ export default async function CustomerJobsPage() {
     console.error("Load customer jobs error:", error);
   }
 
-  const jobs = (data ?? []) as CustomerJob[];
+  let jobs = (data ?? []) as CustomerJob[];
+
+  const workerIds = [
+    ...new Set(jobs.map((job) => job.worker_id).filter(Boolean)),
+  ];
+
+  if (workerIds.length > 0) {
+    const { data: workers, error: workersError } = await supabase
+      .from("public_worker_profiles")
+      .select("worker_profile_id, first_name, last_name")
+      .in("worker_profile_id", workerIds);
+
+    if (workersError) {
+      console.error("Load public worker profiles error:", workersError);
+    } else {
+      const workerNameMap = new Map(
+        (workers ?? []).map((worker) => [
+          worker.worker_profile_id,
+          [worker.first_name, worker.last_name].filter(Boolean).join(" "),
+        ]),
+      );
+
+      jobs = jobs.map((job) => ({
+        ...job,
+        workerName: workerNameMap.get(job.worker_id) || null,
+      }));
+    }
+  }
 
   // Fetch reviews belonging to these jobs
   const jobIds = jobs.map((job) => job.id);
@@ -188,8 +217,8 @@ export default async function CustomerJobsPage() {
         </CardHeader>
 
         <CardContent className="space-y-5">
-          <div className="grid grid-cols-3 gap-3">
-            <div className="rounded-xl border border-border/60 bg-muted/30 px-3 py-4">
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
+            <div className="rounded-xl border border-border/60 bg-muted/30 px-3 py-3">
               <p className="text-xs font-medium text-muted-foreground">
                 Agreed amount
               </p>
@@ -199,7 +228,7 @@ export default async function CustomerJobsPage() {
               </p>
             </div>
 
-            <div className="rounded-xl border border-border/60 bg-muted/30 px-3 py-4">
+            <div className="rounded-xl border border-border/60 bg-muted/30 px-3 py-3">
               <p className="text-xs font-medium text-muted-foreground">
                 {job.status === "completed" ? "Completed on" : "Scheduled for"}
               </p>
@@ -211,12 +240,14 @@ export default async function CustomerJobsPage() {
               </p>
             </div>
 
-            <div className="rounded-xl border border-border/60 bg-muted/30 px-3 py-4 sm:col-span-2 lg:col-span-1">
+            <div className="col-span-2 rounded-xl border border-border/60 bg-muted/30 px-3 py-3 lg:col-span-1">
               <p className="text-xs font-medium text-muted-foreground">
                 Service provider
               </p>
 
-              <p className="mt-1 text-sm font-semibold">Assigned worker</p>
+              <p className="mt-1 truncate text-sm font-semibold">
+                {job.workerName || "Service provider"}
+              </p>
             </div>
           </div>
 

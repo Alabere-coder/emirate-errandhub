@@ -70,10 +70,17 @@ export function DashboardNavbar({
     (role === "worker" || role === "customer") &&
     !showMobileBottomTabs;
 
+  // const accountHref =
+  //   role === "worker"
+  //     ? "/dashboard/worker/account"
+  //     : "/dashboard/customer/account";
+
   const accountHref =
     role === "worker"
       ? "/dashboard/worker/account"
-      : "/dashboard/customer/account";
+      : role === "customer"
+        ? "/dashboard/customer/account"
+        : "/dashboard/profile";
 
   const showHomepageShortcut =
     hasMounted &&
@@ -171,7 +178,7 @@ export function DashboardNavbar({
 
         {/* Workers access notifications through mobile bottom navigation */}
 
-        <div
+        {/* <div
           className={
             (role === "worker" || role === "customer") && hasMounted
               ? "hidden lg:flex"
@@ -179,9 +186,9 @@ export function DashboardNavbar({
           }
         >
           <NotificationBell />
-        </div>
+        </div> */}
 
-        {/* <div
+        <div
           className={
             (role === "worker" || role === "customer") &&
             hasMounted &&
@@ -191,7 +198,7 @@ export function DashboardNavbar({
           }
         >
           <NotificationBell />
-        </div> */}
+        </div>
 
         <div className="hidden h-8 w-px bg-border sm:block" />
 

@@ -536,21 +536,20 @@ export default async function CustomerRequestDetailsPage({
       customerId={user.id}
       unreadMessageCount={unreadMessageCount}
       overview={
-        <div className="space-y-6 pb-16">
+        <div className=" pb-16">
           {/* Request header */}
-          <div>
-            <h2 className="inline-flex items-center  px-3 py-1 text-lg font-semibold text-emerald-50">
-              Request details
-            </h2>
-          </div>
-          <Card className="overflow-hidden rounded-2xl border-0 bg-emerald-950 text-white shadow-lg shadow-emerald-950/10">
+
+          <Card className="relative isolate overflow-hidden rounded-2xl border border-border bg-card text-card-foreground shadow-lg shadow-emerald-950/10">
+            <div className="pointer-events-none absolute -right-12 -top-16 size-48 rounded-full bg-emerald-500/30 blur-3xl" />
+
             <CardContent className="relative px-4 sm:p-8">
-              <div className="relative flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-                <div className="min-w-0">
+              <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
+                <div className="min-w-0 flex-1">
                   <div className="mb-4 flex flex-wrap items-center gap-2">
-                    <h1 className="wrap-break-word text-xl font-bold tracking-tight sm:text-3xl">
+                    <h1 className="wrap-break-word text-xl font-bold tracking-tight text-foreground sm:text-3xl">
                       {request.title}
                     </h1>
+
                     {request.is_urgent && (
                       <Badge
                         variant="destructive"
@@ -562,27 +561,28 @@ export default async function CustomerRequestDetailsPage({
                     )}
                   </div>
 
-                  <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 text-xs text-emerald-100/90">
-                    <div className="flex flex-wrap gap-x-2 gap-y-2">
+                  <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-2 text-xs text-muted-foreground">
                       <span>{category?.name ?? "Service category"}</span>
 
                       {service?.name && (
                         <>
-                          <span className="text-emerald-100/50">/</span>
+                          <span className="text-muted-foreground/50">/</span>
                           <span>{service.name}</span>
                         </>
                       )}
                     </div>
+
                     <Badge
-                      className={`${getStatusClassName(request.status)} text-[10px] rounded-full border px-3 py-1.5`}
+                      className={`${getStatusClassName(request.status)} rounded-full border px-3 py-1.5 text-[10px]`}
                     >
                       {getStatusLabel(request.status)}
                     </Badge>
                   </div>
 
-                  <p className="mt-4 text-sm text-emerald-100/70">
+                  <p className="mt-4 break-all text-xs text-muted-foreground">
                     Request reference:{" "}
-                    <span className="font-mono text-emerald-50">
+                    <span className="font-mono font-medium text-foreground">
                       {request.id}
                     </span>
                   </p>
@@ -593,7 +593,7 @@ export default async function CustomerRequestDetailsPage({
                     <div className="flex flex-wrap gap-2">
                       <Link
                         href={`/dashboard/customer/requests/${request.id}/edit`}
-                        className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+                        className="inline-flex items-center justify-center gap-2 rounded-xl border border-border bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                       >
                         <Pencil className="h-4 w-4" />
                         Edit Request
@@ -603,12 +603,12 @@ export default async function CustomerRequestDetailsPage({
                     </div>
                   )}
 
-                  <div className="rounded-xl border flex items-center border-white/15 bg-white/10 px-2 py-1 backdrop-blur-sm sm:min-w-48">
-                    <p className="text-sm font-medium text-emerald-100/80">
+                  <div className="flex items-center gap-3 rounded-xl border border-border bg-muted/50 px-3 py-2 sm:min-w-48">
+                    <p className="text-sm font-medium text-muted-foreground">
                       Your budget:
                     </p>
 
-                    <p className="mt-1 text-base font-bold text-white">
+                    <p className="text-base font-bold tracking-tight text-foreground">
                       {formatCurrency(request.budget, request.currency)}
                     </p>
                   </div>

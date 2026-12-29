@@ -84,11 +84,6 @@ export default async function CustomerWorkerProfilePage({ params }: PageProps) {
     .eq("verification_status", "verified")
     .maybeSingle();
 
-  console.log(
-    "Worker service areas:",
-    JSON.stringify(worker?.worker_service_areas, null, 2),
-  );
-
   if (error) {
     console.error("Failed to load worker:", error);
     notFound();
@@ -267,7 +262,7 @@ export default async function CustomerWorkerProfilePage({ params }: PageProps) {
       <div className="relative overflow-hidden rounded-2xl border bg-card">
         <div className="pointer-events-none absolute -right-16 -top-20 h-64 w-64 rounded-full bg-primary/10 blur-3xl" />
 
-        <div className="relative p-6 sm:p-8">
+        <div className="relative p-4 sm:p-8">
           <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
             <div className="flex min-w-0 items-start gap-4 sm:gap-5">
               <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-primary/10 bg-primary/10 text-2xl font-bold text-primary sm:h-20 sm:w-20 sm:text-3xl">
@@ -326,16 +321,15 @@ export default async function CustomerWorkerProfilePage({ params }: PageProps) {
               className="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 md:w-auto"
             >
               Request This Worker
-              <ArrowLeft className="h-4 w-4 rotate-180" />
             </Link>
           </div>
         </div>
       </div>
 
       {/* Main grid */}
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid gap-4 lg:grid-cols-3">
         {/* About */}
-        <div className="rounded-2xl border bg-card p-6 sm:p-7 lg:col-span-2">
+        <div className="rounded-2xl border bg-card p-4 sm:p-7 lg:col-span-2">
           <div className="flex items-center gap-3">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
               <BriefcaseBusiness className="h-5 w-5" />
@@ -355,7 +349,7 @@ export default async function CustomerWorkerProfilePage({ params }: PageProps) {
         </div>
 
         {/* Verification */}
-        <div className="rounded-2xl border bg-card p-6 sm:p-7">
+        <div className="rounded-2xl border bg-card p-4 sm:p-7">
           <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-green-500/10 text-green-600">
             <ShieldCheck className="h-6 w-6" />
           </div>
@@ -374,9 +368,9 @@ export default async function CustomerWorkerProfilePage({ params }: PageProps) {
       </div>
 
       {/* Details */}
-      <div className="grid gap-6 md:grid-cols-2">
+      <div className="grid gap-4 md:grid-cols-2">
         {/* Experience */}
-        <div className="rounded-2xl border bg-card p-6 transition-colors hover:border-primary/20 sm:p-7">
+        <div className="rounded-2xl border bg-card p-4 transition-colors hover:border-primary/20 sm:p-7">
           <div className="flex items-center gap-3">
             <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
               <BriefcaseBusiness className="h-5 w-5" />
@@ -400,7 +394,7 @@ export default async function CustomerWorkerProfilePage({ params }: PageProps) {
         </div>
 
         {/* Starting price */}
-        <div className="rounded-2xl border bg-card p-6 transition-colors hover:border-primary/20 sm:p-7">
+        <div className="rounded-2xl border bg-card p-4 transition-colors hover:border-primary/20 sm:p-7">
           <p className="text-sm font-medium text-muted-foreground">
             Starting Price
           </p>
@@ -422,10 +416,10 @@ export default async function CustomerWorkerProfilePage({ params }: PageProps) {
       </div>
 
       {/* Categories */}
-      <div className="rounded-2xl border bg-card p-6 sm:p-7">
+      <div className="rounded-2xl border bg-card p-4 sm:p-7">
         <div>
           <h2 className="text-lg font-semibold">Services</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
+          <p className="mt-1 text-xs text-muted-foreground">
             Services this worker offers
           </p>
         </div>
@@ -447,10 +441,12 @@ export default async function CustomerWorkerProfilePage({ params }: PageProps) {
                   </div>
 
                   <div>
-                    <h3 className="font-semibold">{category?.name}</h3>
+                    <h3 className="font-semibold text-sm sm:text-base">
+                      {category?.name}
+                    </h3>
 
                     {category?.description && (
-                      <p className="mt-1.5 text-sm leading-6 text-muted-foreground">
+                      <p className="mt-1.5 text-xs leading-6 text-muted-foreground">
                         {category.description}
                       </p>
                     )}
@@ -464,12 +460,12 @@ export default async function CustomerWorkerProfilePage({ params }: PageProps) {
 
       {/* Customer reviews */}
 
-      <section id="reviews" className="rounded-2xl border bg-card p-6 sm:p-7">
+      <section id="reviews" className="rounded-2xl border bg-card p-4 sm:p-7">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2 className="text-lg font-semibold">Customer Reviews</h2>
 
-            <p className="mt-1 text-sm text-muted-foreground">
+            <p className="mt-1 text-xs sm:text-sm text-muted-foreground">
               Feedback from customers who have worked with this professional.
             </p>
           </div>
@@ -651,22 +647,24 @@ export default async function CustomerWorkerProfilePage({ params }: PageProps) {
       </section>
 
       {/* Service areas */}
-      <div className="rounded-2xl border bg-card p-6 sm:p-7">
+      <div className="rounded-2xl border bg-card p-4 sm:p-7">
         <div className="flex items-center gap-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
             <MapPin className="h-5 w-5" />
           </div>
 
           <div>
-            <h2 className="text-lg font-semibold">Service Areas</h2>
-            <p className="text-sm text-muted-foreground">
+            <h2 className="text-base sm:text-lg font-semibold">
+              Service Areas
+            </h2>
+            <p className="text-xs text-muted-foreground">
               Locations this worker serves
             </p>
           </div>
         </div>
 
         {serviceAreas.length === 0 ? (
-          <p className="mt-5 rounded-xl bg-muted/50 p-4 text-sm text-muted-foreground">
+          <p className="mt-5 rounded-xl bg-muted/50 p-4 text-xs text-muted-foreground">
             No service areas listed.
           </p>
         ) : (
@@ -674,7 +672,7 @@ export default async function CustomerWorkerProfilePage({ params }: PageProps) {
             {serviceAreas.map((area) => (
               <span
                 key={area?.id}
-                className="inline-flex items-center gap-2 rounded-full border bg-muted/30 px-3.5 py-2 text-sm font-medium"
+                className="inline-flex items-center gap-2 rounded-full border bg-muted/30 px-3.5 py-2 text-xs font-medium"
               >
                 <MapPin className="h-3.5 w-3.5 text-muted-foreground" />
                 {area?.name}
@@ -685,15 +683,15 @@ export default async function CustomerWorkerProfilePage({ params }: PageProps) {
       </div>
 
       {/* Availability */}
-      <div className="rounded-2xl border bg-card p-6 sm:p-7">
+      <div className="rounded-2xl border bg-card p-4 sm:p-7">
         <div className="flex items-center gap-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
             <Clock3 className="h-5 w-5" />
           </div>
 
           <div>
-            <h2 className="text-lg font-semibold">Availability</h2>
-            <p className="text-sm text-muted-foreground">
+            <h2 className="text-base font-semibold">Availability</h2>
+            <p className="text-xs text-muted-foreground">
               Weekly working schedule
             </p>
           </div>
@@ -710,17 +708,17 @@ export default async function CustomerWorkerProfilePage({ params }: PageProps) {
               .map((schedule) => (
                 <div
                   key={schedule.id}
-                  className="flex items-center justify-between gap-4 rounded-xl border px-4 py-4 transition-colors hover:bg-muted/20"
+                  className="flex items-center justify-between gap-4 rounded-xl border px-4 py-3 transition-colors hover:bg-muted/20"
                 >
                   <div className="flex items-center gap-3">
                     <div className="h-2 w-2 rounded-full bg-green-500" />
 
-                    <span className="text-sm font-semibold">
+                    <span className="text-xs font-semibold">
                       {dayNames[schedule.day_of_week]}
                     </span>
                   </div>
 
-                  <span className="whitespace-nowrap text-sm text-muted-foreground">
+                  <span className="whitespace-nowrap text-xs text-muted-foreground">
                     {schedule.start_time.slice(0, 5)} -{" "}
                     {schedule.end_time.slice(0, 5)}
                   </span>
@@ -731,7 +729,7 @@ export default async function CustomerWorkerProfilePage({ params }: PageProps) {
       </div>
 
       {/* Portfolio */}
-      <div className="rounded-2xl border bg-card p-6 sm:p-7">
+      <div className="rounded-2xl border bg-card p-4 sm:p-7">
         <div>
           <h2 className="text-lg font-semibold">Portfolio</h2>
           <p className="mt-1 text-sm text-muted-foreground">
@@ -783,10 +781,10 @@ export default async function CustomerWorkerProfilePage({ params }: PageProps) {
       </div>
 
       {/* Bottom action */}
-      <div className="flex flex-col gap-4 rounded-2xl border bg-muted/20 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7">
+      <div className="flex flex-col gap-4 rounded-2xl border bg-muted/20 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-7">
         <div>
           <h2 className="font-semibold">Ready to get started?</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
+          <p className="mt-1 text-xs text-muted-foreground">
             Submit a request to this worker for your service needs.
           </p>
         </div>
@@ -796,7 +794,6 @@ export default async function CustomerWorkerProfilePage({ params }: PageProps) {
           className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
         >
           Request This Worker
-          <ArrowLeft className="h-4 w-4 rotate-180" />
         </Link>
       </div>
     </div>

@@ -68,10 +68,6 @@ export default async function NotificationsPage() {
                 Your activity centre
               </p>
 
-              {/* <h1 className="mt-1 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-                Notifications
-              </h1> */}
-
               <p className="mt-1 max-w-xl text-xs leading-6 text-muted-foreground">
                 Keep track of important updates and activity on your account.
               </p>

@@ -250,14 +250,29 @@ export function AccountDropdown({
       </div>
 
       {/* Mobile profile drawer */}
-      <div className="sm:hidden">
+      <div
+        className={`sm:hidden ${role === "customer" || role === "worker" ? "hidden" : ""}`}
+      >
         <Drawer
           open={drawerOpen}
           onOpenChange={setDrawerOpen}
           swipeDirection="left"
         >
           <DrawerTrigger className="flex items-center justify-center rounded-full outline-none transition-opacity hover:opacity-80 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
-            <EllipsisVertical />
+            <div className="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-full border border-border bg-muted text-sm font-semibold text-foreground">
+              {avatarUrl ? (
+                <Image
+                  src={avatarUrl}
+                  alt={fullName || "Profile"}
+                  width={36}
+                  height={36}
+                  sizes="36px"
+                  className="size-full object-cover"
+                />
+              ) : (
+                initials || <UserRound className="size-4" />
+              )}
+            </div>
           </DrawerTrigger>
 
           <DrawerContent>
