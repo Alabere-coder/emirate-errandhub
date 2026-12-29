@@ -14,61 +14,54 @@ import {
   UserRound,
   WalletCards,
   Pencil,
+  ChevronRight,
 } from "lucide-react";
 import Image from "next/image";
 import { requireRole } from "@/lib/auth/require-role";
+import { AccountLogoutButton } from "@/components/dashboard/account-logout-button";
+import { Card, CardContent } from "@/components/ui/card";
+import { ThemeSelector } from "@/components/theme/theme-selector";
 
 const accountSections = [
   {
-    title: "Profile",
-    description: "Your personal and account information.",
     links: [
       {
-        label: "Personal Information",
-        description:
-          "Update your name, profile picture and personal information.",
-        href: "/dashboard/worker/personal-information",
-        icon: UserRound,
-      },
-      {
         label: "Account Settings",
-        description: "Manage your account preferences.",
+        description: "Account preferences.",
         href: "/dashboard/worker/settings",
         icon: Settings,
       },
     ],
   },
   {
-    title: "My Business",
-    description: "Manage your services and professional presence.",
     links: [
       {
         label: "Service Categories",
-        description: "Choose the services you provide.",
+        description: "Services you provide.",
         href: "/dashboard/worker/categories",
         icon: BriefcaseBusiness,
       },
       {
         label: "Service Areas",
-        description: "Manage the locations where you work.",
+        description: "Locations where you work.",
         href: "/dashboard/worker/service-areas",
         icon: MapPin,
       },
       {
         label: "Availability",
-        description: "Manage your working availability.",
+        description: "Working availability.",
         href: "/dashboard/worker/availability",
         icon: Clock3,
       },
       {
         label: "Portfolio",
-        description: "Show customers examples of your work.",
+        description: "Show work samples",
         href: "/dashboard/worker/portfolio",
         icon: Images,
       },
       {
         label: "My Reviews",
-        description: "See feedback customers have given you.",
+        description: "",
         href: "/dashboard/worker/reviews",
         icon: Star,
       },
@@ -76,41 +69,38 @@ const accountSections = [
   },
   {
     title: "Verification",
-    description: "Manage your provider verification requirements.",
+
     links: [
       {
-        label: "Verification Application",
-        description: "View your application and its progress.",
+        label: " Application Verification",
         href: "/dashboard/worker/application",
         icon: ShieldCheck,
       },
       {
-        label: "Verification Documents",
-        description: "Submit or manage your required documents.",
+        label: "Documents Verification ",
+        description: "",
         href: "/dashboard/worker/documents",
         icon: FileCheck,
       },
       {
         label: "Phone Verification",
-        description: "Verify your phone number.",
+        description: "",
         href: "/dashboard/worker/phone-verification",
         icon: Phone,
       },
     ],
   },
   {
-    title: "Finance & Support",
-    description: "Manage payments and get assistance.",
     links: [
       {
         label: "Payout Account",
-        description: "Manage where your earnings are paid.",
+        description: "Earnings payments",
         href: "/dashboard/worker/payout-account",
         icon: WalletCards,
       },
       {
         label: "Disputes",
-        description: "View and manage your dispute cases.",
+        description: "View dispute cases.",
         href: "/dashboard/disputes",
         icon: AlertCircle,
       },
@@ -126,7 +116,7 @@ export default async function WorkerAccountPage() {
       {/* Page heading */}
 
       <section className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
-        <div className="flex flex-col gap-5 p-5 sm:flex-row sm:items-center sm:p-6">
+        <div className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:p-6">
           {/* Worker avatar */}
           <div className="relative flex size-20 shrink-0 items-center justify-center self-center overflow-hidden rounded-2xl bg-linear-to-br from-emerald-700 to-emerald-950 text-xl font-bold text-white ring-4 ring-emerald-500/10 sm:self-auto">
             {profile.avatar_url ? (
@@ -180,47 +170,69 @@ export default async function WorkerAccountPage() {
       {/* Account navigation */}
       <div>
         {accountSections.map((section) => (
-          <section key={section.title} className="py-6">
+          <section key={section.title} className="py-4">
             <div className="mb-3">
               <h2 className="text-xs font-bold uppercase tracking-[0.14em] text-emerald-700 dark:text-emerald-400">
                 {section.title}
               </h2>
-              <p className="mt-1 text-xs text-muted-foreground">
-                {section.description}
-              </p>
             </div>
 
-            <div>
-              {section.links.map((item) => {
-                const Icon = item.icon;
+            <Card className="overflow-hidden rounded-xl border-border/70 bg-card shadow-sm">
+              <CardContent className="p-0">
+                {section.links.map((item) => {
+                  const Icon = item.icon;
 
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    className="group flex items-center gap-3 py-4 transition-colors hover:bg-muted/40"
-                  >
-                    <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-muted text-muted-foreground transition-colors group-hover:bg-emerald-50 group-hover:text-emerald-700 dark:group-hover:bg-emerald-500/10 dark:group-hover:text-emerald-300">
-                      <Icon className="size-5" strokeWidth={1.8} />
-                    </span>
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className="group flex items-center justify-between px-4 py-4 outline-none transition-colors hover:bg-muted/50 focus-visible:bg-muted/50 sm:gap-4"
+                    >
+                      <div className="min-w-0 flex items-center gap-2">
+                        <span className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-muted text-muted-foreground transition-colors group-hover:bg-emerald-50 group-hover:text-emerald-700 dark:group-hover:bg-emerald-500/10 dark:group-hover:text-emerald-300">
+                          <Icon className="size-4" strokeWidth={1.8} />
+                        </span>
+                        <span className="text-sm font-semibold text-foreground">
+                          {item.label}
+                        </span>
+                      </div>
 
-                    <span className="min-w-0 flex-1">
-                      <span className="block text-sm font-semibold text-foreground">
-                        {item.label}
-                      </span>
-                      <span className="mt-1 block text-xs leading-5 text-muted-foreground">
-                        {item.description}
-                      </span>
-                    </span>
-
-                    {/* <ArrowRight className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-emerald-600 dark:group-hover:text-emerald-400" /> */}
-                  </Link>
-                );
-              })}
-            </div>
+                      <div className="flex items-center gap-1">
+                        <span className="text-[11px] leading-5 text-muted-foreground">
+                          {item.description}
+                        </span>
+                        <ChevronRight className="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-emerald-600 dark:group-hover:text-emerald-400" />
+                      </div>
+                    </Link>
+                  );
+                })}
+              </CardContent>
+            </Card>
           </section>
         ))}
       </div>
+
+      {/* Theme selector */}
+      <section className="space-y-3">
+        <h2 className="text-sm font-semibold text-muted-foreground">
+          Appearance
+        </h2>
+
+        <Card className="rounded-xl border-border/70 bg-card shadow-sm">
+          <CardContent className="flex items-center gap-3 px-4 sm:gap-4">
+            <ThemeSelector showLabel />
+          </CardContent>
+        </Card>
+      </section>
+
+      {/* Logout */}
+      <section className="space-y-3 border-t border-border pt-5">
+        <p className="mb-3 text-xs text-muted-foreground">
+          Finished using your account?
+        </p>
+
+        <AccountLogoutButton />
+      </section>
     </div>
   );
 }
